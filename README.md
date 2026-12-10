@@ -34,8 +34,10 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 
 ## Branches and releases
 
-`develop`, `staging` and `main` match the environments and are promoted together with each release (`develop → staging → main`). Every push to one of them publishes `@wasend-app/contracts@<version>-<branch>.<run>` to GitHub Packages under the dist-tag `<branch>` (`.github/workflows/publish.yml`). Consumers install it under the alias `@wasend/contracts` (`"@wasend/contracts": "npm:@wasend-app/contracts@<exact version>"`); the lockfile pins an exact version, and each environment's build upgrades to the dist-tag of its own branch before building and logs the version it got.
+`develop`, `staging` and `main` match the environments and are promoted together with each release (`develop → staging → main`). Every push to one of them builds `<version>-<branch>.<run>` and attaches the `npm pack` tarball to the GitHub Release `v<version>-<branch>.<run>` (`.github/workflows/publish.yml`). It also overwrites the `version` asset of the release `channel-<branch>`, so `https://github.com/wasend-app/wasend-contracts/releases/download/channel-<branch>/version` always names the newest version of that branch.
 
-Installing needs a classic token with `read:packages` in `PACKAGES_TOKEN` (CI secret, Cloudflare Pages env var, and locally `export PACKAGES_TOKEN=$(gh auth token)` after `gh auth refresh -s read:packages`). Each consumer's `.npmrc` maps `@wasend-app` to `https://npm.pkg.github.com` with that token.
+Consumers pin one immutable tarball: `"@wasend/contracts": "https://github.com/wasend-app/wasend-contracts/releases/download/v<version>/contracts.tgz"`, and the lockfile records its integrity. Each environment's build reads its channel, installs that version's tarball before building and logs the version it got. To bump locally: `yarn add @wasend/contracts@https://github.com/wasend-app/wasend-contracts/releases/download/v$(curl -fsSL https://github.com/wasend-app/wasend-contracts/releases/download/channel-develop/version)/contracts.tgz` (npm: `npm install` with the same spec).
+
+The repo is public, so installing needs no token or `.npmrc`: a fresh clone, CI and Cloudflare Pages all install with a plain `yarn`/`npm install`. The publish job only uses the workflow's own `GITHUB_TOKEN`.
 
 Expand/contract: add a field as optional first, deploy the producer, then the consumers; tighten or remove it in a later release. Never rename or retype a field in one step.

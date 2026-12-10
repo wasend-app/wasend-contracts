@@ -1,12 +1,9 @@
 {
-  "name": "@wasend-app/contracts",
+  "name": "@wasend/contracts",
   "version": "0.1.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wasend-app/wasend-contracts.git"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
   "sideEffects": false,
