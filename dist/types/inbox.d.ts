@@ -357,7 +357,7 @@ export interface Activity {
   /**
    * Raw AbandonedCheckoutStatus of a checkout_abandoned activity. Null for every other type, which carries no status beyond type.
    */
-  status: 'PENDING' | 'ABANDONED' | 'COMPLETED' | 'RECOVERED' | 'EXPIRED' | null
+  status: 'pending' | 'abandoned' | 'completed' | 'recovered' | 'expired' | null
 }
 /**
  * Amount and currency as one unit, like Shopify MoneyV2. The amount is a decimal string, never a number, so no precision is lost.

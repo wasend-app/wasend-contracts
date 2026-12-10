@@ -49,7 +49,7 @@
     },
     "status": {
       "type": ["string", "null"],
-      "enum": ["PENDING", "ABANDONED", "COMPLETED", "RECOVERED", "EXPIRED", null],
+      "enum": ["pending", "abandoned", "completed", "recovered", "expired", null],
       "description": "Raw AbandonedCheckoutStatus of a checkout_abandoned activity. Null for every other type, which carries no status beyond type."
     }
   }

@@ -169,6 +169,17 @@ describe('schemas', () => {
     expect([...variants].sort()).toEqual([...listed].sort())
   })
 
+  it('spell every enum value in lowercase', () => {
+    const shouting: string[] = []
+    for (const { domain, base, schema } of schemas)
+      walk(schema, (node, path, lenient) => {
+        if (lenient || !Array.isArray(node.enum)) return
+        for (const value of node.enum as unknown[])
+          if (typeof value === 'string' && value !== value.toLowerCase()) shouting.push(`${domain}/${base}${path}: ${value}`)
+      })
+    expect(shouting).toEqual([])
+  })
+
   it('keep derived presentation fields off the wire', () => {
     const banned = ['display_name', 'display_phone_number', 'content', 'last_error_message', 'reference', 'performance_url', 'link', 'kind']
     const unionsByKind = ['message', 'activity']
