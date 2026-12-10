@@ -1,0 +1,7 @@
+{
+  "name": "wasend/contracts",
+  "description": "Schema-first wire contracts shared by the WaSend services. PHP consumers validate against schemas/ and examples/.",
+  "type": "library",
+  "license": "proprietary",
+  "require": {}
+}
