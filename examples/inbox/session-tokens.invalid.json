@@ -1,0 +1,4 @@
+{
+  "expires_in as an ISO time": {"access_token":"at.abc","refresh_token":"rt.abc","expires_in":"2026-01-15T11:00:00Z"},
+  "zero lifetime": {"access_token":"at.abc","refresh_token":"rt.abc","expires_in":0}
+}

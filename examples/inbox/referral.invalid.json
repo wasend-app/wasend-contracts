@@ -1,0 +1,5 @@
+{
+  "ad_account_id as a number": {"source_type":"ad","source_url":null,"headline":null,"body":null,"thumbnail_url":null,"referred_at":null,"ad":{"ad_id":"1","name":null,"campaign_name":null,"adset_name":null,"ad_account_id":1000200030004000}},
+  "ad_id that is not digits": {"source_type":"ad","source_url":null,"headline":null,"body":null,"thumbnail_url":null,"referred_at":null,"ad":{"ad_id":"act_1","name":null,"campaign_name":null,"adset_name":null,"ad_account_id":null}},
+  "performance_url instead of ad_account_id": {"source_type":"ad","source_url":null,"headline":null,"body":null,"thumbnail_url":null,"referred_at":null,"ad":{"ad_id":"1","name":null,"campaign_name":null,"adset_name":null,"performance_url":null}}
+}

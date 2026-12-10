@@ -1,4 +1,4 @@
-import type { ActivityNewEvent, ActivityNewFrame, Activity, ConversationPage, ConversationPinnedEvent, ConversationPinnedFrame, ConversationReadEvent, ConversationReadFrame, ConversationUpdatedEvent, ConversationUpdatedFrame, Conversation, DeliveryFailure, Handoff, InboxEvent, MessageDirection, MessageNewFrame, MessageSentEvent, MessageStatusFrame, MessageStatus, MessageType, Message, PairClaim, PairOpen, PairRequest, PushRevokeEvent, Referral, ResumeResetFrame, ResumeSyncedFrame, SendMessageResult, SessionTokens, SocketFrame, TimelinePage, WindowPatch, ConversationWindow } from '../types/inbox.js'
+import type { ActivityNewEvent, ActivityNewFrame, Activity, ConversationPage, ConversationPinnedEvent, ConversationPinnedFrame, ConversationReadEvent, ConversationReadFrame, ConversationUpdatedEvent, ConversationUpdatedFrame, Conversation, DeliveryFailure, Handoff, InboxEvent, MessageDirection, MessageNewFrame, MessageSentEvent, MessageStatusFrame, MessageStatus, MessageType, Message, PairClaim, PairOpen, PairRequest, PushRevokeEvent, Referral, ResumeResetFrame, ResumeSyncedFrame, SendMessageResult, SessionTokens, SocketFrame, TimelineItem, TimelinePage, WindowPatch, ConversationWindow } from '../types/inbox.js'
 import type { ValidateFunction } from '../index.js'
 export declare const validateActivityNewEvent: ValidateFunction<ActivityNewEvent>
 export declare const validateActivityNewFrame: ValidateFunction<ActivityNewFrame>
@@ -31,6 +31,9 @@ export declare const validateResumeSyncedFrame: ValidateFunction<ResumeSyncedFra
 export declare const validateSendMessageResult: ValidateFunction<SendMessageResult>
 export declare const validateSessionTokens: ValidateFunction<SessionTokens>
 export declare const validateSocketFrame: ValidateFunction<SocketFrame>
+export declare const validateTimelineItem: ValidateFunction<TimelineItem>
 export declare const validateTimelinePage: ValidateFunction<TimelinePage>
 export declare const validateWindowPatch: ValidateFunction<WindowPatch>
 export declare const validateConversationWindow: ValidateFunction<ConversationWindow>
+export declare const validateConversationPageShell: ValidateFunction<Omit<ConversationPage, 'items'> & { items: unknown[] }>
+export declare const validateTimelinePageShell: ValidateFunction<Omit<TimelinePage, 'items'> & { items: unknown[] }>

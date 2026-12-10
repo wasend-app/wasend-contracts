@@ -1,0 +1,5 @@
+{
+  "approved without a refresh token": {"status":"approved","access_token":"at.abc","expires_in":3600},
+  "unknown status": {"status":"denied"},
+  "pending with epoch times": {"status":"pending","user_agent":"x","created_at":1792633470000,"expires_at":1792633770000}
+}

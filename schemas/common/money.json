@@ -2,7 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.wasend.io/common/money.json",
   "title": "Money",
-  "description": "Decimal amount as a string, never a number, so no precision is lost.",
-  "type": "string",
-  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+  "description": "Amount and currency as one unit, like Shopify MoneyV2. The amount is a decimal string, never a number, so no precision is lost.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["amount", "currency"],
+  "properties": {
+    "amount": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code.",
+      "pattern": "^[A-Z]{3}$"
+    }
+  }
 }

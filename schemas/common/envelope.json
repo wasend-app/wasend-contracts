@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/common/envelope.json",
+  "title": "Envelope",
+  "description": "Keys every inbox event and socket frame carries. A variant composes one with allOf, narrows type to its const and closes the object with unevaluatedProperties: false. Frames carry no version field: a change is additive and ships consumer-first (ADR 0001).",
+  "$defs": {
+    "event": {
+      "title": "EventEnvelope",
+      "description": "API to gateway: which shop and phone number the event belongs to, and when it happened.",
+      "type": "object",
+      "required": ["type", "shop_id", "phone_number_id", "occurred_at"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shop_id": {
+          "$ref": "id.json#/$defs/numeric"
+        },
+        "phone_number_id": {
+          "$ref": "id.json#/$defs/numeric"
+        },
+        "occurred_at": {
+          "$ref": "timestamp.json"
+        }
+      }
+    },
+    "frame": {
+      "title": "FrameEnvelope",
+      "description": "Gateway to client: the journal position and when the frame was produced.",
+      "type": "object",
+      "required": ["type", "seq", "occurred_at"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Journal position of the frame in its inbox. 0 means an empty journal and only a resume frame sends it; every other frame narrows this to >= 1."
+        },
+        "occurred_at": {
+          "$ref": "timestamp.json"
+        }
+      }
+    }
+  }
+}

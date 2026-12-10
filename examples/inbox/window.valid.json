@@ -1,0 +1,5 @@
+{
+  "both windows closed": {"csw":null,"fep":null},
+  "only the customer service window open": {"csw":{"expires_at":"2026-01-16T10:00:00Z"},"fep":null},
+  "both windows open": {"csw":{"expires_at":"2026-01-16T10:00:00Z"},"fep":{"expires_at":"2026-01-18T10:00:00.5Z"}}
+}

@@ -1,0 +1,4 @@
+{
+  "mapped WSCode with Meta's raw text": {"code":"WS131047","reason":"reengagement_window_closed","message":"The 24 hour window is closed.","detail":"Re-engagement message"},
+  "no WSCode and no extra detail": {"code":null,"reason":"unknown","message":"Message undeliverable","detail":null}
+}

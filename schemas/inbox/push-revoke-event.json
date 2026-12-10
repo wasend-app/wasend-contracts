@@ -3,25 +3,12 @@
   "$id": "https://contracts.wasend.io/inbox/push-revoke-event.json",
   "x-producer": "wasend-api",
   "title": "PushRevokeEvent",
+  "description": "Inbox event the API posts to the gateway when a shop loses inbox push.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "kind",
-    "shop_id",
-    "phone_number_id"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/event" }],
+  "required": ["type"],
   "properties": {
-    "kind": {
-      "const": "push.revoke"
-    },
-    "shop_id": {
-      "type": "string",
-      "pattern": "^[0-9]+$"
-    },
-    "phone_number_id": {
-      "type": "string",
-      "pattern": "^[0-9]+$"
-    }
+    "type": { "const": "push.revoke" }
   },
-  "description": "Inbox event the API posts to the gateway when a shop loses inbox push."
+  "unevaluatedProperties": false
 }

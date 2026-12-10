@@ -3,30 +3,15 @@
   "$id": "https://contracts.wasend.io/inbox/activity-new-frame.json",
   "x-producer": "wasend-webhook",
   "title": "ActivityNewFrame",
+  "description": "Socket frame the inbox gateway sends.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "conversation_id",
-    "activity",
-    "seq"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "required": ["type", "seq", "conversation_id", "activity"],
   "properties": {
-    "type": {
-      "const": "activity.new"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "activity": {
-      "$ref": "activity.json"
-    },
-    "seq": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Journal position of the frame in its inbox."
-    }
+    "type": { "const": "activity.new" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "activity": { "$ref": "activity.json" }
   },
-  "description": "Socket frame the inbox gateway sends."
+  "unevaluatedProperties": false
 }

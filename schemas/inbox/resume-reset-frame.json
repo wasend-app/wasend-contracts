@@ -3,27 +3,17 @@
   "$id": "https://contracts.wasend.io/inbox/resume-reset-frame.json",
   "x-producer": "wasend-webhook",
   "title": "ResumeResetFrame",
+  "description": "Sent once after a resume the journal can no longer replay: the client must refetch.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "seq",
-    "floor"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "required": ["type", "floor"],
   "properties": {
-    "type": {
-      "const": "resume.reset"
-    },
-    "seq": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Head of the journal; 0 when it is empty."
-    },
+    "type": { "const": "resume.reset" },
     "floor": {
       "type": "integer",
       "minimum": 0,
       "description": "Oldest seq still replayable; 0 when the journal is empty."
     }
   },
-  "description": "Sent once after a resume: synced after replaying, reset when the client must refetch."
+  "unevaluatedProperties": false
 }

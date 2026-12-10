@@ -1,0 +1,4 @@
+{
+  "message_id as a number": {"message_id":1,"wamid":null,"status":"queued"},
+  "empty wamid instead of null": {"message_id":"m-1","wamid":"","status":"queued"}
+}

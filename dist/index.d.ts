@@ -1,5 +1,5 @@
 export type * from './types/inbox.js'
-import type { ActivityNewEvent, ActivityNewFrame, Activity, ConversationPage, ConversationPinnedEvent, ConversationPinnedFrame, ConversationReadEvent, ConversationReadFrame, ConversationUpdatedEvent, ConversationUpdatedFrame, Conversation, DeliveryFailure, Handoff, InboxEvent, MessageDirection, MessageNewFrame, MessageSentEvent, MessageStatusFrame, MessageStatus, MessageType, Message, PairClaim, PairOpen, PairRequest, PushRevokeEvent, Referral, ResumeResetFrame, ResumeSyncedFrame, SendMessageResult, SessionTokens, SocketFrame, TimelinePage, WindowPatch, ConversationWindow } from './types/inbox.js'
+import type { ActivityNewEvent, ActivityNewFrame, Activity, ConversationPage, ConversationPinnedEvent, ConversationPinnedFrame, ConversationReadEvent, ConversationReadFrame, ConversationUpdatedEvent, ConversationUpdatedFrame, Conversation, DeliveryFailure, Handoff, InboxEvent, MessageDirection, MessageNewFrame, MessageSentEvent, MessageStatusFrame, MessageStatus, MessageType, Message, PairClaim, PairOpen, PairRequest, PushRevokeEvent, Referral, ResumeResetFrame, ResumeSyncedFrame, SendMessageResult, SessionTokens, SocketFrame, TimelineItem, TimelinePage, WindowPatch, ConversationWindow } from './types/inbox.js'
 
 export interface ContractIssue {
   instancePath: string
@@ -52,6 +52,7 @@ export declare const validateResumeSyncedFrame: ValidateFunction<ResumeSyncedFra
 export declare const validateSendMessageResult: ValidateFunction<SendMessageResult>
 export declare const validateSessionTokens: ValidateFunction<SessionTokens>
 export declare const validateSocketFrame: ValidateFunction<SocketFrame>
+export declare const validateTimelineItem: ValidateFunction<TimelineItem>
 export declare const validateTimelinePage: ValidateFunction<TimelinePage>
 export declare const validateWindowPatch: ValidateFunction<WindowPatch>
 export declare const validateConversationWindow: ValidateFunction<ConversationWindow>
@@ -87,6 +88,15 @@ export declare function parseResumeSyncedFrame(value: unknown): ResumeSyncedFram
 export declare function parseSendMessageResult(value: unknown): SendMessageResult
 export declare function parseSessionTokens(value: unknown): SessionTokens
 export declare function parseSocketFrame(value: unknown): SocketFrame
+export declare function parseTimelineItem(value: unknown): TimelineItem
 export declare function parseTimelinePage(value: unknown): TimelinePage
 export declare function parseWindowPatch(value: unknown): WindowPatch
 export declare function parseConversationWindow(value: unknown): ConversationWindow
+
+export interface InvalidPageItem {
+  index: number
+  error: ContractError
+}
+
+export declare function parseConversationPageItems(value: unknown): Omit<ConversationPage, 'items'> & { items: Conversation[]; invalid: InvalidPageItem[] }
+export declare function parseTimelinePageItems(value: unknown): Omit<TimelinePage, 'items'> & { items: TimelineItem[]; invalid: InvalidPageItem[] }

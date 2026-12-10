@@ -1,0 +1,6 @@
+{
+  "synced ad": {"source_type":"ad","source_url":"https://fb.me/abc","headline":"Summer sale","body":"20% off","thumbnail_url":"https://cdn.example.com/t.jpg","referred_at":"2026-01-15T10:05:58Z","ad":{"ad_id":"120210000000001","name":"Summer sale","campaign_name":"Summer","adset_name":"India","ad_account_id":"1000200030004000"}},
+  "ad not yet synced from Meta": {"source_type":"ad","source_url":null,"headline":null,"body":null,"thumbnail_url":null,"referred_at":null,"ad":{"ad_id":"120210000000002","name":null,"campaign_name":null,"adset_name":null,"ad_account_id":null}},
+  "post referral": {"source_type":"post","source_url":"https://fb.me/post","headline":null,"body":null,"thumbnail_url":null,"referred_at":"2026-01-15T10:05:58Z","ad":null},
+  "referral without a source type": {"source_type":null,"source_url":null,"headline":null,"body":null,"thumbnail_url":null,"referred_at":null,"ad":null}
+}

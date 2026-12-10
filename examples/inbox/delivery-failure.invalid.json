@@ -1,0 +1,5 @@
+{
+  "without reason": {"code":null,"message":"Message undeliverable","detail":null},
+  "code that is not a WSCode": {"code":"131047","reason":"x","message":"x","detail":null},
+  "empty message": {"code":null,"reason":"x","message":"","detail":null}
+}

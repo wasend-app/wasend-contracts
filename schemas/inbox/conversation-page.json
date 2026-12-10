@@ -3,6 +3,7 @@
   "$id": "https://contracts.wasend.io/inbox/conversation-page.json",
   "x-producer": "wasend-api",
   "title": "ConversationPage",
+  "description": "Strict whole-page contract for producers and tests. Consumers read it with parseConversationPageItems, which validates each item on its own.",
   "type": "object",
   "additionalProperties": false,
   "required": [

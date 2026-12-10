@@ -1,0 +1,5 @@
+{
+  "open the customer service window only": {"csw":{"expires_at":"2026-01-16T10:00:00Z"}},
+  "close the free entry point window only": {"fep":null},
+  "open one window and close the other": {"csw":{"expires_at":"2026-01-16T10:00:00Z"},"fep":null}
+}

@@ -3,38 +3,14 @@
   "$id": "https://contracts.wasend.io/inbox/message-sent-event.json",
   "x-producer": "wasend-api",
   "title": "MessageSentEvent",
+  "description": "Inbox event the API posts to the gateway after an outbound message is sent. The API only emits it for a message that belongs to a conversation.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "kind",
-    "shop_id",
-    "conversation_id",
-    "phone_number_id",
-    "message"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/event" }],
+  "required": ["type", "conversation_id", "message"],
   "properties": {
-    "kind": {
-      "const": "message.sent"
-    },
-    "shop_id": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "conversation_id": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Null when the sent message is not linked to a conversation; the gateway must not fan it out.",
-      "minLength": 1
-    },
-    "phone_number_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "message": {
-      "$ref": "message.json"
-    }
+    "type": { "const": "message.sent" },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "message": { "$ref": "message.json" }
   },
-  "description": "Inbox event the API posts to the gateway after an outbound message is sent."
+  "unevaluatedProperties": false
 }

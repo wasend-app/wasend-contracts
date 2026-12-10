@@ -3,13 +3,8 @@
   "$id": "https://contracts.wasend.io/inbox/message.json",
   "x-producer": "wasend-api",
   "title": "Message",
-  "description": "A message on the wire, discriminated by type. Also produced by wasend-webhook for inbound and echo frames.",
+  "description": "A message on the wire, discriminated by type. Each variant composes the shared envelope and owns its payload. A stored type outside the list is sent as unsupported with payload null. Also produced by wasend-webhook for inbound and echo frames.",
   "type": "object",
-  "allOf": [
-    {
-      "$ref": "#/$defs/envelope"
-    }
-  ],
   "discriminator": {
     "propertyName": "type"
   },
@@ -38,6 +33,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "TextMessage"
     },
     {
@@ -64,6 +61,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "ImageMessage"
     },
     {
@@ -90,6 +89,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "VideoMessage"
     },
     {
@@ -116,6 +117,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "AudioMessage"
     },
     {
@@ -142,6 +145,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "DocumentMessage"
     },
     {
@@ -168,6 +173,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "StickerMessage"
     },
     {
@@ -194,6 +201,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "LocationMessage"
     },
     {
@@ -224,6 +233,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "ContactsMessage"
     },
     {
@@ -250,6 +261,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "InteractiveMessage"
     },
     {
@@ -276,6 +289,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "ButtonMessage"
     },
     {
@@ -302,6 +317,8 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "ReactionMessage"
     },
     {
@@ -328,9 +345,13 @@
           }
         }
       },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "TemplateMessage"
     },
     {
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
       "title": "UnsupportedMessage",
       "type": "object",
       "required": [
@@ -348,22 +369,19 @@
       }
     }
   ],
-  "unevaluatedProperties": false,
   "$defs": {
     "envelope": {
       "title": "MessageEnvelope",
-      "description": "Keys every message has; the variant matching type narrows payload.",
+      "description": "Keys every message has. payload is not here: each variant owns it, so the variant matching type fixes its shape (an unsupported message has payload null). The client derives the text preview from payload and the error text from failure.",
       "type": "object",
       "required": [
         "id",
         "kind",
         "direction",
         "type",
-        "payload",
-        "content",
         "metadata",
         "status",
-        "last_error_message",
+        "clicked_at",
         "failure",
         "idempotency_key",
         "wamid",
@@ -377,8 +395,7 @@
       ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "../common/id.json"
         },
         "kind": {
           "const": "message"
@@ -388,16 +405,6 @@
         },
         "type": {
           "$ref": "message-type.json"
-        },
-        "payload": {
-          "description": "Shape set by the variant matching type."
-        },
-        "content": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Null when the message has no plain-text preview."
         },
         "metadata": {
           "description": "Null when there is nothing to say; never {}.",
@@ -413,12 +420,16 @@
         "status": {
           "$ref": "message-status.json"
         },
-        "last_error_message": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Null unless Meta or the pipeline reported an error."
+        "clicked_at": {
+          "description": "Null until the customer clicked a link or button of the message.",
+          "anyOf": [
+            {
+              "$ref": "../common/timestamp.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "failure": {
           "description": "Null unless the message is terminated with a failure reason.",
@@ -440,28 +451,37 @@
           "minLength": 1
         },
         "wamid": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null until Meta accepts an outbound message.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "reply_to_wamid": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null unless the message replies to another.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "batch_id": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null unless the message was sent in a batch.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "origin": {
           "description": "Null for inbound messages and for sources the inbox does not label.",
@@ -557,12 +577,15 @@
               ]
             },
             "id": {
-              "type": [
-                "string",
-                "null"
-              ],
               "description": "Null for inbox, and when the source record is gone.",
-              "minLength": 1
+              "anyOf": [
+                {
+                  "$ref": "../common/id.json"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "name": {
               "type": [
@@ -579,24 +602,19 @@
           "additionalProperties": false,
           "required": [
             "type",
-            "id",
-            "name"
+            "widget"
           ],
           "properties": {
             "type": {
               "const": "widget"
             },
-            "id": {
+            "widget": {
               "type": "string",
               "enum": [
                 "chat_button",
                 "phone_collector",
                 "back_in_stock"
               ]
-            },
-            "name": {
-              "type": "null",
-              "description": "A widget has no name; the id is its label."
             }
           }
         }
@@ -628,12 +646,15 @@
           "description": "Null for legacy rows stored before the sender was recorded."
         },
         "id": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null unless a staff member or AI agent sent it.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "phone": {
           "description": "Null for a sender known only by BSUID, and for merchant messages.",
@@ -647,17 +668,21 @@
           ]
         },
         "bsuid": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null for a sender known only by phone.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
     "text": {
       "title": "TextBody",
+      "description": "Mirrors Meta's text object; preview_url is an optional send flag.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -676,70 +701,107 @@
       "title": "MediaBody",
       "type": "object",
       "additionalProperties": false,
-      "required": [],
+      "required": [
+        "id",
+        "mime_type",
+        "sha256",
+        "url",
+        "caption"
+      ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Meta media id, inbound only."
+          "$ref": "#/$defs/media_id"
         },
         "mime_type": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_mime_type"
         },
         "sha256": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_sha256"
         },
         "url": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Hosted copy of an inbound file."
-        },
-        "link": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Outbound, echo and history media."
+          "$ref": "#/$defs/media_url"
         },
         "caption": {
-          "type": "string"
+          "$ref": "#/$defs/media_caption"
         }
       }
+    },
+    "media_id": {
+      "description": "Meta media id. Null for outbound, echo and history media, which Meta never issued an id for.",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "media_mime_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the sender did not state one, as for outbound media.",
+      "minLength": 1
+    },
+    "media_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta sent no hash, as for outbound media.",
+      "minLength": 1
+    },
+    "media_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where to fetch the file: the hosted copy for inbound media, the sent link for outbound. Null when no copy is available.",
+      "format": "uri"
+    },
+    "media_caption": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the media has no caption."
     },
     "audio": {
       "title": "AudioBody",
       "type": "object",
       "additionalProperties": false,
-      "required": [],
+      "required": [
+        "id",
+        "mime_type",
+        "sha256",
+        "url",
+        "caption",
+        "voice"
+      ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Meta media id, inbound only."
+          "$ref": "#/$defs/media_id"
         },
         "mime_type": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_mime_type"
         },
         "sha256": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_sha256"
         },
         "url": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Hosted copy of an inbound file."
-        },
-        "link": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Outbound, echo and history media."
+          "$ref": "#/$defs/media_url"
         },
         "caption": {
-          "type": "string"
+          "$ref": "#/$defs/media_caption"
         },
         "voice": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True for a recorded voice note. Null when the sender did not say, as for outbound audio."
         }
       }
     },
@@ -747,36 +809,36 @@
       "title": "StickerBody",
       "type": "object",
       "additionalProperties": false,
-      "required": [],
+      "required": [
+        "id",
+        "mime_type",
+        "sha256",
+        "url",
+        "caption",
+        "animated"
+      ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Meta media id, inbound only."
+          "$ref": "#/$defs/media_id"
         },
         "mime_type": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_mime_type"
         },
         "sha256": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_sha256"
         },
         "url": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Hosted copy of an inbound file."
-        },
-        "link": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Outbound, echo and history media."
+          "$ref": "#/$defs/media_url"
         },
         "caption": {
-          "type": "string"
+          "$ref": "#/$defs/media_caption"
         },
         "animated": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Null when the sender did not say, as for outbound stickers."
         }
       }
     },
@@ -784,41 +846,42 @@
       "title": "DocumentBody",
       "type": "object",
       "additionalProperties": false,
-      "required": [],
+      "required": [
+        "id",
+        "mime_type",
+        "sha256",
+        "url",
+        "caption",
+        "filename"
+      ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Meta media id, inbound only."
+          "$ref": "#/$defs/media_id"
         },
         "mime_type": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_mime_type"
         },
         "sha256": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/media_sha256"
         },
         "url": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Hosted copy of an inbound file."
-        },
-        "link": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Outbound, echo and history media."
+          "$ref": "#/$defs/media_url"
         },
         "caption": {
-          "type": "string"
+          "$ref": "#/$defs/media_caption"
         },
         "filename": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the sender gave no file name."
         }
       }
     },
     "location": {
       "title": "LocationBody",
+      "description": "Mirrors Meta's location object; name, address and url are optional because Meta omits them.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -845,6 +908,7 @@
     },
     "contact": {
       "title": "ContactCard",
+      "description": "Mirrors Meta's contact object; everything except name is optional because Meta sends only the parts the card holds.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -895,7 +959,7 @@
                 "type": "string"
               },
               "wa_id": {
-                "type": "string"
+                "$ref": "../common/id.json"
               }
             }
           }
@@ -990,6 +1054,7 @@
     },
     "reply": {
       "title": "InteractiveReply",
+      "description": "Mirrors Meta's reply object; description is optional because Meta omits it for button replies.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -998,8 +1063,7 @@
       ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "../common/id.json"
         },
         "title": {
           "type": "string"
@@ -1067,6 +1131,7 @@
         },
         {
           "title": "OutboundInteractiveBody",
+          "description": "Interactive message WaSend sends, kept in Meta's request shape. header, body, footer and action are optional because each interactive type uses a different subset. The inbox reads none of them: the timeline shows a sent interactive message by its body text only.",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -1091,7 +1156,7 @@
             "header": {
               "type": "object",
               "x-passthrough": "meta",
-              "description": "Meta object stored verbatim; WaSend neither builds nor reads it."
+              "description": "Meta object WaSend builds for the send and stores verbatim; the inbox does not read it."
             },
             "body": {
               "$ref": "#/$defs/interactive_text"
@@ -1102,7 +1167,7 @@
             "action": {
               "type": "object",
               "x-passthrough": "meta",
-              "description": "Meta object stored verbatim; WaSend neither builds nor reads it."
+              "description": "Meta object (buttons, sections, catalog) WaSend builds for the send and stores verbatim; the inbox does not read it, so it has no typed subset."
             }
           }
         }
@@ -1123,6 +1188,7 @@
     },
     "button": {
       "title": "ButtonBody",
+      "description": "Mirrors Meta's quick-reply button object; payload is optional because Meta omits it when the button has none.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -1147,8 +1213,7 @@
       ],
       "properties": {
         "message_id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "../common/id.json"
         },
         "emoji": {
           "type": "string",
@@ -1158,6 +1223,7 @@
     },
     "template": {
       "title": "TemplateBody",
+      "description": "Mirrors Meta's template object; language.policy, components and parameters are optional because they exist only on what WaSend sent.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -1190,12 +1256,12 @@
         "components": {
           "type": "array",
           "x-passthrough": "meta",
-          "description": "Template definition, outbound only. Meta object stored verbatim; WaSend neither builds nor reads it."
+          "description": "Template definition, outbound only. Optional because inbound and history templates have none. Meta object WaSend builds for the send and stores verbatim; the inbox does not read it."
         },
         "parameters": {
           "type": "array",
           "x-passthrough": "meta",
-          "description": "Values sent, outbound only. Meta object stored verbatim; WaSend neither builds nor reads it."
+          "description": "Values sent, outbound only. Optional because inbound and history templates have none. Meta object WaSend builds for the send and stores verbatim; the inbox does not read it."
         },
         "rendered": {
           "description": "Null for a template no one rendered, such as coexistence history.",
@@ -1246,7 +1312,8 @@
               "type": "object",
               "additionalProperties": false,
               "required": [
-                "type"
+                "type",
+                "media_url"
               ],
               "properties": {
                 "type": {
@@ -1259,8 +1326,12 @@
                   ]
                 },
                 "media_url": {
-                  "type": "string",
-                  "minLength": 1
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Null for a location header, and when the header media was not stored.",
+                  "format": "uri"
                 }
               }
             },

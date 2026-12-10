@@ -1,0 +1,4 @@
+{
+  "synced after a replay": {"type":"resume.synced","seq":44,"floor":3,"occurred_at":"2026-01-15T10:05:00Z"},
+  "synced on an empty journal": {"type":"resume.synced","seq":0,"floor":0,"occurred_at":"2026-01-15T10:05:00Z"}
+}

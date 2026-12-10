@@ -1,0 +1,4 @@
+{
+  "page with a next cursor": {"items":[{"id":"0198f3a0-0000-7000-8000-0000000000c1","phone_number_id":"100200300400500","customer":{"id":null,"name":null,"phone":"84900000001","bsuid":null,"shopify_customer_id":null},"last_message":null,"referral":null,"unread_count":0,"pinned_at":null,"blocked_at":null,"window":{"csw":null,"fep":null},"last_event_at":null}],"next_cursor":"eyJ0IjoxfQ","has_more":true},
+  "last page": {"items":[],"next_cursor":null,"has_more":false}
+}

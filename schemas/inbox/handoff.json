@@ -20,9 +20,7 @@
       "format": "uri"
     },
     "expires_at": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Unix epoch in milliseconds."
+      "$ref": "../common/timestamp.json"
     }
   },
   "description": "POST /v1/sessions/handoff: a pre-approved code the admin opens in the chat app."

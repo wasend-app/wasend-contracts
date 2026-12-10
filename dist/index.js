@@ -15,7 +15,18 @@ const parser = (contract, validate) => (value) => {
   throw new ContractError(contract, validate.errors ?? [])
 }
 
-import { validateActivityNewEvent, validateActivityNewFrame, validateActivity, validateConversationPage, validateConversationPinnedEvent, validateConversationPinnedFrame, validateConversationReadEvent, validateConversationReadFrame, validateConversationUpdatedEvent, validateConversationUpdatedFrame, validateConversation, validateDeliveryFailure, validateHandoff, validateInboxEvent, validateMessageDirection, validateMessageNewFrame, validateMessageSentEvent, validateMessageStatusFrame, validateMessageStatus, validateMessageType, validateMessage, validatePairClaim, validatePairOpen, validatePairRequest, validatePushRevokeEvent, validateReferral, validateResumeResetFrame, validateResumeSyncedFrame, validateSendMessageResult, validateSessionTokens, validateSocketFrame, validateTimelinePage, validateWindowPatch, validateConversationWindow } from './validators/inbox.js'
+const pageParser = (contract, validateShell, itemContract, validateItem) => (value) => {
+  if (!validateShell(value)) throw new ContractError(contract, validateShell.errors ?? [])
+  const items = []
+  const invalid = []
+  value.items.forEach((item, index) => {
+    if (validateItem(item)) items.push(item)
+    else invalid.push({ index, error: new ContractError(itemContract, [...(validateItem.errors ?? [])]) })
+  })
+  return { ...value, items, invalid }
+}
+
+import { validateActivityNewEvent, validateActivityNewFrame, validateActivity, validateConversationPage, validateConversationPinnedEvent, validateConversationPinnedFrame, validateConversationReadEvent, validateConversationReadFrame, validateConversationUpdatedEvent, validateConversationUpdatedFrame, validateConversation, validateDeliveryFailure, validateHandoff, validateInboxEvent, validateMessageDirection, validateMessageNewFrame, validateMessageSentEvent, validateMessageStatusFrame, validateMessageStatus, validateMessageType, validateMessage, validatePairClaim, validatePairOpen, validatePairRequest, validatePushRevokeEvent, validateReferral, validateResumeResetFrame, validateResumeSyncedFrame, validateSendMessageResult, validateSessionTokens, validateSocketFrame, validateTimelineItem, validateTimelinePage, validateWindowPatch, validateConversationWindow, validateConversationPageShell, validateTimelinePageShell } from './validators/inbox.js'
 
 export {
   validateActivityNewEvent,
@@ -49,6 +60,7 @@ export {
   validateSendMessageResult,
   validateSessionTokens,
   validateSocketFrame,
+  validateTimelineItem,
   validateTimelinePage,
   validateWindowPatch,
   validateConversationWindow,
@@ -85,6 +97,9 @@ export const parseResumeSyncedFrame = parser('ResumeSyncedFrame', validateResume
 export const parseSendMessageResult = parser('SendMessageResult', validateSendMessageResult)
 export const parseSessionTokens = parser('SessionTokens', validateSessionTokens)
 export const parseSocketFrame = parser('SocketFrame', validateSocketFrame)
+export const parseTimelineItem = parser('TimelineItem', validateTimelineItem)
 export const parseTimelinePage = parser('TimelinePage', validateTimelinePage)
 export const parseWindowPatch = parser('WindowPatch', validateWindowPatch)
 export const parseConversationWindow = parser('ConversationWindow', validateConversationWindow)
+export const parseConversationPageItems = pageParser('ConversationPage', validateConversationPageShell, 'Conversation', validateConversation)
+export const parseTimelinePageItems = pageParser('TimelinePage', validateTimelinePageShell, 'TimelineItem', validateTimelineItem)

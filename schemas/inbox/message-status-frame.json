@@ -3,43 +3,20 @@
   "$id": "https://contracts.wasend.io/inbox/message-status-frame.json",
   "x-producer": "wasend-webhook",
   "title": "MessageStatusFrame",
+  "description": "Socket frame the inbox gateway sends. The gateway resolves the conversation from the wamid and sends nothing when it cannot.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "wamid",
-    "status",
-    "occurred_at",
-    "seq"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "required": ["type", "seq", "conversation_id", "wamid", "status"],
   "properties": {
-    "type": {
-      "const": "message.status"
-    },
-    "wamid": {
-      "type": "string",
-      "minLength": 1
-    },
-    "status": {
-      "$ref": "message-status.json"
-    },
-    "occurred_at": {
-      "$ref": "../common/timestamp.json"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Absent when the status callback carries no conversation."
-    },
+    "type": { "const": "message.status" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "wamid": { "$ref": "../common/id.json" },
+    "status": { "$ref": "message-status.json" },
     "window": {
       "$ref": "window-patch.json",
-      "description": "Absent when Meta reported no conversation expiry."
-    },
-    "seq": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Journal position of the frame in its inbox."
+      "description": "Optional because it is a patch: absent when Meta reported no conversation expiry, never {}."
     }
   },
-  "description": "Socket frame the inbox gateway sends."
+  "unevaluatedProperties": false
 }

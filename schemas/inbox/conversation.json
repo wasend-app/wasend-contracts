@@ -19,12 +19,10 @@
   ],
   "properties": {
     "id": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "../common/id.json"
     },
     "phone_number_id": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "customer": {
       "$ref": "#/$defs/customer"
@@ -100,20 +98,21 @@
       "required": [
         "id",
         "name",
-        "display_name",
         "phone",
-        "display_phone_number",
         "bsuid",
         "shopify_customer_id"
       ],
       "properties": {
         "id": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null when the contact is not a Shopify customer.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "name": {
           "type": [
@@ -121,10 +120,6 @@
             "null"
           ],
           "description": "Null when neither the contact nor the customer has a name.",
-          "minLength": 1
-        },
-        "display_name": {
-          "type": "string",
           "minLength": 1
         },
         "phone": {
@@ -138,28 +133,27 @@
             }
           ]
         },
-        "display_phone_number": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Null for a contact known only by BSUID.",
-          "pattern": "^\\+[0-9]{5,15}$"
-        },
         "bsuid": {
-          "type": [
-            "string",
-            "null"
-          ],
           "description": "Null for a contact known only by phone.",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "shopify_customer_id": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Null when the contact is not a Shopify customer."
+          "description": "Null when the contact is not a Shopify customer.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -177,8 +171,7 @@
       ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "../common/id.json"
         },
         "preview": {
           "type": "string",

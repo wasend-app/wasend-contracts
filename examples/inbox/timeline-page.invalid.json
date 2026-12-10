@@ -1,0 +1,5 @@
+{
+  "without since": {"items":[],"next_cursor":null,"has_more":false},
+  "one broken item fails the strict page": {"items":[{"id":"x-1","kind":"note"}],"next_cursor":null,"has_more":false,"since":null},
+  "empty since": {"items":[],"next_cursor":null,"has_more":false,"since":""}
+}

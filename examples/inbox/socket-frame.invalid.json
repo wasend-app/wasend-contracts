@@ -1,0 +1,7 @@
+{
+  "frame type a client has to ignore, not accept": {"type":"conversation.archived","seq":1,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
+  "kind as the discriminator": {"kind":"conversation.read","seq":1,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
+  "event shape is not a frame": {"type":"conversation.read","shop_id":"4001","phone_number_id":"100200300400500","occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
+  "heartbeat is not modelled": {"type":"pong"},
+  "not an object": null
+}

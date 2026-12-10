@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/common/id.json",
+  "title": "Id",
+  "description": "Every id on the wire is a string, never a number. Internal ids keep the format the producer stores (UUID, prefixed, wamid); the shape is opaque to consumers.",
+  "type": "string",
+  "minLength": 1,
+  "$defs": {
+    "numeric": {
+      "title": "NumericId",
+      "description": "Id issued by Shopify or Meta: a decimal integer carried as a digit string, so it never loses precision in JSON numbers.",
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    }
+  }
+}

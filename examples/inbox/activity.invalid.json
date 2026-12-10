@@ -1,0 +1,13 @@
+{
+  "type the contract does not know": {"id":"act_1","kind":"activity","type":"order_exchanged","occurred_at":null,"reference_id":null,"total":null,"item_count":null,"status":null},
+  "id without the act_ prefix": {"id":"1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":null,"total":null,"item_count":null,"status":null},
+  "derived reference kept on the wire": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference":"#5001","reference_id":"5001","total":null,"item_count":null,"status":null},
+  "amount and currency as separate fields": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":"5001","amount":"10.00","currency":"USD","item_count":null,"status":null},
+  "total amount as a number": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":"5001","total":{"amount":10,"currency":"USD"},"item_count":null,"status":null},
+  "total with a lowercase currency": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":"5001","total":{"amount":"10.00","currency":"usd"},"item_count":null,"status":null},
+  "english status label": {"id":"act_1","kind":"activity","type":"checkout_abandoned","occurred_at":null,"reference_id":"5001","total":null,"item_count":null,"status":"Abandoned"},
+  "reference_id as a number": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":5001,"total":null,"item_count":null,"status":null},
+  "reference_id that is not digits": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":"gid://shopify/Order/5001","total":null,"item_count":null,"status":null},
+  "negative item count": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":null,"total":null,"item_count":-1,"status":null},
+  "missing status": {"id":"act_1","kind":"activity","type":"order_paid","occurred_at":null,"reference_id":null,"total":null,"item_count":null}
+}

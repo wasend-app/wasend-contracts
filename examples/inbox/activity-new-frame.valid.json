@@ -1,0 +1,3 @@
+{
+  "order delivered": {"type":"activity.new","seq":30,"occurred_at":"2026-01-18T09:00:01Z","conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","activity":{"id":"act_0198f3a0-aaaa-7000-8000-000000000004","kind":"activity","type":"order_delivered","occurred_at":"2026-01-18T09:00:00Z","reference_id":"5001234567890","total":{"amount":"1499.00","currency":"INR"},"item_count":3,"status":null}}
+}

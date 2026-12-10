@@ -21,22 +21,32 @@ shape; the migration step fixes the side that differs. Sources: api = presenters
 | D12 | Meta-authored nodes: outbound `interactive.header/action`, `nfm_reply`, `template.components/parameters` | stored verbatim | stored verbatim | not read | open objects marked `x-passthrough: meta`, the only exception to `additionalProperties: false` |
 | D13 | `has_more` | boolean | n/a | `has_more === true`, anything else is false | required boolean |
 | D14 | frame `seq` | n/a | journal autoincrement, starts at 1 | any integer | integer >= 1; resume `seq`/`floor` >= 0 |
-| D15 | `phone`, `display_phone_number`, `currency`, `amount` formats | spec: non-empty string | n/a | non-empty string | tightened: digits only, `+` and digits, `^[A-Z]{3}$`, decimal string |
+| D15 | `phone`, `display_phone_number`, `currency`, `amount` formats | spec: non-empty string; `display_phone_number` = `'+'.phone` in `ConversationPresenter` | n/a | non-empty string | `phone` digits only, `currency` `^[A-Z]{3}$`, `amount` decimal string (production matches all three: 3472/3485 phones digits, 2 empty strings already nulled by the presenter). `display_phone_number` is derived, so it is dropped; the FE formats `+` + `phone` |
+| D16 | handoff and pair `expires_at`, `created_at` | n/a | unix epoch milliseconds (`pairSession.ts`, session controller) | number | `Timestamp`: RFC 3339 UTC ending in `Z`, like every other point in time; only durations (`expires_in`) stay numeric seconds |
+| D17 | `checkout_abandoned` activity `amount` | `abandoned_checkouts.total_price` is `numeric`, serialised as whatever the cast yields | n/a | string | `Money` decimal string; the API casts at the presenter |
+| D18 | `checkout_abandoned` `occurred_at`, failure event times | `abandoned_checkouts.abandoned_at`, `message_error_events.*_at` are `timestamp without time zone` | n/a | ISO | `Timestamp`; the API formats them as UTC `Z` at the presenter |
 
 Not modelled: `realtime.cases.json` (Pusher shop sync events, not inbox), the `ping`/`pong` heartbeat, `POST /v1/pair/{code}/approve`.
 
-## Case deviations
+## Final design decisions
 
-Each row is a `cases.json` example whose outcome under the schemas differs from its `expect`. The test fails when this list and reality
-differ.
+Each row changes a producer, a consumer or both. Canonical examples are in `examples/inbox/`; the old per-repo `cases.json` copies are replaced by them.
 
-| source | file | group | case | expect | drift |
-| --- | --- | --- | --- | --- | --- |
-| fe | conversations | socket_events | socket message new with both windows | valid | D6 |
-| fe | conversations | socket_events | socket message new without a window patch | valid | D6 |
-| webhook | conversations | socket_events | socket message new with both windows | valid | D6 |
-| webhook | conversations | socket_events | socket message new without a window patch | valid | D6 |
-| webhook | messages | cases | text outbound failed keeps its error | valid | D4 |
-| webhook | messages | cases | text outbound failed at send time carries its WSCode | valid | D4 |
-| webhook | messages | cases | text outbound failed by webhook derives its WSCode from the error event | valid | D4 |
-| webhook | messages | cases | text outbound failed by webhook with an unmapped code keeps Meta's text | valid | D4 |
+| # | change | producer changes | consumers change |
+| --- | --- | --- | --- |
+| D19 | `payload` belongs to each message variant; `unsupported` has `payload: null` | api, webhook: send `null` for unsupported | fe: narrow by `type` only |
+| D20 | `message.sent` event `conversation_id` required non-empty | api: never emit without a conversation | webhook: drop the null guard |
+| D21 | derived fields removed: `customer.display_name`, activity `reference` and English `status`, message `content` and `last_error_message` | api: stop sending them | fe: derive display name (`name` else `+phone`), `#`+`reference_id`, label from `type`, preview from `payload`, error text from `failure.message` |
+| D22 | activity `status` is the raw `AbandonedCheckoutStatus` (`PENDING ABANDONED COMPLETED RECOVERED EXPIRED`) for `checkout_abandoned`, else null | api: send the enum value, null for orders | fe: map to label |
+| D23 | every id is a string: numeric Shopify and Meta ids (`shop_id`, `phone_number_id`, `shopify_customer_id`, `reference_id`, `ad_id`, `ad_account_id`) are digit strings | api: cast `shop_id`, `shopify_customer_id`, activity `reference_id` to string | webhook: `shop_id` string; fe: `shopify_customer_id` string |
+| D24 | events and frames are discriminated by `type`, not `kind` | api: rename `kind` to `type` in every event | webhook: read `type` |
+| D25 | enum growth policy; activity type `other` added | api: map unknown activity types to `other` | fe, chat-fe: handle `other`, ignore unknown frame `type`, parse pages per item |
+| D26 | shared envelopes: events `{type, shop_id, phone_number_id, occurred_at}`, frames `{type, seq, occurred_at}` | api: add `occurred_at` and, for read/updated/pinned events, `shop_id`; webhook: add `occurred_at` to every frame (resume frames included) | webhook: read `shop_id` from every event |
+| D27 | required and nullable instead of optional: `message.status` frame `conversation_id` (required, non-null), `message.new` `contact_name`, media body keys, template header `media_url` | webhook: resolve the conversation before emitting a status frame; send `contact_name: null` for outbound; api: send every media key | fe: read null instead of absent |
+| D28 | media: one nullable `url` replaces `url` and `link`; Meta `id` stays | api, webhook: write `url` | fe: `mappers.ts` stops choosing by direction |
+| D29 | `Money` is `{amount, currency}`; activity `total: Money \| null` replaces `amount` and `currency` | api: one object | fe: read `total` |
+| D30 | `WidgetOrigin` is `{type: "widget", widget}` with no `id` or `name` | api: rename | fe: read `widget` |
+| D31 | `clicked` leaves `MessageStatus`; a click is `clicked_at: Timestamp \| null` on the message. fe shows a link icon for `clicked` today (`MessageMeta.tsx`) | api: keep the status internally, expose `clicked_at` | fe: show the icon when `clicked_at` is set; `inboxCache.ts` rank drops `clicked` |
+| D32 | referral ad: `performance_url` replaced by `ad_account_id` | api: send the account id | fe: build the Ads Manager link |
+| D33 | outbound interactive `header` and `action` stay `x-passthrough: meta` (WaSend builds them, the inbox does not read them: `mappers.ts` sets `buttons: []`) | none | none |
+| D34 | `message.status` frame `status` never `clicked` | webhook: unchanged, Meta sends none | fe: drop `clicked` from its status type |

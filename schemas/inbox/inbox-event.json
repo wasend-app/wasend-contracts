@@ -3,29 +3,15 @@
   "$id": "https://contracts.wasend.io/inbox/inbox-event.json",
   "x-producer": "wasend-api",
   "title": "InboxEvent",
-  "description": "Body of event in POST /api/v1/inbox/events.",
+  "description": "Body of event in POST /api/v1/inbox/events, discriminated by type.",
   "type": "object",
-  "discriminator": {
-    "propertyName": "kind"
-  },
+  "discriminator": { "propertyName": "type" },
   "oneOf": [
-    {
-      "$ref": "message-sent-event.json"
-    },
-    {
-      "$ref": "conversation-updated-event.json"
-    },
-    {
-      "$ref": "conversation-read-event.json"
-    },
-    {
-      "$ref": "conversation-pinned-event.json"
-    },
-    {
-      "$ref": "activity-new-event.json"
-    },
-    {
-      "$ref": "push-revoke-event.json"
-    }
+    { "$ref": "message-sent-event.json" },
+    { "$ref": "conversation-updated-event.json" },
+    { "$ref": "conversation-read-event.json" },
+    { "$ref": "conversation-pinned-event.json" },
+    { "$ref": "activity-new-event.json" },
+    { "$ref": "push-revoke-event.json" }
   ]
 }

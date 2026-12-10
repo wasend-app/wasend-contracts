@@ -1,0 +1,4 @@
+{
+  "conversation pinned": {"type":"conversation.pinned","shop_id":"4001","phone_number_id":"100200300400500","occurred_at":"2026-01-15T10:00:00Z","conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","pinned":true},
+  "conversation unpinned": {"type":"conversation.pinned","shop_id":"4001","phone_number_id":"100200300400500","occurred_at":"2026-01-15T10:01:00Z","conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","pinned":false}
+}

@@ -3,39 +3,24 @@
   "$id": "https://contracts.wasend.io/inbox/message-new-frame.json",
   "x-producer": "wasend-webhook",
   "title": "MessageNewFrame",
+  "description": "Socket frame the inbox gateway sends.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "conversation_id",
-    "message",
-    "seq"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "required": ["type", "seq", "conversation_id", "message", "contact_name"],
   "properties": {
-    "type": {
-      "const": "message.new"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "message": {
-      "$ref": "message.json"
-    },
+    "type": { "const": "message.new" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "message": { "$ref": "message.json" },
     "contact_name": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Inbound only: the WhatsApp profile name, else the phone or BSUID."
+      "type": ["string", "null"],
+      "description": "Null for outbound messages. For inbound, the WhatsApp profile name, else the phone or BSUID.",
+      "minLength": 1
     },
     "window": {
       "$ref": "window-patch.json",
-      "description": "Absent when there is nothing to patch."
-    },
-    "seq": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Journal position of the frame in its inbox."
+      "description": "Optional because it is a patch: absent when there is nothing to patch, never {}."
     }
   },
-  "description": "Socket frame the inbox gateway sends."
+  "unevaluatedProperties": false
 }

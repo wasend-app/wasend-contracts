@@ -20,12 +20,34 @@ const contracts = schemas.filter(({ domain }) => domain !== 'common')
 
 const domainsOf = (list) => [...new Set(list.map(({ domain }) => domain))]
 
+const pages = contracts
+  .filter(({ schema }) => schema.properties?.items?.type === 'array')
+  .map(({ name, domain, schema }) => {
+    const itemBase = schema.properties.items.items.$ref.replace(/\.json$/, '')
+    const item = contracts.find((contract) => contract.domain === domain && contract.base === itemBase)
+
+    return {
+      name,
+      domain,
+      item: item.name,
+      shell: { ...schema, $id: schema.$id.replace(/\.json$/, '.shell.json'), properties: { ...schema.properties, items: { type: 'array' } } }
+    }
+  })
+for (const { shell } of pages) ajv.addSchema(shell)
+
 for (const domain of domainsOf(contracts)) {
   const members = contracts.filter((contract) => contract.domain === domain)
+  const domainPages = pages.filter((page) => page.domain === domain)
   const staged = join(STAGING, `${domain}.mjs`)
   writeFileSync(
     staged,
-    standaloneCode(ajv, Object.fromEntries(members.map(({ name, schema }) => [`validate${name}`, schema.$id])))
+    standaloneCode(
+      ajv,
+      Object.fromEntries([
+        ...members.map(({ name, schema }) => [`validate${name}`, schema.$id]),
+        ...domainPages.map(({ name, shell }) => [`validate${name}Shell`, shell.$id])
+      ])
+    )
   )
 
   await build({
@@ -46,6 +68,10 @@ for (const domain of domainsOf(contracts)) {
       `import type { ${members.map(({ name }) => name).join(', ')} } from '../types/${domain}.js'`,
       `import type { ValidateFunction } from '../index.js'`,
       ...members.map(({ name }) => `export declare const validate${name}: ValidateFunction<${name}>`),
+      ...domainPages.map(
+        ({ name }) =>
+          `export declare const validate${name}Shell: ValidateFunction<Omit<${name}, 'items'> & { items: unknown[] }>`
+      ),
       ''
     ].join('\n')
   )
@@ -55,6 +81,28 @@ rmSync(STAGING, { recursive: true, force: true })
 
 const domains = domainsOf(contracts)
 
+const TYPE_SOURCES = join(DIST, '.type-sources')
+
+const withVariantPropertiesInAllOf = (node) => {
+  if (Array.isArray(node)) return node.map(withVariantPropertiesInAllOf)
+  if (node === null || typeof node !== 'object') return node
+
+  const copy = Object.fromEntries(Object.entries(node).map(([key, child]) => [key, withVariantPropertiesInAllOf(child)]))
+  if (!copy.oneOf) return copy
+
+  return {
+    ...copy,
+    oneOf: copy.oneOf.map(({ allOf, properties, required, type, title, ...rest }) =>
+      allOf && properties ? { ...rest, title, allOf: [...allOf, { type, required, properties }] } : { allOf, properties, required, type, title, ...rest }
+    )
+  }
+}
+
+for (const { domain, base, schema } of schemas) {
+  mkdirSync(join(TYPE_SOURCES, domain), { recursive: true })
+  writeFileSync(join(TYPE_SOURCES, domain, `${base}.json`), JSON.stringify(withVariantPropertiesInAllOf(schema)))
+}
+
 for (const domain of domains) {
   const members = contracts.filter((contract) => contract.domain === domain)
   const root = {
@@ -62,7 +110,7 @@ for (const domain of domains) {
     anyOf: members.map(({ base }) => ({ $ref: `./${domain}/${base}.json` }))
   }
   const types = await compile(root, root.title, {
-    cwd: SCHEMAS,
+    cwd: TYPE_SOURCES,
     bannerComment: '',
     additionalProperties: false,
     declareExternallyReferenced: true,
@@ -73,6 +121,8 @@ for (const domain of domains) {
   })
   writeFileSync(join(TYPES, `${domain}.d.ts`), types)
 }
+
+rmSync(TYPE_SOURCES, { recursive: true, force: true })
 
 const index = [
   `export class ContractError extends Error {`,
@@ -92,12 +142,23 @@ const index = [
   `  throw new ContractError(contract, validate.errors ?? [])`,
   `}`,
   ``,
+  `const pageParser = (contract, validateShell, itemContract, validateItem) => (value) => {`,
+  `  if (!validateShell(value)) throw new ContractError(contract, validateShell.errors ?? [])`,
+  `  const items = []`,
+  `  const invalid = []`,
+  `  value.items.forEach((item, index) => {`,
+  `    if (validateItem(item)) items.push(item)`,
+  `    else invalid.push({ index, error: new ContractError(itemContract, [...(validateItem.errors ?? [])]) })`,
+  `  })`,
+  `  return { ...value, items, invalid }`,
+  `}`,
+  ``,
   ...domains.map(
     (domain) =>
-      `import { ${contracts
-        .filter((contract) => contract.domain === domain)
-        .map(({ name }) => `validate${name}`)
-        .join(', ')} } from './validators/${domain}.js'`
+      `import { ${[
+        ...contracts.filter((contract) => contract.domain === domain).map(({ name }) => `validate${name}`),
+        ...pages.filter((page) => page.domain === domain).map(({ name }) => `validate${name}Shell`)
+      ].join(', ')} } from './validators/${domain}.js'`
   ),
   ``,
   `export {`,
@@ -105,6 +166,10 @@ const index = [
   `}`,
   ``,
   ...contracts.map(({ name }) => `export const parse${name} = parser('${name}', validate${name})`),
+  ...pages.map(
+    ({ name, item }) =>
+      `export const parse${name}Items = pageParser('${name}', validate${name}Shell, '${item}', validate${item})`
+  ),
   ``
 ].join('\n')
 
@@ -141,6 +206,16 @@ const declarations = [
   ...contracts.map(({ name }) => `export declare const validate${name}: ValidateFunction<${name}>`),
   ``,
   ...contracts.map(({ name }) => `export declare function parse${name}(value: unknown): ${name}`),
+  ``,
+  `export interface InvalidPageItem {`,
+  `  index: number`,
+  `  error: ContractError`,
+  `}`,
+  ``,
+  ...pages.map(
+    ({ name, item }) =>
+      `export declare function parse${name}Items(value: unknown): Omit<${name}, 'items'> & { items: ${item}[]; invalid: InvalidPageItem[] }`
+  ),
   ``
 ].join('\n')
 

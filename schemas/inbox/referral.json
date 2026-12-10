@@ -84,12 +84,11 @@
         "name",
         "campaign_name",
         "adset_name",
-        "performance_url"
+        "ad_account_id"
       ],
       "properties": {
         "ad_id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "../common/id.json#/$defs/numeric"
         },
         "name": {
           "type": [
@@ -112,12 +111,16 @@
           ],
           "description": "Null until the ad is synced from Meta."
         },
-        "performance_url": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Null when the ad has no synced ad account."
+        "ad_account_id": {
+          "description": "Meta ad account the client builds the performance link from. Null when the ad has no synced ad account.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     }

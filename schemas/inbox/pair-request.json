@@ -36,14 +36,10 @@
           "minLength": 1
         },
         "created_at": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Unix epoch in milliseconds."
+          "$ref": "../common/timestamp.json"
         },
         "expires_at": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Unix epoch in milliseconds."
+          "$ref": "../common/timestamp.json"
         }
       }
     },

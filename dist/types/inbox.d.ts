@@ -30,17 +30,43 @@ export type InboxContract =
   | SendMessageResult
   | SessionTokens
   | SocketFrame
+  | TimelineItem
   | TimelinePage
   | WindowPatch2
   | ConversationWindow
 /**
- * ISO 8601 UTC date-time.
+ * Inbox event the API posts to the gateway.
+ */
+export type ActivityNewEvent = EventEnvelope & {
+  type: 'activity.new'
+  conversation_id: Id
+  activity: Activity
+}
+/**
+ * Id issued by Shopify or Meta: a decimal integer carried as a digit string, so it never loses precision in JSON numbers.
+ */
+export type NumericId = string
+/**
+ * RFC 3339 date-time in UTC, always ending in Z. Never unix seconds or a local offset; producers convert at their boundary (Meta unix strings in the webhook, Carbon in the API).
  */
 export type Timestamp = string
 /**
- * Decimal amount as a string, never a number, so no precision is lost.
+ * Every id on the wire is a string, never a number. Internal ids keep the format the producer stores (UUID, prefixed, wamid); the shape is opaque to consumers.
  */
-export type Money = string
+export type Id = string
+/**
+ * Every id on the wire is a string, never a number. Internal ids keep the format the producer stores (UUID, prefixed, wamid); the shape is opaque to consumers.
+ */
+export type Id1 = string
+/**
+ * Socket frame the inbox gateway sends.
+ */
+export type ActivityNewFrame = FrameEnvelope & {
+  type: 'activity.new'
+  seq: number
+  conversation_id: Id
+  activity: Activity
+}
 /**
  * E.164 number as digits only, without the leading +.
  */
@@ -64,17 +90,64 @@ export type MessageType =
   | 'template'
   | 'unsupported'
 /**
- * DeliveryStatus in wasend-api.
+ * DeliveryStatus in wasend-api, without clicked: a click is a timestamp on the message (clicked_at), not a status.
  */
 export type MessageStatus =
-  'queued' | 'sending' | 'sent' | 'delivered' | 'read' | 'clicked' | 'failed' | 'rejected' | 'cancelled' | 'skipped'
+  'queued' | 'sending' | 'sent' | 'delivered' | 'read' | 'failed' | 'rejected' | 'cancelled' | 'skipped'
 /**
  * Null on the last page.
  */
 export type NextCursor = string | null
 export type HasMore = boolean
 /**
- * Body of event in POST /api/v1/inbox/events.
+ * Inbox event the API posts to the gateway.
+ */
+export type ConversationPinnedEvent = EventEnvelope & {
+  type: 'conversation.pinned'
+  conversation_id: Id
+  pinned: boolean
+}
+/**
+ * Socket frame the inbox gateway sends.
+ */
+export type ConversationPinnedFrame = FrameEnvelope & {
+  type: 'conversation.pinned'
+  seq: number
+  conversation_id: Id
+  pinned: boolean
+}
+/**
+ * Inbox event the API posts to the gateway.
+ */
+export type ConversationReadEvent = EventEnvelope & {
+  type: 'conversation.read'
+  conversation_id: Id
+}
+/**
+ * Socket frame the inbox gateway sends.
+ */
+export type ConversationReadFrame = FrameEnvelope & {
+  type: 'conversation.read'
+  seq: number
+  conversation_id: Id
+}
+/**
+ * Inbox event the API posts to the gateway.
+ */
+export type ConversationUpdatedEvent = EventEnvelope & {
+  type: 'conversation.updated'
+  conversation_id: Id
+}
+/**
+ * Socket frame the inbox gateway sends.
+ */
+export type ConversationUpdatedFrame = FrameEnvelope & {
+  type: 'conversation.updated'
+  seq: number
+  conversation_id: Id
+}
+/**
+ * Body of event in POST /api/v1/inbox/events, discriminated by type.
  */
 export type InboxEvent =
   | MessageSentEvent
@@ -84,26 +157,118 @@ export type InboxEvent =
   | ActivityNewEvent
   | PushRevokeEvent
 /**
- * A message on the wire, discriminated by type. Also produced by wasend-webhook for inbound and echo frames.
+ * Inbox event the API posts to the gateway after an outbound message is sent. The API only emits it for a message that belongs to a conversation.
  */
-export type Message = MessageEnvelope &
-  (
-    | TextMessage
-    | ImageMessage
-    | VideoMessage
-    | AudioMessage
-    | DocumentMessage
-    | StickerMessage
-    | LocationMessage
-    | ContactsMessage
-    | InteractiveMessage
-    | ButtonMessage
-    | ReactionMessage
-    | TemplateMessage
-    | UnsupportedMessage
-  )
+export type MessageSentEvent = EventEnvelope & {
+  type: 'message.sent'
+  conversation_id: Id
+  message: Message
+}
+/**
+ * A message on the wire, discriminated by type. Each variant composes the shared envelope and owns its payload. A stored type outside the list is sent as unsupported with payload null. Also produced by wasend-webhook for inbound and echo frames.
+ */
+export type Message =
+  | TextMessage
+  | ImageMessage
+  | VideoMessage
+  | AudioMessage
+  | DocumentMessage
+  | StickerMessage
+  | LocationMessage
+  | ContactsMessage
+  | InteractiveMessage
+  | ButtonMessage
+  | ReactionMessage
+  | TemplateMessage
+  | UnsupportedMessage
+export type TextMessage = MessageEnvelope & {
+  type: 'text'
+  payload: TextPayload
+}
 export type MessageOrigin = LabelledOrigin | WidgetOrigin
+export type ImageMessage = MessageEnvelope & {
+  type: 'image'
+  payload: ImagePayload
+}
+export type VideoMessage = MessageEnvelope & {
+  type: 'video'
+  payload: VideoPayload
+}
+export type AudioMessage = MessageEnvelope & {
+  type: 'audio'
+  payload: AudioPayload
+}
+export type DocumentMessage = MessageEnvelope & {
+  type: 'document'
+  payload: DocumentPayload
+}
+export type StickerMessage = MessageEnvelope & {
+  type: 'sticker'
+  payload: StickerPayload
+}
+export type LocationMessage = MessageEnvelope & {
+  type: 'location'
+  payload: LocationPayload
+}
+export type ContactsMessage = MessageEnvelope & {
+  type: 'contacts'
+  payload: ContactsPayload
+}
+export type InteractiveMessage = MessageEnvelope & {
+  type: 'interactive'
+  payload: InteractivePayload
+}
 export type InteractiveBody = ButtonReplyBody | ListReplyBody | FlowReplyBody | OutboundInteractiveBody
+export type ButtonMessage = MessageEnvelope & {
+  type: 'button'
+  payload: ButtonPayload
+}
+export type ReactionMessage = MessageEnvelope & {
+  type: 'reaction'
+  payload: ReactionPayload
+}
+export type TemplateMessage = MessageEnvelope & {
+  type: 'template'
+  payload: TemplatePayload
+}
+export type UnsupportedMessage = MessageEnvelope & {
+  type: 'unsupported'
+  /**
+   * An unsupported message never carries a payload.
+   */
+  payload: null
+}
+/**
+ * Inbox event the API posts to the gateway when a shop loses inbox push.
+ */
+export type PushRevokeEvent = EventEnvelope & {
+  type: 'push.revoke'
+}
+/**
+ * Socket frame the inbox gateway sends.
+ */
+export type MessageNewFrame = FrameEnvelope & {
+  type: 'message.new'
+  seq: number
+  conversation_id: Id
+  message: Message
+  /**
+   * Null for outbound messages. For inbound, the WhatsApp profile name, else the phone or BSUID.
+   */
+  contact_name: string | null
+  window?: WindowPatch
+}
+/**
+ * Socket frame the inbox gateway sends. The gateway resolves the conversation from the wamid and sends nothing when it cannot.
+ */
+export type MessageStatusFrame = FrameEnvelope & {
+  type: 'message.status'
+  seq: number
+  conversation_id: Id
+  wamid: Id
+  status: MessageStatus
+  window?: WindowPatch1
+}
 /**
  * GET /v1/pair/{code}: polled by the device until approved or expired.
  */
@@ -112,6 +277,26 @@ export type PairClaim = PairPending | PairExpired | PairApproved
  * GET /v1/pair/{code}/request.
  */
 export type PairRequest = PairPending | PairExpired
+/**
+ * Sent once after a resume the journal can no longer replay: the client must refetch.
+ */
+export type ResumeResetFrame = FrameEnvelope & {
+  type: 'resume.reset'
+  /**
+   * Oldest seq still replayable; 0 when the journal is empty.
+   */
+  floor: number
+}
+/**
+ * Sent once after a resume replayed the journal: the client is up to date.
+ */
+export type ResumeSyncedFrame = FrameEnvelope & {
+  type: 'resume.synced'
+  /**
+   * Oldest seq still replayable; 0 when the journal is empty.
+   */
+  floor: number
+}
 export type SocketFrame =
   | MessageNewFrame
   | MessageStatusFrame
@@ -121,20 +306,29 @@ export type SocketFrame =
   | ConversationUpdatedFrame
   | ResumeSyncedFrame
   | ResumeResetFrame
+/**
+ * One entry of a conversation timeline. kind (message or activity) names the entity; it is not an event discriminator.
+ */
+export type TimelineItem = Message | Activity
 
 /**
- * Inbox event the API posts to the gateway.
+ * API to gateway: which shop and phone number the event belongs to, and when it happened.
  */
-export interface ActivityNewEvent {
-  kind: 'activity.new'
-  conversation_id: string
-  phone_number_id: string
-  shop_id: number
-  activity: Activity
+export interface EventEnvelope {
+  type: string
+  shop_id: NumericId
+  phone_number_id: NumericId
+  occurred_at: Timestamp
 }
+/**
+ * A Shopify order or checkout event shown in the timeline. The client derives labels and the '#'-prefixed reference from type and reference_id.
+ */
 export interface Activity {
-  id: string
+  id: Id1
   kind: 'activity'
+  /**
+   * Enum growth: a producer maps an activity type the consumers do not know to other, and ships a new type consumer-first.
+   */
   type:
     | 'order_created'
     | 'order_paid'
@@ -143,55 +337,60 @@ export interface Activity {
     | 'order_cancelled'
     | 'order_refunded'
     | 'checkout_abandoned'
+    | 'other'
   /**
    * Null when the Shopify event carried no time.
    */
   occurred_at: Timestamp | null
   /**
-   * Null when the order or checkout has no Shopify id.
+   * Shopify order or checkout id. Null when the order or checkout has no Shopify id.
    */
-  reference: string | null
+  reference_id: NumericId | null
   /**
-   * Null when the order or checkout has no Shopify id.
+   * Null when the Shopify event carried no total or no currency.
    */
-  reference_id: string | null
-  /**
-   * Null when the Shopify event carried no total.
-   */
-  amount: Money | null
-  /**
-   * Null when the Shopify event carried no currency.
-   */
-  currency: string | null
+  total: Money | null
   /**
    * Null when the line items were not stored.
    */
   item_count: number | null
   /**
-   * Null when the activity type has no label.
+   * Raw AbandonedCheckoutStatus of a checkout_abandoned activity. Null for every other type, which carries no status beyond type.
    */
-  status: string | null
+  status: 'PENDING' | 'ABANDONED' | 'COMPLETED' | 'RECOVERED' | 'EXPIRED' | null
 }
 /**
- * Socket frame the inbox gateway sends.
+ * Amount and currency as one unit, like Shopify MoneyV2. The amount is a decimal string, never a number, so no precision is lost.
  */
-export interface ActivityNewFrame {
-  type: 'activity.new'
-  conversation_id: string
-  activity: Activity
+export interface Money {
+  amount: string
   /**
-   * Journal position of the frame in its inbox.
+   * ISO 4217 code.
+   */
+  currency: string
+}
+/**
+ * Gateway to client: the journal position and when the frame was produced.
+ */
+export interface FrameEnvelope {
+  type: string
+  /**
+   * Journal position of the frame in its inbox. 0 means an empty journal and only a resume frame sends it; every other frame narrows this to >= 1.
    */
   seq: number
+  occurred_at: Timestamp
 }
+/**
+ * Strict whole-page contract for producers and tests. Consumers read it with parseConversationPageItems, which validates each item on its own.
+ */
 export interface ConversationPage {
   items: Conversation[]
   next_cursor: NextCursor
   has_more: HasMore
 }
 export interface Conversation {
-  id: string
-  phone_number_id: string
+  id: Id
+  phone_number_id: NumericId
   customer: ConversationCustomer
   /**
    * Null when the conversation has no message yet.
@@ -220,31 +419,26 @@ export interface ConversationCustomer {
   /**
    * Null when the contact is not a Shopify customer.
    */
-  id: string | null
+  id: Id | null
   /**
    * Null when neither the contact nor the customer has a name.
    */
   name: string | null
-  display_name: string
   /**
    * Null for a contact known only by BSUID.
    */
   phone: Phone | null
   /**
-   * Null for a contact known only by BSUID.
-   */
-  display_phone_number: string | null
-  /**
    * Null for a contact known only by phone.
    */
-  bsuid: string | null
+  bsuid: Id | null
   /**
    * Null when the contact is not a Shopify customer.
    */
-  shopify_customer_id: number | null
+  shopify_customer_id: NumericId | null
 }
 export interface LastMessage {
-  id: string
+  id: Id
   /**
    * Content cut at 120 characters plus an ellipsis; empty for media without caption.
    */
@@ -285,7 +479,7 @@ export interface Referral {
   ad: ReferralAd | null
 }
 export interface ReferralAd {
-  ad_id: string
+  ad_id: NumericId
   /**
    * Null until the ad is synced from Meta.
    */
@@ -299,9 +493,9 @@ export interface ReferralAd {
    */
   adset_name: string | null
   /**
-   * Null when the ad has no synced ad account.
+   * Meta ad account the client builds the performance link from. Null when the ad has no synced ad account.
    */
-  performance_url: string | null
+  ad_account_id: NumericId | null
 }
 export interface ConversationWindow {
   /**
@@ -315,65 +509,6 @@ export interface ConversationWindow {
 }
 export interface WindowEntry {
   expires_at: Timestamp
-}
-/**
- * Inbox event the API posts to the gateway.
- */
-export interface ConversationPinnedEvent {
-  kind: 'conversation.pinned'
-  conversation_id: string
-  phone_number_id: string
-  pinned: boolean
-}
-/**
- * Socket frame the inbox gateway sends.
- */
-export interface ConversationPinnedFrame {
-  type: 'conversation.pinned'
-  conversation_id: string
-  pinned: boolean
-  /**
-   * Journal position of the frame in its inbox.
-   */
-  seq: number
-}
-/**
- * Inbox event the API posts to the gateway.
- */
-export interface ConversationReadEvent {
-  kind: 'conversation.read'
-  conversation_id: string
-  phone_number_id: string
-}
-/**
- * Socket frame the inbox gateway sends.
- */
-export interface ConversationReadFrame {
-  type: 'conversation.read'
-  conversation_id: string
-  /**
-   * Journal position of the frame in its inbox.
-   */
-  seq: number
-}
-/**
- * Inbox event the API posts to the gateway.
- */
-export interface ConversationUpdatedEvent {
-  kind: 'conversation.updated'
-  conversation_id: string
-  phone_number_id: string
-}
-/**
- * Socket frame the inbox gateway sends.
- */
-export interface ConversationUpdatedFrame {
-  type: 'conversation.updated'
-  conversation_id: string
-  /**
-   * Journal position of the frame in its inbox.
-   */
-  seq: number
 }
 /**
  * Why a terminated message failed.
@@ -396,51 +531,25 @@ export interface DeliveryFailure {
 export interface Handoff {
   code: string
   url: string
-  /**
-   * Unix epoch in milliseconds.
-   */
-  expires_at: number
+  expires_at: Timestamp
 }
 /**
- * Inbox event the API posts to the gateway after an outbound message is sent.
- */
-export interface MessageSentEvent {
-  kind: 'message.sent'
-  shop_id: number
-  /**
-   * Null when the sent message is not linked to a conversation; the gateway must not fan it out.
-   */
-  conversation_id: string | null
-  phone_number_id: string
-  message: Message
-}
-/**
- * Keys every message has; the variant matching type narrows payload.
+ * Keys every message has. payload is not here: each variant owns it, so the variant matching type fixes its shape (an unsupported message has payload null). The client derives the text preview from payload and the error text from failure.
  */
 export interface MessageEnvelope {
-  id: string
+  id: Id
   kind: 'message'
   direction: MessageDirection
   type: MessageType
-  /**
-   * Shape set by the variant matching type.
-   */
-  payload: {
-    [k: string]: unknown | undefined
-  }
-  /**
-   * Null when the message has no plain-text preview.
-   */
-  content: string | null
   /**
    * Null when there is nothing to say; never {}.
    */
   metadata: MessageMetadata | null
   status: MessageStatus
   /**
-   * Null unless Meta or the pipeline reported an error.
+   * Null until the customer clicked a link or button of the message.
    */
-  last_error_message: string | null
+  clicked_at: Timestamp | null
   /**
    * Null unless the message is terminated with a failure reason.
    */
@@ -452,15 +561,15 @@ export interface MessageEnvelope {
   /**
    * Null until Meta accepts an outbound message.
    */
-  wamid: string | null
+  wamid: Id | null
   /**
    * Null unless the message replies to another.
    */
-  reply_to_wamid: string | null
+  reply_to_wamid: Id | null
   /**
    * Null unless the message was sent in a batch.
    */
-  batch_id: string | null
+  batch_id: Id | null
   /**
    * Null for inbound messages and for sources the inbox does not label.
    */
@@ -488,7 +597,7 @@ export interface LabelledOrigin {
   /**
    * Null for inbox, and when the source record is gone.
    */
-  id: string | null
+  id: Id | null
   /**
    * Null for inbox, and when the source record has no name.
    */
@@ -496,11 +605,7 @@ export interface LabelledOrigin {
 }
 export interface WidgetOrigin {
   type: 'widget'
-  id: 'chat_button' | 'phone_collector' | 'back_in_stock'
-  /**
-   * A widget has no name; the id is its label.
-   */
-  name: null
+  widget: 'chat_button' | 'phone_collector' | 'back_in_stock'
 }
 export interface MessageSender {
   /**
@@ -510,7 +615,7 @@ export interface MessageSender {
   /**
    * Null unless a staff member or AI agent sent it.
    */
-  id: string | null
+  id: Id | null
   /**
    * Null for a sender known only by BSUID, and for merchant messages.
    */
@@ -518,132 +623,139 @@ export interface MessageSender {
   /**
    * Null for a sender known only by phone.
    */
-  bsuid: string | null
-}
-export interface TextMessage {
-  type: 'text'
-  payload: TextPayload
+  bsuid: Id | null
 }
 export interface TextPayload {
   text: TextBody
 }
+/**
+ * Mirrors Meta's text object; preview_url is an optional send flag.
+ */
 export interface TextBody {
   body: string
   preview_url?: boolean
-}
-export interface ImageMessage {
-  type: 'image'
-  payload: ImagePayload
 }
 export interface ImagePayload {
   image: MediaBody
 }
 export interface MediaBody {
   /**
-   * Meta media id, inbound only.
+   * Meta media id. Null for outbound, echo and history media, which Meta never issued an id for.
    */
-  id?: string
-  mime_type?: string
-  sha256?: string
+  id: Id | null
   /**
-   * Hosted copy of an inbound file.
+   * Null when the sender did not state one, as for outbound media.
    */
-  url?: string
+  mime_type: string | null
   /**
-   * Outbound, echo and history media.
+   * Null when Meta sent no hash, as for outbound media.
    */
-  link?: string
-  caption?: string
-}
-export interface VideoMessage {
-  type: 'video'
-  payload: VideoPayload
+  sha256: string | null
+  /**
+   * Where to fetch the file: the hosted copy for inbound media, the sent link for outbound. Null when no copy is available.
+   */
+  url: string | null
+  /**
+   * Null when the media has no caption.
+   */
+  caption: string | null
 }
 export interface VideoPayload {
   video: MediaBody
-}
-export interface AudioMessage {
-  type: 'audio'
-  payload: AudioPayload
 }
 export interface AudioPayload {
   audio: AudioBody
 }
 export interface AudioBody {
   /**
-   * Meta media id, inbound only.
+   * Meta media id. Null for outbound, echo and history media, which Meta never issued an id for.
    */
-  id?: string
-  mime_type?: string
-  sha256?: string
+  id: Id | null
   /**
-   * Hosted copy of an inbound file.
+   * Null when the sender did not state one, as for outbound media.
    */
-  url?: string
+  mime_type: string | null
   /**
-   * Outbound, echo and history media.
+   * Null when Meta sent no hash, as for outbound media.
    */
-  link?: string
-  caption?: string
-  voice?: boolean
-}
-export interface DocumentMessage {
-  type: 'document'
-  payload: DocumentPayload
+  sha256: string | null
+  /**
+   * Where to fetch the file: the hosted copy for inbound media, the sent link for outbound. Null when no copy is available.
+   */
+  url: string | null
+  /**
+   * Null when the media has no caption.
+   */
+  caption: string | null
+  /**
+   * True for a recorded voice note. Null when the sender did not say, as for outbound audio.
+   */
+  voice: boolean | null
 }
 export interface DocumentPayload {
   document: DocumentBody
 }
 export interface DocumentBody {
   /**
-   * Meta media id, inbound only.
+   * Meta media id. Null for outbound, echo and history media, which Meta never issued an id for.
    */
-  id?: string
-  mime_type?: string
-  sha256?: string
+  id: Id | null
   /**
-   * Hosted copy of an inbound file.
+   * Null when the sender did not state one, as for outbound media.
    */
-  url?: string
+  mime_type: string | null
   /**
-   * Outbound, echo and history media.
+   * Null when Meta sent no hash, as for outbound media.
    */
-  link?: string
-  caption?: string
-  filename?: string
-}
-export interface StickerMessage {
-  type: 'sticker'
-  payload: StickerPayload
+  sha256: string | null
+  /**
+   * Where to fetch the file: the hosted copy for inbound media, the sent link for outbound. Null when no copy is available.
+   */
+  url: string | null
+  /**
+   * Null when the media has no caption.
+   */
+  caption: string | null
+  /**
+   * Null when the sender gave no file name.
+   */
+  filename: string | null
 }
 export interface StickerPayload {
   sticker: StickerBody
 }
 export interface StickerBody {
   /**
-   * Meta media id, inbound only.
+   * Meta media id. Null for outbound, echo and history media, which Meta never issued an id for.
    */
-  id?: string
-  mime_type?: string
-  sha256?: string
+  id: Id | null
   /**
-   * Hosted copy of an inbound file.
+   * Null when the sender did not state one, as for outbound media.
    */
-  url?: string
+  mime_type: string | null
   /**
-   * Outbound, echo and history media.
+   * Null when Meta sent no hash, as for outbound media.
    */
-  link?: string
-  caption?: string
-  animated?: boolean
-}
-export interface LocationMessage {
-  type: 'location'
-  payload: LocationPayload
+  sha256: string | null
+  /**
+   * Where to fetch the file: the hosted copy for inbound media, the sent link for outbound. Null when no copy is available.
+   */
+  url: string | null
+  /**
+   * Null when the media has no caption.
+   */
+  caption: string | null
+  /**
+   * Null when the sender did not say, as for outbound stickers.
+   */
+  animated: boolean | null
 }
 export interface LocationPayload {
   location: LocationBody
 }
+/**
+ * Mirrors Meta's location object; name, address and url are optional because Meta omits them.
+ */
 export interface LocationBody {
   latitude: number
   longitude: number
@@ -651,16 +763,15 @@ export interface LocationBody {
   address?: string
   url?: string
 }
-export interface ContactsMessage {
-  type: 'contacts'
-  payload: ContactsPayload
-}
 export interface ContactsPayload {
   /**
    * @minItems 1
    */
   contacts: [ContactCard, ...ContactCard[]]
 }
+/**
+ * Mirrors Meta's contact object; everything except name is optional because Meta sends only the parts the card holds.
+ */
 export interface ContactCard {
   name: ContactName
   phones?: ContactPhone[]
@@ -681,7 +792,7 @@ export interface ContactName {
 export interface ContactPhone {
   phone?: string
   type?: string
-  wa_id?: string
+  wa_id?: Id
 }
 export interface ContactEmail {
   email?: string
@@ -705,10 +816,6 @@ export interface ContactUrl {
   url?: string
   type?: string
 }
-export interface InteractiveMessage {
-  type: 'interactive'
-  payload: InteractivePayload
-}
 export interface InteractivePayload {
   interactive: InteractiveBody
 }
@@ -716,8 +823,11 @@ export interface ButtonReplyBody {
   type: 'button_reply'
   button_reply: InteractiveReply
 }
+/**
+ * Mirrors Meta's reply object; description is optional because Meta omits it for button replies.
+ */
 export interface InteractiveReply {
-  id: string
+  id: Id
   title: string
   description?: string
 }
@@ -732,6 +842,9 @@ export interface FlowReplyBody {
    */
   nfm_reply: {}
 }
+/**
+ * Interactive message WaSend sends, kept in Meta's request shape. header, body, footer and action are optional because each interactive type uses a different subset. The inbox reads none of them: the timeline shows a sent interactive message by its body text only.
+ */
 export interface OutboundInteractiveBody {
   type:
     | 'button'
@@ -745,60 +858,54 @@ export interface OutboundInteractiveBody {
     | 'address_message'
     | 'call_permission_request'
   /**
-   * Meta object stored verbatim; WaSend neither builds nor reads it.
+   * Meta object WaSend builds for the send and stores verbatim; the inbox does not read it.
    */
   header?: {}
   body?: InteractiveText
   footer?: InteractiveText
   /**
-   * Meta object stored verbatim; WaSend neither builds nor reads it.
+   * Meta object (buttons, sections, catalog) WaSend builds for the send and stores verbatim; the inbox does not read it, so it has no typed subset.
    */
   action?: {}
 }
 export interface InteractiveText {
   text: string
 }
-export interface ButtonMessage {
-  type: 'button'
-  payload: ButtonPayload
-}
 export interface ButtonPayload {
   button: ButtonBody
 }
+/**
+ * Mirrors Meta's quick-reply button object; payload is optional because Meta omits it when the button has none.
+ */
 export interface ButtonBody {
   text: string
   payload?: string
-}
-export interface ReactionMessage {
-  type: 'reaction'
-  payload: ReactionPayload
 }
 export interface ReactionPayload {
   reaction: ReactionBody
 }
 export interface ReactionBody {
-  message_id: string
+  message_id: Id
   /**
    * Empty when the customer removed the reaction.
    */
   emoji: string
 }
-export interface TemplateMessage {
-  type: 'template'
-  payload: TemplatePayload
-}
 export interface TemplatePayload {
   template: TemplateBody
 }
+/**
+ * Mirrors Meta's template object; language.policy, components and parameters are optional because they exist only on what WaSend sent.
+ */
 export interface TemplateBody {
   name: string
   language: TemplateLanguage
   /**
-   * Template definition, outbound only. Meta object stored verbatim; WaSend neither builds nor reads it.
+   * Template definition, outbound only. Optional because inbound and history templates have none. Meta object WaSend builds for the send and stores verbatim; the inbox does not read it.
    */
   components?: unknown[]
   /**
-   * Values sent, outbound only. Meta object stored verbatim; WaSend neither builds nor reads it.
+   * Values sent, outbound only. Optional because inbound and history templates have none. Meta object WaSend builds for the send and stores verbatim; the inbox does not read it.
    */
   parameters?: unknown[]
   /**
@@ -831,46 +938,17 @@ export interface RenderedTextHeader {
 }
 export interface RenderedMediaHeader {
   type: 'image' | 'video' | 'document' | 'location'
-  media_url?: string
+  /**
+   * Null for a location header, and when the header media was not stored.
+   */
+  media_url: string | null
 }
 export interface RenderedButton {
   type: string
   text: string
 }
-export interface UnsupportedMessage {
-  type: 'unsupported'
-  /**
-   * An unsupported message never carries a payload.
-   */
-  payload: null
-}
 /**
- * Inbox event the API posts to the gateway when a shop loses inbox push.
- */
-export interface PushRevokeEvent {
-  kind: 'push.revoke'
-  shop_id: string
-  phone_number_id: string
-}
-/**
- * Socket frame the inbox gateway sends.
- */
-export interface MessageNewFrame {
-  type: 'message.new'
-  conversation_id: string
-  message: Message
-  /**
-   * Inbound only: the WhatsApp profile name, else the phone or BSUID.
-   */
-  contact_name?: string
-  window?: WindowPatch
-  /**
-   * Journal position of the frame in its inbox.
-   */
-  seq: number
-}
-/**
- * Absent when there is nothing to patch.
+ * Optional because it is a patch: absent when there is nothing to patch, never {}.
  */
 export interface WindowPatch {
   /**
@@ -883,25 +961,7 @@ export interface WindowPatch {
   fep?: WindowEntry | null
 }
 /**
- * Socket frame the inbox gateway sends.
- */
-export interface MessageStatusFrame {
-  type: 'message.status'
-  wamid: string
-  status: MessageStatus
-  occurred_at: Timestamp
-  /**
-   * Absent when the status callback carries no conversation.
-   */
-  conversation_id?: string
-  window?: WindowPatch1
-  /**
-   * Journal position of the frame in its inbox.
-   */
-  seq: number
-}
-/**
- * Absent when Meta reported no conversation expiry.
+ * Optional because it is a patch: absent when Meta reported no conversation expiry, never {}.
  */
 export interface WindowPatch1 {
   /**
@@ -916,14 +976,8 @@ export interface WindowPatch1 {
 export interface PairPending {
   status: 'pending'
   user_agent: string
-  /**
-   * Unix epoch in milliseconds.
-   */
-  created_at: number
-  /**
-   * Unix epoch in milliseconds.
-   */
-  expires_at: number
+  created_at: Timestamp
+  expires_at: Timestamp
 }
 export interface PairExpired {
   status: 'expired'
@@ -942,45 +996,14 @@ export interface PairApproved {
  */
 export interface PairOpen {
   code: string
-  /**
-   * Unix epoch in milliseconds.
-   */
-  expires_at: number
-}
-/**
- * Sent once after a resume: synced after replaying, reset when the client must refetch.
- */
-export interface ResumeResetFrame {
-  type: 'resume.reset'
-  /**
-   * Head of the journal; 0 when it is empty.
-   */
-  seq: number
-  /**
-   * Oldest seq still replayable; 0 when the journal is empty.
-   */
-  floor: number
-}
-/**
- * Sent once after a resume: synced after replaying, reset when the client must refetch.
- */
-export interface ResumeSyncedFrame {
-  type: 'resume.synced'
-  /**
-   * Head of the journal; 0 when it is empty.
-   */
-  seq: number
-  /**
-   * Oldest seq still replayable; 0 when the journal is empty.
-   */
-  floor: number
+  expires_at: Timestamp
 }
 export interface SendMessageResult {
-  message_id: string
+  message_id: Id
   /**
    * Null while the message is still queued.
    */
-  wamid: string | null
+  wamid: Id | null
   status: MessageStatus
 }
 /**
@@ -994,8 +1017,11 @@ export interface SessionTokens {
    */
   expires_in: number
 }
+/**
+ * Strict whole-page contract for producers and tests. Consumers read it with parseTimelinePageItems, which validates each item on its own.
+ */
 export interface TimelinePage {
-  items: (Message | Activity)[]
+  items: TimelineItem[]
   next_cursor: NextCursor
   has_more: HasMore
   /**

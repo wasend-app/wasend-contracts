@@ -1,0 +1,6 @@
+{
+  "has_more as a string": {"items":[],"next_cursor":null,"has_more":"false"},
+  "empty cursor": {"items":[],"next_cursor":"","has_more":false},
+  "one broken item fails the strict page": {"items":[{"id":"c-1"}],"next_cursor":null,"has_more":false},
+  "without has_more": {"items":[],"next_cursor":null}
+}

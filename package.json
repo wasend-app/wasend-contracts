@@ -6,6 +6,7 @@
   "sideEffects": false,
   "files": [
     "dist",
+    "examples",
     "schemas"
   ],
   "exports": {
@@ -17,7 +18,8 @@
       "types": "./dist/validators/*.d.ts",
       "default": "./dist/validators/*.js"
     },
-    "./schemas/*": "./schemas/*"
+    "./schemas/*": "./schemas/*",
+    "./examples/*": "./examples/*"
   },
   "scripts": {
     "build": "node scripts/build.mjs && tsc -p tsconfig.json",

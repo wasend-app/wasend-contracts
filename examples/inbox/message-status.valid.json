@@ -1,0 +1,11 @@
+{
+  "queued": "queued",
+  "sending": "sending",
+  "sent": "sent",
+  "delivered": "delivered",
+  "read": "read",
+  "failed": "failed",
+  "rejected": "rejected",
+  "cancelled": "cancelled",
+  "skipped": "skipped"
+}

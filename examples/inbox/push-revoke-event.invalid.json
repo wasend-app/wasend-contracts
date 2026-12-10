@@ -1,0 +1,5 @@
+{
+  "without occurred_at": {"type":"push.revoke","shop_id":"4001","phone_number_id":"100200300400500"},
+  "phone_number_id that is not digits": {"type":"push.revoke","shop_id":"4001","phone_number_id":"pn-1","occurred_at":"2026-01-15T10:00:00Z"},
+  "kind instead of type": {"kind":"push.revoke","shop_id":"4001","phone_number_id":"100200300400500","occurred_at":"2026-01-15T10:00:00Z"}
+}

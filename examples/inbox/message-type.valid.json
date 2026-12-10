@@ -1,0 +1,15 @@
+{
+  "text": "text",
+  "image": "image",
+  "video": "video",
+  "audio": "audio",
+  "document": "document",
+  "sticker": "sticker",
+  "location": "location",
+  "contacts": "contacts",
+  "interactive": "interactive",
+  "button": "button",
+  "reaction": "reaction",
+  "template": "template",
+  "unsupported": "unsupported"
+}

@@ -1,0 +1,5 @@
+{
+  "kind the timeline does not know": {"id":"x-1","kind":"note","body":"internal note"},
+  "message kind with an activity body": {"id":"act_1","kind":"message","type":"order_paid","occurred_at":null,"reference_id":null,"total":null,"item_count":null,"status":null},
+  "activity kind with a message body": {"id":"act_1","kind":"activity","direction":"inbound","type":"text","payload":{"text":{"body":"Hi"}}}
+}

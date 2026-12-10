@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/timeline-item.json",
+  "x-producer": "wasend-api",
+  "title": "TimelineItem",
+  "description": "One entry of a conversation timeline. kind (message or activity) names the entity; it is not an event discriminator.",
+  "oneOf": [{ "$ref": "message.json" }, { "$ref": "activity.json" }]
+}

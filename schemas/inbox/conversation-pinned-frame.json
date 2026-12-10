@@ -3,30 +3,15 @@
   "$id": "https://contracts.wasend.io/inbox/conversation-pinned-frame.json",
   "x-producer": "wasend-webhook",
   "title": "ConversationPinnedFrame",
+  "description": "Socket frame the inbox gateway sends.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "conversation_id",
-    "pinned",
-    "seq"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "required": ["type", "seq", "conversation_id", "pinned"],
   "properties": {
-    "type": {
-      "const": "conversation.pinned"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "pinned": {
-      "type": "boolean"
-    },
-    "seq": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Journal position of the frame in its inbox."
-    }
+    "type": { "const": "conversation.pinned" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "pinned": { "type": "boolean" }
   },
-  "description": "Socket frame the inbox gateway sends."
+  "unevaluatedProperties": false
 }

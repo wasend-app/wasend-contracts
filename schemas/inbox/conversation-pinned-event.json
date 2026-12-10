@@ -3,29 +3,14 @@
   "$id": "https://contracts.wasend.io/inbox/conversation-pinned-event.json",
   "x-producer": "wasend-api",
   "title": "ConversationPinnedEvent",
+  "description": "Inbox event the API posts to the gateway.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "kind",
-    "conversation_id",
-    "phone_number_id",
-    "pinned"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/event" }],
+  "required": ["type", "conversation_id", "pinned"],
   "properties": {
-    "kind": {
-      "const": "conversation.pinned"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "phone_number_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "pinned": {
-      "type": "boolean"
-    }
+    "type": { "const": "conversation.pinned" },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "pinned": { "type": "boolean" }
   },
-  "description": "Inbox event the API posts to the gateway."
+  "unevaluatedProperties": false
 }

@@ -3,34 +3,14 @@
   "$id": "https://contracts.wasend.io/inbox/activity-new-event.json",
   "x-producer": "wasend-api",
   "title": "ActivityNewEvent",
+  "description": "Inbox event the API posts to the gateway.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "kind",
-    "conversation_id",
-    "phone_number_id",
-    "shop_id",
-    "activity"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/event" }],
+  "required": ["type", "conversation_id", "activity"],
   "properties": {
-    "kind": {
-      "const": "activity.new"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "phone_number_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "shop_id": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "activity": {
-      "$ref": "activity.json"
-    }
+    "type": { "const": "activity.new" },
+    "conversation_id": { "$ref": "../common/id.json" },
+    "activity": { "$ref": "activity.json" }
   },
-  "description": "Inbox event the API posts to the gateway."
+  "unevaluatedProperties": false
 }

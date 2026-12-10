@@ -3,22 +3,13 @@
   "$id": "https://contracts.wasend.io/inbox/activity.json",
   "x-producer": "wasend-api",
   "title": "Activity",
+  "description": "A Shopify order or checkout event shown in the timeline. The client derives labels and the '#'-prefixed reference from type and reference_id.",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "id",
-    "kind",
-    "type",
-    "occurred_at",
-    "reference",
-    "reference_id",
-    "amount",
-    "currency",
-    "item_count",
-    "status"
-  ],
+  "required": ["id", "kind", "type", "occurred_at", "reference_id", "total", "item_count", "status"],
   "properties": {
     "id": {
+      "$ref": "../common/id.json",
       "type": "string",
       "pattern": "^act_.+$"
     },
@@ -26,6 +17,7 @@
       "const": "activity"
     },
     "type": {
+      "description": "Enum growth: a producer maps an activity type the consumers do not know to other, and ships a new type consumer-first.",
       "type": "string",
       "enum": [
         "order_created",
@@ -34,70 +26,31 @@
         "order_delivered",
         "order_cancelled",
         "order_refunded",
-        "checkout_abandoned"
+        "checkout_abandoned",
+        "other"
       ]
     },
     "occurred_at": {
       "description": "Null when the Shopify event carried no time.",
-      "anyOf": [
-        {
-          "$ref": "../common/timestamp.json"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "reference": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Null when the order or checkout has no Shopify id.",
-      "minLength": 1
+      "anyOf": [{ "$ref": "../common/timestamp.json" }, { "type": "null" }]
     },
     "reference_id": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Null when the order or checkout has no Shopify id.",
-      "minLength": 1
+      "description": "Shopify order or checkout id. Null when the order or checkout has no Shopify id.",
+      "anyOf": [{ "$ref": "../common/id.json#/$defs/numeric" }, { "type": "null" }]
     },
-    "amount": {
-      "description": "Null when the Shopify event carried no total.",
-      "anyOf": [
-        {
-          "$ref": "../common/money.json"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "currency": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Null when the Shopify event carried no currency.",
-      "pattern": "^[A-Z]{3}$"
+    "total": {
+      "description": "Null when the Shopify event carried no total or no currency.",
+      "anyOf": [{ "$ref": "../common/money.json" }, { "type": "null" }]
     },
     "item_count": {
-      "type": [
-        "integer",
-        "null"
-      ],
+      "type": ["integer", "null"],
       "minimum": 0,
       "description": "Null when the line items were not stored."
     },
     "status": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Null when the activity type has no label.",
-      "minLength": 1
+      "type": ["string", "null"],
+      "enum": ["PENDING", "ABANDONED", "COMPLETED", "RECOVERED", "EXPIRED", null],
+      "description": "Raw AbandonedCheckoutStatus of a checkout_abandoned activity. Null for every other type, which carries no status beyond type."
     }
   }
 }

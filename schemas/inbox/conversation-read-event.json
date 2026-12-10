@@ -3,25 +3,13 @@
   "$id": "https://contracts.wasend.io/inbox/conversation-read-event.json",
   "x-producer": "wasend-api",
   "title": "ConversationReadEvent",
+  "description": "Inbox event the API posts to the gateway.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "kind",
-    "conversation_id",
-    "phone_number_id"
-  ],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/event" }],
+  "required": ["type", "conversation_id"],
   "properties": {
-    "kind": {
-      "const": "conversation.read"
-    },
-    "conversation_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "phone_number_id": {
-      "type": "string",
-      "minLength": 1
-    }
+    "type": { "const": "conversation.read" },
+    "conversation_id": { "$ref": "../common/id.json" }
   },
-  "description": "Inbox event the API posts to the gateway."
+  "unevaluatedProperties": false
 }

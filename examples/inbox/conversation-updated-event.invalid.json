@@ -1,0 +1,5 @@
+{
+  "without shop_id": {"type":"conversation.updated","phone_number_id":"100200300400500","occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
+  "empty conversation_id": {"type":"conversation.updated","shop_id":"4001","phone_number_id":"100200300400500","occurred_at":"2026-01-15T10:00:00Z","conversation_id":""},
+  "occurred_at with an offset": {"type":"conversation.updated","shop_id":"4001","phone_number_id":"100200300400500","occurred_at":"2026-01-15T17:00:00+07:00","conversation_id":"c-1"}
+}

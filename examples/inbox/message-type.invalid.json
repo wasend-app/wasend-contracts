@@ -1,0 +1,4 @@
+{
+  "type a producer must map to unsupported": "poll",
+  "order is not a message type": "order"
+}

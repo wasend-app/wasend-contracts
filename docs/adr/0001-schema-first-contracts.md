@@ -10,6 +10,11 @@ Decision:
 - The generated TS types are the domain types; snake_case is kept. A `to*` mapper exists only for a genuinely derived model.
 - Validators are precompiled ajv standalone code, so ajv never ships in a consumer bundle.
 - Every key is required; a nullable value carries a `description` saying why it can be null; objects are closed (`additionalProperties: false`).
+- Every point in time is `common/timestamp.json` (RFC 3339 UTC ending in `Z`); unix values are converted at the producer's boundary. Only durations are numbers, in seconds and named `*_in`.
+- Every id is a string (`common/id.json`); ids issued by Shopify or Meta are digit strings (`$defs/numeric`). Money is `{amount, currency}` (`common/money.json`). Derived or presentation values (labels, `display_name`, `#`-references, message `content`) are not on the wire; the client derives them.
+- Events and socket frames are discriminated by `type` and compose `common/envelope.json` (events `{type, shop_id, phone_number_id, occurred_at}`, frames `{type, seq, occurred_at}`). `kind` only names the entity of a timeline item (message or activity). Frames carry no version field; a change is additive and follows the growth policy below.
+- Enum growth: a new enum value, frame or event type ships consumer-first (wasend-fe and wasend-chat-fe deployed before the producer emits it). An enum with a natural fallback has a fallback value producers map unknowns to (message type `unsupported`, activity type `other`). Socket clients ignore an unknown frame `type`. Page parsers validate per item, report invalid items to telemetry and skip them (`parseConversationPageItems`, `parseTimelinePageItems`).
+- Canonical examples live in `examples/inbox/<schema>.valid.json` and `.invalid.json`; they are shipped so consumers reuse them in their contract tests.
 - Consumers pin by git SHA: they reference `git+ssh://git@github.com:wasend-app/wasend-contracts.git#<branch>` and CI resolves it to a commit.
 - Branch per environment, as in the other repos: `develop`, `staging`, `main`, promoted together with each release (`develop → staging → main`). wasend-api CI checks out the same-named branch for schema tests.
 - Expand/contract: add a field as optional first, deploy the producer, then the consumers; tighten or remove it in a later release. Never rename or retype a field in one step.

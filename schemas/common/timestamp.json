@@ -2,7 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.wasend.io/common/timestamp.json",
   "title": "Timestamp",
-  "description": "ISO 8601 UTC date-time.",
+  "description": "RFC 3339 date-time in UTC, always ending in Z. Never unix seconds or a local offset; producers convert at their boundary (Meta unix strings in the webhook, Carbon in the API).",
   "type": "string",
-  "format": "date-time"
+  "format": "date-time",
+  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
 }
