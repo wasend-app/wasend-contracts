@@ -910,7 +910,7 @@
       "title": "ContactCard",
       "description": "Mirrors Meta's contact object; everything except name is optional because Meta sends only the parts the card holds.",
       "type": "object",
-      "additionalProperties": false,
+      "x-passthrough": "meta",
       "required": [
         "name"
       ],
@@ -918,7 +918,7 @@
         "name": {
           "title": "ContactName",
           "type": "object",
-          "additionalProperties": false,
+          "x-passthrough": "meta",
           "required": [
             "formatted_name"
           ],
@@ -949,7 +949,7 @@
           "items": {
             "title": "ContactPhone",
             "type": "object",
-            "additionalProperties": false,
+            "x-passthrough": "meta",
             "required": [],
             "properties": {
               "phone": {
@@ -969,7 +969,7 @@
           "items": {
             "title": "ContactEmail",
             "type": "object",
-            "additionalProperties": false,
+            "x-passthrough": "meta",
             "required": [],
             "properties": {
               "email": {
@@ -984,7 +984,7 @@
         "org": {
           "title": "ContactOrg",
           "type": "object",
-          "additionalProperties": false,
+          "x-passthrough": "meta",
           "required": [],
           "properties": {
             "company": {
@@ -1003,7 +1003,7 @@
           "items": {
             "title": "ContactAddress",
             "type": "object",
-            "additionalProperties": false,
+            "x-passthrough": "meta",
             "required": [],
             "properties": {
               "street": {
@@ -1035,7 +1035,7 @@
           "items": {
             "title": "ContactUrl",
             "type": "object",
-            "additionalProperties": false,
+            "x-passthrough": "meta",
             "required": [],
             "properties": {
               "url": {

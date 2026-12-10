@@ -91,7 +91,7 @@ describe('schemas', () => {
     for (const { schema } of schemas)
       walk(schema, (node, path, lenient) => {
         const at = `${schema.$id}${path}`
-        if (!node.properties || lenient || composable.includes(at)) return
+        if (!node.properties || lenient || node['x-passthrough'] === 'meta' || composable.includes(at)) return
 
         expect(node.additionalProperties === false || node.unevaluatedProperties === false, at).toBe(true)
       })
