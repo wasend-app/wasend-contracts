@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/activity-new-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "ActivityNewFrame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "conversation_id",
+    "activity",
+    "seq"
+  ],
+  "properties": {
+    "type": {
+      "const": "activity.new"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "activity": {
+      "$ref": "activity.json"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Journal position of the frame in its inbox."
+    }
+  },
+  "description": "Socket frame the inbox gateway sends."
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/common/phone.json",
+  "title": "Phone",
+  "description": "E.164 number as digits only, without the leading +.",
+  "type": "string",
+  "pattern": "^[0-9]{5,15}$"
+}

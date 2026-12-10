@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/conversation-read-event.json",
+  "x-producer": "wasend-api",
+  "title": "ConversationReadEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "conversation_id",
+    "phone_number_id"
+  ],
+  "properties": {
+    "kind": {
+      "const": "conversation.read"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phone_number_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "description": "Inbox event the API posts to the gateway."
+}

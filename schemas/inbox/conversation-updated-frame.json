@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/conversation-updated-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "ConversationUpdatedFrame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "conversation_id",
+    "seq"
+  ],
+  "properties": {
+    "type": {
+      "const": "conversation.updated"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Journal position of the frame in its inbox."
+    }
+  },
+  "description": "Socket frame the inbox gateway sends."
+}

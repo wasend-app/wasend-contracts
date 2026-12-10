@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/window.json",
+  "x-producer": "wasend-api",
+  "title": "ConversationWindow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "csw",
+    "fep"
+  ],
+  "properties": {
+    "csw": {
+      "description": "Null when the customer service window is closed.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/entry"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fep": {
+      "description": "Null when the free entry point window is closed.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/entry"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "entry": {
+      "title": "WindowEntry",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expires_at"
+      ],
+      "properties": {
+        "expires_at": {
+          "$ref": "../common/timestamp.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/activity.json",
+  "x-producer": "wasend-api",
+  "title": "Activity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "type",
+    "occurred_at",
+    "reference",
+    "reference_id",
+    "amount",
+    "currency",
+    "item_count",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^act_.+$"
+    },
+    "kind": {
+      "const": "activity"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "order_created",
+        "order_paid",
+        "order_fulfilled",
+        "order_delivered",
+        "order_cancelled",
+        "order_refunded",
+        "checkout_abandoned"
+      ]
+    },
+    "occurred_at": {
+      "description": "Null when the Shopify event carried no time.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the order or checkout has no Shopify id.",
+      "minLength": 1
+    },
+    "reference_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the order or checkout has no Shopify id.",
+      "minLength": 1
+    },
+    "amount": {
+      "description": "Null when the Shopify event carried no total.",
+      "anyOf": [
+        {
+          "$ref": "../common/money.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the Shopify event carried no currency.",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "item_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Null when the line items were not stored."
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the activity type has no label.",
+      "minLength": 1
+    }
+  }
+}

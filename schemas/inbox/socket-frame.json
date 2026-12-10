@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/socket-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "SocketFrame",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "message-new-frame.json"
+    },
+    {
+      "$ref": "message-status-frame.json"
+    },
+    {
+      "$ref": "activity-new-frame.json"
+    },
+    {
+      "$ref": "conversation-read-frame.json"
+    },
+    {
+      "$ref": "conversation-pinned-frame.json"
+    },
+    {
+      "$ref": "conversation-updated-frame.json"
+    },
+    {
+      "$ref": "resume-synced-frame.json"
+    },
+    {
+      "$ref": "resume-reset-frame.json"
+    }
+  ]
+}

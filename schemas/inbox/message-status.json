@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/message-status.json",
+  "x-producer": "wasend-api",
+  "title": "MessageStatus",
+  "description": "DeliveryStatus in wasend-api.",
+  "type": "string",
+  "enum": [
+    "queued",
+    "sending",
+    "sent",
+    "delivered",
+    "read",
+    "clicked",
+    "failed",
+    "rejected",
+    "cancelled",
+    "skipped"
+  ]
+}

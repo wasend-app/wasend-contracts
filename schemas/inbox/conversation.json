@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/conversation.json",
+  "x-producer": "wasend-api",
+  "title": "Conversation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "phone_number_id",
+    "customer",
+    "last_message",
+    "referral",
+    "unread_count",
+    "pinned_at",
+    "blocked_at",
+    "window",
+    "last_event_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phone_number_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customer": {
+      "$ref": "#/$defs/customer"
+    },
+    "last_message": {
+      "description": "Null when the conversation has no message yet.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/last_message"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "referral": {
+      "description": "Null when the conversation did not start from a referral.",
+      "anyOf": [
+        {
+          "$ref": "referral.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unread_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pinned_at": {
+      "description": "Null when not pinned.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blocked_at": {
+      "description": "Null when the contact is not blocked.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "window": {
+      "$ref": "window.json"
+    },
+    "last_event_at": {
+      "description": "Null when the conversation is hidden from the list.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "customer": {
+      "title": "ConversationCustomer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "display_name",
+        "phone",
+        "display_phone_number",
+        "bsuid",
+        "shopify_customer_id"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the contact is not a Shopify customer.",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when neither the contact nor the customer has a name.",
+          "minLength": 1
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phone": {
+          "description": "Null for a contact known only by BSUID.",
+          "anyOf": [
+            {
+              "$ref": "../common/phone.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "display_phone_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null for a contact known only by BSUID.",
+          "pattern": "^\\+[0-9]{5,15}$"
+        },
+        "bsuid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null for a contact known only by phone.",
+          "minLength": 1
+        },
+        "shopify_customer_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Null when the contact is not a Shopify customer."
+        }
+      }
+    },
+    "last_message": {
+      "title": "LastMessage",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "preview",
+        "direction",
+        "type",
+        "status",
+        "occurred_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview": {
+          "type": "string",
+          "maxLength": 123,
+          "description": "Content cut at 120 characters plus an ellipsis; empty for media without caption."
+        },
+        "direction": {
+          "$ref": "message-direction.json"
+        },
+        "type": {
+          "$ref": "message-type.json"
+        },
+        "status": {
+          "$ref": "message-status.json"
+        },
+        "occurred_at": {
+          "$ref": "../common/timestamp.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/referral.json",
+  "x-producer": "wasend-api",
+  "title": "Referral",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_type",
+    "source_url",
+    "headline",
+    "body",
+    "thumbnail_url",
+    "referred_at",
+    "ad"
+  ],
+  "properties": {
+    "source_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Meta omits it for some referrals.",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Meta omits it for some referrals."
+    },
+    "headline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Meta omits it for some referrals."
+    },
+    "body": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Meta omits it for some referrals."
+    },
+    "thumbnail_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Meta omits it for some referrals and for ads without media."
+    },
+    "referred_at": {
+      "description": "Null for referrals stored before the timestamp was recorded.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ad": {
+      "description": "Null unless source_type is ad.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ad"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "ad": {
+      "title": "ReferralAd",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ad_id",
+        "name",
+        "campaign_name",
+        "adset_name",
+        "performance_url"
+      ],
+      "properties": {
+        "ad_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null until the ad is synced from Meta."
+        },
+        "campaign_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null until the ad is synced from Meta."
+        },
+        "adset_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null until the ad is synced from Meta."
+        },
+        "performance_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the ad has no synced ad account."
+        }
+      }
+    }
+  },
+  "if": {
+    "required": [
+      "source_type"
+    ],
+    "properties": {
+      "source_type": {
+        "const": "ad"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "ad": {
+        "type": "object"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "ad": {
+        "type": "null"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/session-tokens.json",
+  "x-producer": "wasend-webhook",
+  "title": "SessionTokens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "access_token",
+    "refresh_token",
+    "expires_in"
+  ],
+  "properties": {
+    "access_token": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refresh_token": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expires_in": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Access token lifetime in seconds."
+    }
+  },
+  "description": "POST /v1/sessions and /v1/sessions/refresh."
+}

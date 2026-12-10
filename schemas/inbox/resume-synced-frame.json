@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/resume-synced-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "ResumeSyncedFrame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "seq",
+    "floor"
+  ],
+  "properties": {
+    "type": {
+      "const": "resume.synced"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Head of the journal; 0 when it is empty."
+    },
+    "floor": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Oldest seq still replayable; 0 when the journal is empty."
+    }
+  },
+  "description": "Sent once after a resume: synced after replaying, reset when the client must refetch."
+}

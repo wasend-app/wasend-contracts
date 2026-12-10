@@ -1,0 +1,34 @@
+{
+  "name": "@wasend/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./validators/*": {
+      "types": "./dist/validators/*.d.ts",
+      "default": "./dist/validators/*.js"
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.1",
+    "json-schema-to-typescript": "15.0.4",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

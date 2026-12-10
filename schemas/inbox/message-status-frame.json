@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/message-status-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "MessageStatusFrame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "wamid",
+    "status",
+    "occurred_at",
+    "seq"
+  ],
+  "properties": {
+    "type": {
+      "const": "message.status"
+    },
+    "wamid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "message-status.json"
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Absent when the status callback carries no conversation."
+    },
+    "window": {
+      "$ref": "window-patch.json",
+      "description": "Absent when Meta reported no conversation expiry."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Journal position of the frame in its inbox."
+    }
+  },
+  "description": "Socket frame the inbox gateway sends."
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/message-new-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "MessageNewFrame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "conversation_id",
+    "message",
+    "seq"
+  ],
+  "properties": {
+    "type": {
+      "const": "message.new"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message": {
+      "$ref": "message.json"
+    },
+    "contact_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Inbound only: the WhatsApp profile name, else the phone or BSUID."
+    },
+    "window": {
+      "$ref": "window-patch.json",
+      "description": "Absent when there is nothing to patch."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Journal position of the frame in its inbox."
+    }
+  },
+  "description": "Socket frame the inbox gateway sends."
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/message-direction.json",
+  "x-producer": "wasend-api",
+  "title": "MessageDirection",
+  "type": "string",
+  "enum": [
+    "inbound",
+    "outbound"
+  ]
+}

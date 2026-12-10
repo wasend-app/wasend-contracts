@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/pair-claim.json",
+  "x-producer": "wasend-webhook",
+  "title": "PairClaim",
+  "description": "GET /v1/pair/{code}: polled by the device until approved or expired.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "pair-request.json#/$defs/pending"
+    },
+    {
+      "$ref": "pair-request.json#/$defs/expired"
+    },
+    {
+      "title": "PairApproved",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "access_token",
+        "refresh_token",
+        "expires_in"
+      ],
+      "properties": {
+        "status": {
+          "const": "approved"
+        },
+        "access_token": {
+          "$ref": "session-tokens.json#/properties/access_token"
+        },
+        "refresh_token": {
+          "$ref": "session-tokens.json#/properties/refresh_token"
+        },
+        "expires_in": {
+          "$ref": "session-tokens.json#/properties/expires_in"
+        }
+      }
+    }
+  ]
+}

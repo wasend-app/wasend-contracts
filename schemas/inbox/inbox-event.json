@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/inbox-event.json",
+  "x-producer": "wasend-api",
+  "title": "InboxEvent",
+  "description": "Body of event in POST /api/v1/inbox/events.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "message-sent-event.json"
+    },
+    {
+      "$ref": "conversation-updated-event.json"
+    },
+    {
+      "$ref": "conversation-read-event.json"
+    },
+    {
+      "$ref": "conversation-pinned-event.json"
+    },
+    {
+      "$ref": "activity-new-event.json"
+    },
+    {
+      "$ref": "push-revoke-event.json"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/delivery-failure.json",
+  "x-producer": "wasend-api",
+  "title": "DeliveryFailure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "reason",
+    "message",
+    "detail"
+  ],
+  "properties": {
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the Meta error code maps to no WSCode.",
+      "pattern": "^WS[0-9]+$"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta's raw text equals message."
+    }
+  },
+  "description": "Why a terminated message failed."
+}

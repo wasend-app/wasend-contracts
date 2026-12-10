@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/window-patch.json",
+  "x-producer": "wasend-webhook",
+  "title": "WindowPatch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [],
+  "properties": {
+    "csw": {
+      "description": "Null closes the customer service window.",
+      "anyOf": [
+        {
+          "$ref": "window.json#/$defs/entry"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fep": {
+      "description": "Null closes the free entry point window.",
+      "anyOf": [
+        {
+          "$ref": "window.json#/$defs/entry"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "minProperties": 1,
+  "description": "Non-empty subset of the window. A frame with nothing to patch leaves window out; it never sends {}."
+}

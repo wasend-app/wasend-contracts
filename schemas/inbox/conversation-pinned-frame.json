@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/conversation-pinned-frame.json",
+  "x-producer": "wasend-webhook",
+  "title": "ConversationPinnedFrame",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "conversation_id",
+    "pinned",
+    "seq"
+  ],
+  "properties": {
+    "type": {
+      "const": "conversation.pinned"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pinned": {
+      "type": "boolean"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Journal position of the frame in its inbox."
+    }
+  },
+  "description": "Socket frame the inbox gateway sends."
+}

@@ -1,0 +1,1310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/message.json",
+  "x-producer": "wasend-api",
+  "title": "Message",
+  "description": "A message on the wire, discriminated by type. Also produced by wasend-webhook for inbound and echo frames.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "#/$defs/envelope"
+    }
+  ],
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "payload": {
+          "title": "TextPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      },
+      "title": "TextMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "payload": {
+          "title": "ImagePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "image"
+          ],
+          "properties": {
+            "image": {
+              "$ref": "#/$defs/media"
+            }
+          }
+        }
+      },
+      "title": "ImageMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "video"
+        },
+        "payload": {
+          "title": "VideoPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "video"
+          ],
+          "properties": {
+            "video": {
+              "$ref": "#/$defs/media"
+            }
+          }
+        }
+      },
+      "title": "VideoMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "audio"
+        },
+        "payload": {
+          "title": "AudioPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "audio"
+          ],
+          "properties": {
+            "audio": {
+              "$ref": "#/$defs/audio"
+            }
+          }
+        }
+      },
+      "title": "AudioMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "document"
+        },
+        "payload": {
+          "title": "DocumentPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "document"
+          ],
+          "properties": {
+            "document": {
+              "$ref": "#/$defs/document"
+            }
+          }
+        }
+      },
+      "title": "DocumentMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "sticker"
+        },
+        "payload": {
+          "title": "StickerPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sticker"
+          ],
+          "properties": {
+            "sticker": {
+              "$ref": "#/$defs/sticker"
+            }
+          }
+        }
+      },
+      "title": "StickerMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "location"
+        },
+        "payload": {
+          "title": "LocationPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "location"
+          ],
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/location"
+            }
+          }
+        }
+      },
+      "title": "LocationMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "contacts"
+        },
+        "payload": {
+          "title": "ContactsPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contacts"
+          ],
+          "properties": {
+            "contacts": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/contact"
+              }
+            }
+          }
+        }
+      },
+      "title": "ContactsMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "interactive"
+        },
+        "payload": {
+          "title": "InteractivePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "interactive"
+          ],
+          "properties": {
+            "interactive": {
+              "$ref": "#/$defs/interactive"
+            }
+          }
+        }
+      },
+      "title": "InteractiveMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "button"
+        },
+        "payload": {
+          "title": "ButtonPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "button"
+          ],
+          "properties": {
+            "button": {
+              "$ref": "#/$defs/button"
+            }
+          }
+        }
+      },
+      "title": "ButtonMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "reaction"
+        },
+        "payload": {
+          "title": "ReactionPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reaction"
+          ],
+          "properties": {
+            "reaction": {
+              "$ref": "#/$defs/reaction"
+            }
+          }
+        }
+      },
+      "title": "ReactionMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "template"
+        },
+        "payload": {
+          "title": "TemplatePayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "template"
+          ],
+          "properties": {
+            "template": {
+              "$ref": "#/$defs/template"
+            }
+          }
+        }
+      },
+      "title": "TemplateMessage"
+    },
+    {
+      "title": "UnsupportedMessage",
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
+          "const": "unsupported"
+        },
+        "payload": {
+          "type": "null",
+          "description": "An unsupported message never carries a payload."
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "envelope": {
+      "title": "MessageEnvelope",
+      "description": "Keys every message has; the variant matching type narrows payload.",
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "direction",
+        "type",
+        "payload",
+        "content",
+        "metadata",
+        "status",
+        "last_error_message",
+        "failure",
+        "idempotency_key",
+        "wamid",
+        "reply_to_wamid",
+        "batch_id",
+        "origin",
+        "sender",
+        "occurred_at",
+        "created_at",
+        "referral"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "message"
+        },
+        "direction": {
+          "$ref": "message-direction.json"
+        },
+        "type": {
+          "$ref": "message-type.json"
+        },
+        "payload": {
+          "description": "Shape set by the variant matching type."
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the message has no plain-text preview."
+        },
+        "metadata": {
+          "description": "Null when there is nothing to say; never {}.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/metadata"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "message-status.json"
+        },
+        "last_error_message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null unless Meta or the pipeline reported an error."
+        },
+        "failure": {
+          "description": "Null unless the message is terminated with a failure reason.",
+          "anyOf": [
+            {
+              "$ref": "delivery-failure.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null for messages not sent through an idempotent API call.",
+          "minLength": 1
+        },
+        "wamid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null until Meta accepts an outbound message.",
+          "minLength": 1
+        },
+        "reply_to_wamid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null unless the message replies to another.",
+          "minLength": 1
+        },
+        "batch_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null unless the message was sent in a batch.",
+          "minLength": 1
+        },
+        "origin": {
+          "description": "Null for inbound messages and for sources the inbox does not label.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/origin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sender": {
+          "$ref": "#/$defs/sender"
+        },
+        "occurred_at": {
+          "description": "Null for an outbound row Meta has not accepted yet.",
+          "anyOf": [
+            {
+              "$ref": "../common/timestamp.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "$ref": "../common/timestamp.json"
+        },
+        "referral": {
+          "description": "Null unless the message came from a referral.",
+          "anyOf": [
+            {
+              "$ref": "referral.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "metadata": {
+      "title": "MessageMetadata",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media"
+      ],
+      "properties": {
+        "media": {
+          "title": "MediaSize",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "origin": {
+      "title": "MessageOrigin",
+      "oneOf": [
+        {
+          "title": "LabelledOrigin",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "name"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "broadcast",
+                "workflow",
+                "shopify_flow",
+                "inbox",
+                "ctwa"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Null for inbox, and when the source record is gone.",
+              "minLength": 1
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Null for inbox, and when the source record has no name."
+            }
+          }
+        },
+        {
+          "title": "WidgetOrigin",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "name"
+          ],
+          "properties": {
+            "type": {
+              "const": "widget"
+            },
+            "id": {
+              "type": "string",
+              "enum": [
+                "chat_button",
+                "phone_collector",
+                "back_in_stock"
+              ]
+            },
+            "name": {
+              "type": "null",
+              "description": "A widget has no name; the id is its label."
+            }
+          }
+        }
+      ]
+    },
+    "sender": {
+      "title": "MessageSender",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "phone",
+        "bsuid"
+      ],
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "customer",
+            "merchant",
+            "system",
+            "ai",
+            null
+          ],
+          "description": "Null for legacy rows stored before the sender was recorded."
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null unless a staff member or AI agent sent it.",
+          "minLength": 1
+        },
+        "phone": {
+          "description": "Null for a sender known only by BSUID, and for merchant messages.",
+          "anyOf": [
+            {
+              "$ref": "../common/phone.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bsuid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null for a sender known only by phone.",
+          "minLength": 1
+        }
+      }
+    },
+    "text": {
+      "title": "TextBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "body"
+      ],
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "preview_url": {
+          "type": "boolean"
+        }
+      }
+    },
+    "media": {
+      "title": "MediaBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Meta media id, inbound only."
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hosted copy of an inbound file."
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Outbound, echo and history media."
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "audio": {
+      "title": "AudioBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Meta media id, inbound only."
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hosted copy of an inbound file."
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Outbound, echo and history media."
+        },
+        "caption": {
+          "type": "string"
+        },
+        "voice": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sticker": {
+      "title": "StickerBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Meta media id, inbound only."
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hosted copy of an inbound file."
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Outbound, echo and history media."
+        },
+        "caption": {
+          "type": "string"
+        },
+        "animated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "document": {
+      "title": "DocumentBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Meta media id, inbound only."
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hosted copy of an inbound file."
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Outbound, echo and history media."
+        },
+        "caption": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        }
+      }
+    },
+    "location": {
+      "title": "LocationBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "contact": {
+      "title": "ContactCard",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "title": "ContactName",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "formatted_name"
+          ],
+          "properties": {
+            "formatted_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "first_name": {
+              "type": "string"
+            },
+            "last_name": {
+              "type": "string"
+            },
+            "middle_name": {
+              "type": "string"
+            },
+            "suffix": {
+              "type": "string"
+            },
+            "prefix": {
+              "type": "string"
+            }
+          }
+        },
+        "phones": {
+          "type": "array",
+          "items": {
+            "title": "ContactPhone",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "phone": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "wa_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "emails": {
+          "type": "array",
+          "items": {
+            "title": "ContactEmail",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "org": {
+          "title": "ContactOrg",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "company": {
+              "type": "string"
+            },
+            "department": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "title": "ContactAddress",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "street": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "zip": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "country_code": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "urls": {
+          "type": "array",
+          "items": {
+            "title": "ContactUrl",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "birthday": {
+          "type": "string"
+        }
+      }
+    },
+    "reply": {
+      "title": "InteractiveReply",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "interactive": {
+      "title": "InteractiveBody",
+      "oneOf": [
+        {
+          "title": "ButtonReplyBody",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "button_reply"
+          ],
+          "properties": {
+            "type": {
+              "const": "button_reply"
+            },
+            "button_reply": {
+              "$ref": "#/$defs/reply"
+            }
+          }
+        },
+        {
+          "title": "ListReplyBody",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "list_reply"
+          ],
+          "properties": {
+            "type": {
+              "const": "list_reply"
+            },
+            "list_reply": {
+              "$ref": "#/$defs/reply"
+            }
+          }
+        },
+        {
+          "title": "FlowReplyBody",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "nfm_reply"
+          ],
+          "properties": {
+            "type": {
+              "const": "nfm_reply"
+            },
+            "nfm_reply": {
+              "type": "object",
+              "x-passthrough": "meta",
+              "description": "Meta object stored verbatim; WaSend neither builds nor reads it."
+            }
+          }
+        },
+        {
+          "title": "OutboundInteractiveBody",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "button",
+                "list",
+                "cta_url",
+                "flow",
+                "product",
+                "product_list",
+                "catalog_message",
+                "location_request_message",
+                "address_message",
+                "call_permission_request"
+              ]
+            },
+            "header": {
+              "type": "object",
+              "x-passthrough": "meta",
+              "description": "Meta object stored verbatim; WaSend neither builds nor reads it."
+            },
+            "body": {
+              "$ref": "#/$defs/interactive_text"
+            },
+            "footer": {
+              "$ref": "#/$defs/interactive_text"
+            },
+            "action": {
+              "type": "object",
+              "x-passthrough": "meta",
+              "description": "Meta object stored verbatim; WaSend neither builds nor reads it."
+            }
+          }
+        }
+      ]
+    },
+    "interactive_text": {
+      "title": "InteractiveText",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "button": {
+      "title": "ButtonBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "string"
+        }
+      }
+    },
+    "reaction": {
+      "title": "ReactionBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_id",
+        "emoji"
+      ],
+      "properties": {
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "emoji": {
+          "type": "string",
+          "description": "Empty when the customer removed the reaction."
+        }
+      }
+    },
+    "template": {
+      "title": "TemplateBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "language",
+        "rendered"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "title": "TemplateLanguage",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "policy": {
+              "type": "string"
+            }
+          }
+        },
+        "components": {
+          "type": "array",
+          "x-passthrough": "meta",
+          "description": "Template definition, outbound only. Meta object stored verbatim; WaSend neither builds nor reads it."
+        },
+        "parameters": {
+          "type": "array",
+          "x-passthrough": "meta",
+          "description": "Values sent, outbound only. Meta object stored verbatim; WaSend neither builds nor reads it."
+        },
+        "rendered": {
+          "description": "Null for a template no one rendered, such as coexistence history.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/rendered"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "rendered": {
+      "title": "RenderedTemplate",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "header",
+        "body",
+        "footer",
+        "buttons"
+      ],
+      "properties": {
+        "header": {
+          "description": "Null when the template has no header.",
+          "anyOf": [
+            {
+              "title": "RenderedTextHeader",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "text"
+              ],
+              "properties": {
+                "type": {
+                  "const": "text"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "title": "RenderedMediaHeader",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "image",
+                    "video",
+                    "document",
+                    "location"
+                  ]
+                },
+                "media_url": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "body": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the template has no body."
+        },
+        "footer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the template has no footer."
+        },
+        "buttons": {
+          "type": "array",
+          "items": {
+            "title": "RenderedButton",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "text"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

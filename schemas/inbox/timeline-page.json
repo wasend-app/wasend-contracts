@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/timeline-page.json",
+  "x-producer": "wasend-api",
+  "title": "TimelinePage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "next_cursor",
+    "has_more",
+    "since"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "message.json"
+          },
+          {
+            "$ref": "activity.json"
+          }
+        ]
+      }
+    },
+    "next_cursor": {
+      "$ref": "../common/page.json#/$defs/next_cursor"
+    },
+    "has_more": {
+      "$ref": "../common/page.json#/$defs/has_more"
+    },
+    "since": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cursor of the newest item, to poll for newer items; null on an empty page without a cursor.",
+      "minLength": 1
+    }
+  }
+}

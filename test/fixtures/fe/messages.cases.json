@@ -1,0 +1,465 @@
+{
+  "directions": ["inbound", "outbound"],
+  "statuses": ["queued", "sending", "sent", "delivered", "read", "clicked", "failed", "rejected", "cancelled", "skipped"],
+  "types": ["text", "image", "video", "audio", "document", "sticker", "location", "contacts", "interactive", "button", "reaction", "template", "unsupported"],
+  "envelope_keys": ["id", "kind", "direction", "type", "content", "payload", "metadata", "status", "last_error_message", "failure", "idempotency_key", "wamid", "reply_to_wamid", "batch_id", "origin", "sender", "occurred_at", "created_at", "referral"],
+  "defaults": {
+    "row": {
+      "id": "0198f3a0-0000-7000-8000-000000000001",
+      "direction": 0,
+      "type": "text",
+      "payload": null,
+      "status": "delivered",
+      "sender_type": "customer",
+      "sender_phone": "84900000001",
+      "created_at": "2026-01-15T10:00:00.000000Z"
+    },
+    "wire": {
+      "id": "0198f3a0-0000-7000-8000-000000000001",
+      "kind": "message",
+      "direction": "inbound",
+      "type": "text",
+      "content": null,
+      "payload": null,
+      "metadata": null,
+      "status": "delivered",
+      "last_error_message": null,
+      "failure": null,
+      "idempotency_key": null,
+      "wamid": null,
+      "reply_to_wamid": null,
+      "batch_id": null,
+      "origin": null,
+      "sender": {"type": "customer", "id": null, "phone": "84900000001", "bsuid": null},
+      "occurred_at": null,
+      "created_at": "2026-01-15T10:00:00.000000Z",
+      "referral": null
+    }
+  },
+  "cases": [
+    {
+      "name": "text inbound",
+      "expect": "valid",
+      "row": {"type": "text", "content": "Hi there", "payload": {"text": {"body": "Hi there"}}, "wamid": "wamid.in.1", "occurred_at": "2026-01-15T10:00:00.000000Z"},
+      "wire": {"type": "text", "content": "Hi there", "payload": {"text": {"body": "Hi there"}}, "wamid": "wamid.in.1", "occurred_at": "2026-01-15T10:00:00.000000Z"}
+    },
+    {
+      "name": "text outbound with preview url and broadcast origin",
+      "expect": "valid",
+      "compose": {"type": "text", "text": "Hello", "preview_url": true},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello", "preview_url": true}}, "idempotency_key": "idem-1", "batch_id": "b-9", "origin": {"type": "broadcast", "id": "b-1", "name": "Spring"}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello", "preview_url": true}}, "idempotency_key": "idem-1", "batch_id": "b-9", "origin": {"type": "broadcast", "id": "b-1", "name": "Spring"}}
+    },
+    {
+      "name": "text outbound failed keeps its error",
+      "expect": "valid",
+      "row": {"direction": 1, "status": "failed", "sender_type": "merchant", "sender_phone": null, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Recipient not reachable", "reply_to_wamid": "wamid.in.1"},
+      "wire": {"direction": "outbound", "status": "failed", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Recipient not reachable", "failure": {"code": null, "reason": "Send failed", "message": "Recipient not reachable", "detail": null}, "reply_to_wamid": "wamid.in.1"}
+    },
+    {
+      "name": "text outbound failed at send time carries its WSCode",
+      "expect": "valid",
+      "row": {"direction": 1, "status": "failed", "sender_type": "merchant", "sender_phone": null, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "ws_code": "WS34", "last_error_message": "Account has been restricted"},
+      "wire": {"direction": "outbound", "status": "failed", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Account has been restricted", "failure": {"code": "WS34", "reason": "WhatsApp account unavailable", "message": "The WhatsApp account cannot send messages right now. Reconnect it or check it in WhatsApp Manager", "detail": "Account has been restricted"}}
+    },
+    {
+      "name": "text outbound failed by webhook derives its WSCode from the error event",
+      "expect": "valid",
+      "row": {"direction": 1, "status": "failed", "sender_type": "merchant", "sender_phone": null, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Re-engagement message", "error_event": {"error_code": "131047"}},
+      "wire": {"direction": "outbound", "status": "failed", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Re-engagement message", "failure": {"code": "WS14", "reason": "24-hour window closed", "message": "More than 24 hours since the customer last messaged you. Send a template instead", "detail": "Re-engagement message"}}
+    },
+    {
+      "name": "text outbound failed by webhook with an unmapped code keeps Meta's text",
+      "expect": "valid",
+      "row": {"direction": 1, "status": "failed", "sender_type": "merchant", "sender_phone": null, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Something new", "error_event": {"error_code": "139999"}},
+      "wire": {"direction": "outbound", "status": "failed", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "text", "content": "Hello", "payload": {"text": {"body": "Hello"}}, "last_error_message": "Something new", "failure": {"code": null, "reason": "Send failed", "message": "Something new", "detail": null}}
+    },
+    {
+      "name": "image inbound",
+      "expect": "valid",
+      "row": {"type": "image", "content": "Look", "payload": {"image": {"id": "media-1", "mime_type": "image/jpeg", "sha256": "abc", "caption": "Look"}}},
+      "wire": {"type": "image", "content": "Look", "payload": {"image": {"id": "media-1", "mime_type": "image/jpeg", "sha256": "abc", "caption": "Look"}}}
+    },
+    {
+      "name": "image outbound",
+      "expect": "valid",
+      "compose": {"type": "image", "link": "https://cdn.example.com/a.jpg", "caption": "Look"},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "image", "payload": {"image": {"link": "https://cdn.example.com/a.jpg", "caption": "Look"}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "image", "payload": {"image": {"link": "https://cdn.example.com/a.jpg", "caption": "Look"}}}
+    },
+    {
+      "name": "video outbound",
+      "expect": "valid",
+      "compose": {"type": "video", "link": "https://cdn.example.com/a.mp4"},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "video", "payload": {"video": {"link": "https://cdn.example.com/a.mp4"}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "video", "payload": {"video": {"link": "https://cdn.example.com/a.mp4"}}}
+    },
+    {
+      "name": "audio inbound",
+      "expect": "valid",
+      "row": {"type": "audio", "payload": {"audio": {"id": "media-2", "mime_type": "audio/ogg", "voice": true}}},
+      "wire": {"type": "audio", "payload": {"audio": {"id": "media-2", "mime_type": "audio/ogg", "voice": true}}}
+    },
+    {
+      "name": "document outbound with filename",
+      "expect": "valid",
+      "compose": {"type": "document", "link": "https://cdn.example.com/a.pdf", "filename": "invoice.pdf"},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "document", "payload": {"document": {"link": "https://cdn.example.com/a.pdf", "filename": "invoice.pdf"}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "document", "payload": {"document": {"link": "https://cdn.example.com/a.pdf", "filename": "invoice.pdf"}}}
+    },
+    {
+      "name": "sticker inbound",
+      "expect": "valid",
+      "row": {"type": "sticker", "payload": {"sticker": {"id": "media-3", "mime_type": "image/webp", "animated": false}}},
+      "wire": {"type": "sticker", "payload": {"sticker": {"id": "media-3", "mime_type": "image/webp", "animated": false}}}
+    },
+    {
+      "name": "location inbound",
+      "expect": "valid",
+      "row": {"type": "location", "content": "Shop", "payload": {"location": {"latitude": 10.5, "longitude": 106.7, "name": "Shop", "address": "1 Main St"}}},
+      "wire": {"type": "location", "content": "Shop", "payload": {"location": {"latitude": 10.5, "longitude": 106.7, "name": "Shop", "address": "1 Main St"}}}
+    },
+    {
+      "name": "location outbound without optional fields",
+      "expect": "valid",
+      "compose": {"type": "location", "latitude": 10.5, "longitude": 106.7},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "location", "payload": {"location": {"latitude": 10.5, "longitude": 106.7}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "location", "payload": {"location": {"latitude": 10.5, "longitude": 106.7}}}
+    },
+    {
+      "name": "contacts inbound",
+      "expect": "valid",
+      "row": {"type": "contacts", "payload": {"contacts": [{"name": {"formatted_name": "Asha Rao"}, "phones": [{"phone": "+84900000002"}], "org": {"company": "Rao Ltd"}}]}},
+      "wire": {"type": "contacts", "payload": {"contacts": [{"name": {"formatted_name": "Asha Rao"}, "phones": [{"phone": "+84900000002"}], "org": {"company": "Rao Ltd"}}]}}
+    },
+    {
+      "name": "contacts outbound",
+      "expect": "valid",
+      "compose": {"type": "contacts", "contacts": [{"name": {"formatted_name": "Asha Rao"}, "phones": [{"phone": "+84900000002"}]}]},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "contacts", "payload": {"contacts": [{"name": {"formatted_name": "Asha Rao"}, "phones": [{"phone": "+84900000002"}]}]}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "contacts", "payload": {"contacts": [{"name": {"formatted_name": "Asha Rao"}, "phones": [{"phone": "+84900000002"}]}]}}
+    },
+    {
+      "name": "interactive button reply inbound",
+      "expect": "valid",
+      "row": {"type": "interactive", "content": "Yes", "payload": {"interactive": {"type": "button_reply", "button_reply": {"id": "yes", "title": "Yes"}}}},
+      "wire": {"type": "interactive", "content": "Yes", "payload": {"interactive": {"type": "button_reply", "button_reply": {"id": "yes", "title": "Yes"}}}}
+    },
+    {
+      "name": "interactive list reply inbound",
+      "expect": "valid",
+      "row": {"type": "interactive", "content": "Large", "payload": {"interactive": {"type": "list_reply", "list_reply": {"id": "l", "title": "Large"}}}},
+      "wire": {"type": "interactive", "content": "Large", "payload": {"interactive": {"type": "list_reply", "list_reply": {"id": "l", "title": "Large"}}}}
+    },
+    {
+      "name": "interactive outbound",
+      "expect": "valid",
+      "compose": {"type": "interactive", "interactive": {"type": "button", "body": {"text": "Pick"}, "action": {"buttons": [{"type": "reply", "reply": {"id": "a", "title": "Yes"}}]}}},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "interactive", "payload": {"interactive": {"type": "button", "body": {"text": "Pick"}, "action": {"buttons": [{"type": "reply", "reply": {"id": "a", "title": "Yes"}}]}}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "interactive", "payload": {"interactive": {"type": "button", "body": {"text": "Pick"}, "action": {"buttons": [{"type": "reply", "reply": {"id": "a", "title": "Yes"}}]}}}}
+    },
+    {
+      "name": "button inbound",
+      "expect": "valid",
+      "row": {"type": "button", "content": "Track order", "payload": {"button": {"payload": "track", "text": "Track order"}}},
+      "wire": {"type": "button", "content": "Track order", "payload": {"button": {"payload": "track", "text": "Track order"}}}
+    },
+    {
+      "name": "reaction inbound",
+      "expect": "valid",
+      "row": {"type": "reaction", "content": "👍", "payload": {"reaction": {"message_id": "wamid.out.1", "emoji": "👍"}}},
+      "wire": {"type": "reaction", "content": "👍", "payload": {"reaction": {"message_id": "wamid.out.1", "emoji": "👍"}}}
+    },
+    {
+      "name": "reaction outbound",
+      "expect": "valid",
+      "compose": {"type": "reaction", "message_id": "wamid.in.1", "emoji": "👍"},
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "reaction", "payload": {"reaction": {"message_id": "wamid.in.1", "emoji": "👍"}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "reaction", "payload": {"reaction": {"message_id": "wamid.in.1", "emoji": "👍"}}}
+    },
+    {
+      "name": "template outbound rendered with text header and button",
+      "expect": "valid",
+      "compose": {
+        "type": "template",
+        "name": "order_ready",
+        "language": "en",
+        "category": "UTILITY",
+        "definition": [
+          {"type": "HEADER", "format": "TEXT", "text": "Order {{1}}"},
+          {"type": "BODY", "text": "Hi {{1}}, your order is ready"},
+          {"type": "FOOTER", "text": "WaSend"},
+          {"type": "BUTTONS", "buttons": [{"type": "QUICK_REPLY", "text": "Thanks"}]}
+        ],
+        "parameters": [
+          {"type": "header", "parameters": [{"type": "text", "text": "#1001"}]},
+          {"type": "body", "parameters": [{"type": "text", "text": "Asha"}]}
+        ]
+      },
+      "row": {
+        "direction": 1,
+        "status": "sent",
+        "sender_type": "merchant",
+        "sender_phone": null,
+        "type": "template",
+        "payload": {
+          "template": {
+            "name": "order_ready",
+            "language": {"code": "en"},
+            "components": [
+              {"type": "HEADER", "format": "TEXT", "text": "Order {{1}}"},
+              {"type": "BODY", "text": "Hi {{1}}, your order is ready"},
+              {"type": "FOOTER", "text": "WaSend"},
+              {"type": "BUTTONS", "buttons": [{"type": "QUICK_REPLY", "text": "Thanks"}]}
+            ],
+            "parameters": [
+              {"type": "header", "parameters": [{"type": "text", "text": "#1001"}]},
+              {"type": "body", "parameters": [{"type": "text", "text": "Asha"}]}
+            ],
+            "rendered": {
+              "header": {"type": "text", "text": "Order #1001"},
+              "body": "Hi Asha, your order is ready",
+              "footer": "WaSend",
+              "buttons": [{"type": "quick_reply", "text": "Thanks"}]
+            }
+          }
+        }
+      },
+      "wire": {
+        "direction": "outbound",
+        "status": "sent",
+        "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null},
+        "type": "template",
+        "payload": {
+          "template": {
+            "name": "order_ready",
+            "language": {"code": "en"},
+            "components": [
+              {"type": "HEADER", "format": "TEXT", "text": "Order {{1}}"},
+              {"type": "BODY", "text": "Hi {{1}}, your order is ready"},
+              {"type": "FOOTER", "text": "WaSend"},
+              {"type": "BUTTONS", "buttons": [{"type": "QUICK_REPLY", "text": "Thanks"}]}
+            ],
+            "parameters": [
+              {"type": "header", "parameters": [{"type": "text", "text": "#1001"}]},
+              {"type": "body", "parameters": [{"type": "text", "text": "Asha"}]}
+            ],
+            "rendered": {
+              "header": {"type": "text", "text": "Order #1001"},
+              "body": "Hi Asha, your order is ready",
+              "footer": "WaSend",
+              "buttons": [{"type": "quick_reply", "text": "Thanks"}]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "template outbound rendered with media header, no footer, no buttons",
+      "expect": "valid",
+      "compose": {
+        "type": "template",
+        "name": "sale",
+        "language": "en",
+        "category": "MARKETING",
+        "definition": [
+          {"type": "HEADER", "format": "IMAGE"},
+          {"type": "BODY", "text": "Sale"}
+        ],
+        "parameters": [
+          {"type": "header", "parameters": [{"type": "image", "image": {"link": "https://cdn.example.com/a.jpg"}}]}
+        ]
+      },
+      "row": {
+        "direction": 1,
+        "status": "sent",
+        "sender_type": "merchant",
+        "sender_phone": null,
+        "type": "template",
+        "payload": {
+          "template": {
+            "name": "sale",
+            "language": {"code": "en"},
+            "components": [
+              {"type": "HEADER", "format": "IMAGE"},
+              {"type": "BODY", "text": "Sale"}
+            ],
+            "parameters": [
+              {"type": "header", "parameters": [{"type": "image", "image": {"link": "https://cdn.example.com/a.jpg"}}]}
+            ],
+            "rendered": {
+              "header": {"type": "image", "media_url": "https://cdn.example.com/a.jpg"},
+              "body": "Sale",
+              "footer": null,
+              "buttons": []
+            }
+          }
+        }
+      },
+      "wire": {
+        "direction": "outbound",
+        "status": "sent",
+        "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null},
+        "type": "template",
+        "payload": {
+          "template": {
+            "name": "sale",
+            "language": {"code": "en"},
+            "components": [
+              {"type": "HEADER", "format": "IMAGE"},
+              {"type": "BODY", "text": "Sale"}
+            ],
+            "parameters": [
+              {"type": "header", "parameters": [{"type": "image", "image": {"link": "https://cdn.example.com/a.jpg"}}]}
+            ],
+            "rendered": {
+              "header": {"type": "image", "media_url": "https://cdn.example.com/a.jpg"},
+              "body": "Sale",
+              "footer": null,
+              "buttons": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "template from coexistence history has rendered null",
+      "expect": "valid",
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "template", "payload": {"template": {"name": "welcome", "language": {"code": "en"}}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "template", "payload": {"template": {"name": "welcome", "language": {"code": "en"}, "rendered": null}}}
+    },
+    {
+      "name": "unsupported inbound stored with an empty payload",
+      "expect": "valid",
+      "row": {"type": "unsupported", "content": "[unsupported]", "payload": {}},
+      "wire": {"type": "unsupported", "content": "[unsupported]", "payload": null}
+    },
+    {
+      "name": "unsupported inbound stored with a null payload",
+      "expect": "valid",
+      "row": {"type": "unsupported", "payload": null},
+      "wire": {"type": "unsupported", "payload": null}
+    },
+    {
+      "name": "order type is not a known type and reads as unsupported",
+      "expect": "valid",
+      "row": {"type": "order", "content": "Two shirts", "payload": {"order": {"catalog_id": "c1", "text": "Two shirts", "product_items": []}}},
+      "wire": {"type": "unsupported", "content": "Two shirts", "payload": null}
+    },
+    {
+      "name": "system type is not a known type and reads as unsupported",
+      "expect": "valid",
+      "row": {"type": "system", "payload": {"system": {"body": "number changed"}}},
+      "wire": {"type": "unsupported", "payload": null}
+    },
+    {
+      "name": "known type whose payload lacks its key reads as unsupported",
+      "expect": "valid",
+      "row": {"type": "text", "content": "lost", "payload": {}},
+      "wire": {"type": "unsupported", "content": "lost", "payload": null}
+    },
+    {
+      "name": "known type with a null payload reads as unsupported",
+      "expect": "valid",
+      "row": {"type": "image", "payload": null},
+      "wire": {"type": "unsupported", "payload": null}
+    },
+    {
+      "name": "referral from an ad",
+      "expect": "valid",
+      "row": {
+        "type": "text",
+        "content": "Interested",
+        "payload": {"text": {"body": "Interested"}},
+        "referral": {"source_type": "ad", "source_id": "AD_1", "source_url": "https://fb.me/ad", "headline": "Spring", "body": "20% off", "thumbnail_url": "https://cdn.example.com/t.jpg", "referred_at": "2026-01-15T09:59:00.000000Z"}
+      },
+      "wire": {
+        "type": "text",
+        "content": "Interested",
+        "payload": {"text": {"body": "Interested"}},
+        "referral": {
+          "source_type": "ad",
+          "source_url": "https://fb.me/ad",
+          "headline": "Spring",
+          "body": "20% off",
+          "thumbnail_url": "https://cdn.example.com/t.jpg",
+          "referred_at": "2026-01-15T09:59:00.000000Z",
+          "ad": {"ad_id": "AD_1", "name": null, "campaign_name": null, "adset_name": null, "performance_url": null}
+        }
+      }
+    },
+    {
+      "name": "referral from a post has no ad",
+      "expect": "valid",
+      "row": {
+        "type": "text",
+        "content": "Interested",
+        "payload": {"text": {"body": "Interested"}},
+        "referral": {"source_type": "post", "source_id": "P_1", "source_url": "https://fb.me/post", "headline": null, "body": null, "thumbnail_url": null, "referred_at": null}
+      },
+      "wire": {
+        "type": "text",
+        "content": "Interested",
+        "payload": {"text": {"body": "Interested"}},
+        "referral": {"source_type": "post", "source_url": "https://fb.me/post", "headline": null, "body": null, "thumbnail_url": null, "referred_at": null, "ad": null}
+      }
+    },
+    {
+      "name": "text with a type the wire does not know",
+      "expect": "invalid",
+      "row": {"type": "order", "payload": {"order": {"text": "x"}}},
+      "wire": {"type": "order", "payload": {"order": {"text": "x"}}}
+    },
+    {
+      "name": "known type with an empty payload",
+      "expect": "invalid",
+      "row": {"type": "text", "payload": {}},
+      "wire": {"type": "text", "payload": {}}
+    },
+    {
+      "name": "known type with a null payload",
+      "expect": "invalid",
+      "row": {"type": "image", "payload": null},
+      "wire": {"type": "image", "payload": null}
+    },
+    {
+      "name": "payload key does not match the type",
+      "expect": "invalid",
+      "wire": {"type": "image", "payload": {"video": {"link": "https://cdn.example.com/a.mp4"}}}
+    },
+    {
+      "name": "unsupported carrying a payload",
+      "expect": "invalid",
+      "row": {"type": "system", "payload": {"system": {"body": "x"}}},
+      "wire": {"type": "unsupported", "payload": {"system": {"body": "x"}}}
+    },
+    {
+      "name": "unsupported with an empty object payload",
+      "expect": "invalid",
+      "row": {"type": "unsupported", "payload": {}},
+      "wire": {"type": "unsupported", "payload": {}}
+    },
+    {
+      "name": "template without a rendered key",
+      "expect": "invalid",
+      "row": {"direction": 1, "status": "sent", "sender_type": "merchant", "sender_phone": null, "type": "template", "payload": {"template": {"name": "welcome", "language": {"code": "en"}}}},
+      "wire": {"direction": "outbound", "status": "sent", "sender": {"type": "merchant", "id": null, "phone": null, "bsuid": null}, "type": "template", "payload": {"template": {"name": "welcome", "language": {"code": "en"}}}}
+    },
+    {
+      "name": "status outside the delivery statuses",
+      "expect": "invalid",
+      "wire": {"status": "bounced"}
+    },
+    {
+      "name": "direction outside inbound and outbound",
+      "expect": "invalid",
+      "wire": {"direction": "in"}
+    },
+    {
+      "name": "envelope missing a key",
+      "expect": "invalid",
+      "drop": ["referral"],
+      "wire": {}
+    }
+  ]
+}

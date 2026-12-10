@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/send-message-result.json",
+  "x-producer": "wasend-api",
+  "title": "SendMessageResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_id",
+    "wamid",
+    "status"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wamid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null while the message is still queued.",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "message-status.json"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/message-type.json",
+  "x-producer": "wasend-api",
+  "title": "MessageType",
+  "description": "Wire types. A stored type outside this list is sent as unsupported.",
+  "type": "string",
+  "enum": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "document",
+    "sticker",
+    "location",
+    "contacts",
+    "interactive",
+    "button",
+    "reaction",
+    "template",
+    "unsupported"
+  ]
+}

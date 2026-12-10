@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/common/page.json",
+  "title": "CursorPageFields",
+  "description": "Fields every cursor page carries next to its items.",
+  "$defs": {
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null on the last page.",
+      "minLength": 1,
+      "title": "NextCursor"
+    },
+    "has_more": {
+      "title": "HasMore",
+      "type": "boolean"
+    }
+  }
+}

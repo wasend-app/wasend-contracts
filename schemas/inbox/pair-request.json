@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/pair-request.json",
+  "x-producer": "wasend-webhook",
+  "title": "PairRequest",
+  "description": "GET /v1/pair/{code}/request.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/pending"
+    },
+    {
+      "$ref": "#/$defs/expired"
+    }
+  ],
+  "$defs": {
+    "pending": {
+      "title": "PairPending",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "user_agent",
+        "created_at",
+        "expires_at"
+      ],
+      "properties": {
+        "status": {
+          "const": "pending"
+        },
+        "user_agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Unix epoch in milliseconds."
+        },
+        "expires_at": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Unix epoch in milliseconds."
+        }
+      }
+    },
+    "expired": {
+      "title": "PairExpired",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "const": "expired"
+        }
+      }
+    }
+  }
+}
