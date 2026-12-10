@@ -18,13 +18,19 @@ for (const dir of [VALIDATORS, TYPES, STAGING]) mkdirSync(dir, { recursive: true
 const { ajv, schemas } = createLoadedAjv({ code: { source: true, esm: true, lines: false }, inlineRefs: false })
 const contracts = schemas.filter(({ domain }) => domain !== 'common')
 
-for (const { base, name, schema } of contracts) {
-  const staged = join(STAGING, `${base}.mjs`)
-  writeFileSync(staged, standaloneCode(ajv, { [`validate${name}`]: schema.$id }))
+const domainsOf = (list) => [...new Set(list.map(({ domain }) => domain))]
+
+for (const domain of domainsOf(contracts)) {
+  const members = contracts.filter((contract) => contract.domain === domain)
+  const staged = join(STAGING, `${domain}.mjs`)
+  writeFileSync(
+    staged,
+    standaloneCode(ajv, Object.fromEntries(members.map(({ name, schema }) => [`validate${name}`, schema.$id])))
+  )
 
   await build({
     entryPoints: [staged],
-    outfile: join(VALIDATORS, `${base}.js`),
+    outfile: join(VALIDATORS, `${domain}.js`),
     bundle: true,
     format: 'esm',
     platform: 'neutral',
@@ -35,11 +41,11 @@ for (const { base, name, schema } of contracts) {
   })
 
   writeFileSync(
-    join(VALIDATORS, `${base}.d.ts`),
+    join(VALIDATORS, `${domain}.d.ts`),
     [
-      `import type { ${name} } from '../types/${schema.$id.split('/').at(-2)}.js'`,
+      `import type { ${members.map(({ name }) => name).join(', ')} } from '../types/${domain}.js'`,
       `import type { ValidateFunction } from '../index.js'`,
-      `export declare const validate${name}: ValidateFunction<${name}>`,
+      ...members.map(({ name }) => `export declare const validate${name}: ValidateFunction<${name}>`),
       ''
     ].join('\n')
   )
@@ -47,7 +53,7 @@ for (const { base, name, schema } of contracts) {
 
 rmSync(STAGING, { recursive: true, force: true })
 
-const domains = [...new Set(contracts.map(({ domain }) => domain))]
+const domains = domainsOf(contracts)
 
 for (const domain of domains) {
   const members = contracts.filter((contract) => contract.domain === domain)
@@ -86,7 +92,13 @@ const index = [
   `  throw new ContractError(contract, validate.errors ?? [])`,
   `}`,
   ``,
-  ...contracts.map(({ base, name }) => `import { validate${name} } from './validators/${base}.js'`),
+  ...domains.map(
+    (domain) =>
+      `import { ${contracts
+        .filter((contract) => contract.domain === domain)
+        .map(({ name }) => `validate${name}`)
+        .join(', ')} } from './validators/${domain}.js'`
+  ),
   ``,
   `export {`,
   ...contracts.map(({ name }) => `  validate${name},`),

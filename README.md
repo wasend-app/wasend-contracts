@@ -4,10 +4,10 @@ Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and pre
 
 ```ts
 import { parseConversationPage, type Conversation } from '@wasend/contracts'
-import { validateSocketFrame } from '@wasend/contracts/validators/socket-frame'
+import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 ```
 
-`parse<Name>(value)` returns the value or throws `ContractError` (`contract`, `path` as a JSON pointer, `errors`). Import a validator from `validators/<file>` to bundle only that one; gzip size is about 1 KB for tokens, 8 KB for a conversation page, 16-19 KB for anything holding a message.
+`parse<Name>(value)` returns the value or throws `ContractError` (`contract`, `path` as a JSON pointer, `errors`). Validators are generated per domain into `validators/<domain>`, so schemas referenced by several contracts (the message union) are emitted once; the whole inbox domain is about 26 KB gzipped.
 
 ## Add or change a schema
 
@@ -20,7 +20,7 @@ import { validateSocketFrame } from '@wasend/contracts/validators/socket-frame'
 
 ## Regenerate
 
-`npm run build` writes `dist/types/<domain>.d.ts` (json-schema-to-typescript), `dist/validators/<name>.js` (ajv standalone, strict, bundled with esbuild so it has no runtime dependency) and `dist/index.js`/`index.d.ts`, then typechecks them.
+`npm run build` writes `dist/types/<domain>.d.ts` (json-schema-to-typescript), `dist/validators/<domain>.js` (ajv standalone, strict, bundled with esbuild so it has no runtime dependency) and `dist/index.js`/`index.d.ts`, then typechecks them.
 
 ## Branches and releases
 
