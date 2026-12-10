@@ -1,0 +1,44 @@
+name: Publish
+
+on:
+  push:
+    branches: [develop, staging, main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@wasend-app'
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm test
+
+      - name: Publish under the branch dist-tag
+        if: github.event_name == 'push'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          base=$(node -p "require('./package.json').version")
+          version="${base}-${GITHUB_REF_NAME}.${GITHUB_RUN_NUMBER}"
+          npm version "$version" --no-git-tag-version
+          npm publish --tag "$GITHUB_REF_NAME"
+          echo "@wasend-app/contracts ${version} (dist-tag ${GITHUB_REF_NAME})" >> "$GITHUB_STEP_SUMMARY"

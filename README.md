@@ -26,7 +26,7 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 4. Shared pieces live in `schemas/common/` (id, timestamp, phone, money, envelope, page fields); reference them with a relative `$ref`.
 5. A Meta object stored verbatim may stay open only when marked `x-passthrough: "meta"`.
 6. Add a valid and an invalid example under `examples/<domain>/`.
-7. Run `npm run build && npm test` and commit `schemas/`, `examples/` and `dist/` together.
+7. Run `npm run build && npm test` and commit `schemas/` and `examples/` together; `dist/` is built by CI and never committed.
 
 ## Regenerate
 
@@ -34,6 +34,8 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 
 ## Branches and releases
 
-`develop`, `staging` and `main` match the environments and are promoted together with each release (`develop → staging → main`). Consumers reference `git+ssh://git@github.com:wasend-app/wasend-contracts.git#<branch>`; each environment's CI resolves the branch to a commit SHA, and wasend-api CI checks out the same-named branch for schema tests.
+`develop`, `staging` and `main` match the environments and are promoted together with each release (`develop → staging → main`). Every push to one of them publishes `@wasend-app/contracts@<version>-<branch>.<run>` to GitHub Packages under the dist-tag `<branch>` (`.github/workflows/publish.yml`). Consumers install it under the alias `@wasend/contracts` (`"@wasend/contracts": "npm:@wasend-app/contracts@<exact version>"`); the lockfile pins an exact version, and each environment's build upgrades to the dist-tag of its own branch before building and logs the version it got.
+
+Installing needs a classic token with `read:packages` in `PACKAGES_TOKEN` (CI secret, Cloudflare Pages env var, and locally `export PACKAGES_TOKEN=$(gh auth token)` after `gh auth refresh -s read:packages`). Each consumer's `.npmrc` maps `@wasend-app` to `https://npm.pkg.github.com` with that token.
 
 Expand/contract: add a field as optional first, deploy the producer, then the consumers; tighten or remove it in a later release. Never rename or retype a field in one step.
