@@ -124,7 +124,8 @@
         "id",
         "first_name",
         "last_name",
-        "email"
+        "email",
+        "phone"
       ],
       "properties": {
         "id": {
@@ -157,6 +158,17 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "phone": {
+          "description": "Null when the customer left no phone; consumers format it for display.",
+          "anyOf": [
+            {
+              "$ref": "../common/phone.json"
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       }
