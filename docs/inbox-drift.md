@@ -46,7 +46,7 @@ Each row changes a producer, a consumer or both. Canonical examples are in `exam
 | D28 | media: one nullable `url` replaces `url` and `link`; Meta `id` stays | api, webhook: write `url` | fe: `mappers.ts` stops choosing by direction |
 | D29 | `Money` is `{amount, currency}`; activity `total: Money \| null` replaces `amount` and `currency` | api: one object | fe: read `total` |
 | D30 | `WidgetOrigin` is `{type: "widget", widget}` with no `id` or `name` | api: rename | fe: read `widget` |
-| D31 | `clicked` leaves `MessageStatus`; a click is `clicked_at: Timestamp \| null` on the message. fe shows a link icon for `clicked` today (`MessageMeta.tsx`) | api: keep the status internally, expose `clicked_at` | fe: show the icon when `clicked_at` is set; `inboxCache.ts` rank drops `clicked` |
+| D31 | `clicked` leaves `MessageStatus`; a click is `clicks: { button, at }[]` on the message (one entry per clicked button, first click; `button` from `message_delivery_events.meta.button`) | api: group click events per `meta.button` in `MessagePresenter` | fe: mark the clicked button in the template bubble, a null-button click under the bubble; the tick row shows delivery only |
 | D32 | referral ad: `performance_url` replaced by `ad_account_id` | api: send the account id | fe: build the Ads Manager link |
 | D33 | outbound interactive `header` and `action` stay `x-passthrough: meta` (WaSend builds them, the inbox does not read them: `mappers.ts` sets `buttons: []`) | none | none |
 | D34 | `message.status` frame `status` never `clicked` | webhook: unchanged, Meta sends none | fe: drop `clicked` from its status type |

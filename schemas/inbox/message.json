@@ -381,7 +381,7 @@
         "type",
         "metadata",
         "status",
-        "clicked_at",
+        "clicks",
         "failure",
         "idempotency_key",
         "wamid",
@@ -420,16 +420,21 @@
         "status": {
           "$ref": "message-status.json"
         },
-        "clicked_at": {
-          "description": "Null until the customer clicked a link or button of the message.",
-          "anyOf": [
-            {
-              "$ref": "../common/timestamp.json"
-            },
-            {
-              "type": "null"
+        "clicks": {
+          "description": "The buttons of this message the customer clicked, one entry per button with its first click; empty until a click. button is the index of the template button (the wsb parameter wasend-go reads), null for a click recorded without one.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["button", "at"],
+            "properties": {
+              "button": {
+                "description": "Null for a click recorded without the wsb button index (link clicks before button tracking, storefront clicks that carry none).",
+                "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+              },
+              "at": { "$ref": "../common/timestamp.json" }
             }
-          ]
+          }
         },
         "failure": {
           "description": "Null unless the message is terminated with a failure reason.",
