@@ -3,7 +3,7 @@
   "$id": "https://contracts.wasend.io/manual/order.json",
   "x-producer": "wasend-api",
   "title": "Order",
-  "description": "One row of the manual-send order list. Only fields the app reads; known deviations from the conventions in docs/manual-drift.md.",
+  "description": "One row of the manual-send order list. Only fields the app reads.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,8 +12,7 @@
     "shopify_customer_id",
     "status",
     "order_name",
-    "total_price",
-    "currency_code",
+    "total",
     "data",
     "has_message",
     "message_count",
@@ -23,49 +22,41 @@
   ],
   "properties": {
     "id": {
-      "description": "Shopify order id as a JSON number (M1).",
-      "type": "integer",
-      "x-drift": "M1"
+      "description": "Shopify order id.",
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "shop_id": {
-      "description": "Shopify shop id as a JSON number (M1).",
-      "type": "integer",
-      "x-drift": "M1"
+      "description": "Shopify shop id.",
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "shopify_customer_id": {
-      "description": "Shopify customer id as a JSON number (M1). Null for an order without a customer.",
-      "type": [
-        "integer",
-        "null"
-      ],
-      "x-drift": "M1"
-    },
-    "status": {
-      "description": "Stored order status, upper case (CREATED, PAID, FULFILLED, REFUNDED, CANCELLED); left a string because the app types it as one (M5).",
-      "type": "string"
-    },
-    "order_name": {
-      "description": "Null when the order has no name.",
-      "type": [
-        "string",
-        "null"
+      "description": "Shopify customer id. Null for an order without a customer.",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
-    "total_price": {
-      "description": "Decimal string with two digits, in currency_code (M2). Null when Shopify gave no total.",
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "paid",
+        "fulfilled",
+        "refunded",
+        "cancelled"
+      ]
     },
-    "currency_code": {
-      "description": "ISO 4217 code. Null when Shopify gave none.",
-      "type": [
-        "string",
-        "null"
-      ],
-      "pattern": "^[A-Z]{3}$"
+    "order_name": {
+      "description": "Shopify order name, for example #1001.",
+      "type": "string"
+    },
+    "total": {
+      "description": "Order total in the presentment currency.",
+      "$ref": "../common/money.json"
     },
     "data": {
       "$ref": "#/$defs/data"
@@ -90,18 +81,11 @@
       ]
     },
     "shopify_created_at": {
-      "description": "Null when the sync did not store it.",
-      "anyOf": [
-        {
-          "$ref": "../common/timestamp.json"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "description": "When Shopify created the order.",
+      "$ref": "../common/timestamp.json"
     },
     "created_at": {
-      "description": "Null on rows inserted without timestamps.",
+      "description": "When WaSend stored the row. Null on rows inserted without timestamps.",
       "anyOf": [
         {
           "$ref": "../common/timestamp.json"
@@ -140,8 +124,7 @@
         "id",
         "first_name",
         "last_name",
-        "email",
-        "display_phone_number"
+        "email"
       ],
       "properties": {
         "id": {
@@ -175,14 +158,6 @@
             "string",
             "null"
           ]
-        },
-        "display_phone_number": {
-          "description": "Derived `+` formatted phone (M6). Null when the customer has no phone.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "x-drift": "M6"
         }
       }
     },
