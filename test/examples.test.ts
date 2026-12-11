@@ -85,7 +85,7 @@ describe('examples', () => {
       origin: { type: string; widget?: string } | null
       sender: { type: string | null }
       failure: unknown
-      clicked_at: string | null
+      clicks: { button: number | null; at: string }[]
     }[]
 
     expect(new Set(messages.map(({ origin }) => origin?.type ?? null))).toEqual(
@@ -93,6 +93,6 @@ describe('examples', () => {
     )
     expect(new Set(messages.map(({ sender }) => sender.type))).toEqual(new Set(['customer', 'merchant', 'system', 'ai', null]))
     expect(messages.some(({ failure }) => failure !== null)).toBe(true)
-    expect(messages.some(({ clicked_at: clickedAt }) => clickedAt !== null)).toBe(true)
+    expect(messages.some(({ clicks }) => clicks.length > 0)).toBe(true)
   })
 })

@@ -34,7 +34,7 @@ const message = {
   payload: { text: { body: 'Hi' } },
   metadata: null,
   status: 'delivered',
-  clicked_at: null,
+  clicks: [],
   failure: null,
   idempotency_key: null,
   wamid: 'wamid.IN1',
