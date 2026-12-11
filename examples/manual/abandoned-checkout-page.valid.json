@@ -1,0 +1,4 @@
+{
+  "empty page": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0,"last_page":1},"sort":"abandoned_at","filter":{},"last_sync_at":null},
+  "page with a guest checkout": {"items":[{"id":"41234567890124","shop_id":4001,"shopify_checkout_id":"41234567890124","shopify_customer_id":null,"customer_name":"","email":null,"phone":"919876543211","total_price":"20.50","currency":"USD","line_items":null,"abandoned_checkout_url":null,"checkout_created_at":null,"abandoned_at":"2026-01-15T10:00:00.000000Z","status":"ABANDONED","recovery_sent_at":null,"shopify_checkout_data":{"customer":null},"has_message":false,"message_count":0,"last_sent_at":null}],"pagination":{"current_page":1,"per_page":20,"total":1,"last_page":1},"sort":"abandoned_at","filter":{"search":"919"},"last_sync_at":"2026-01-15T12:00:00.000000Z"}
+}

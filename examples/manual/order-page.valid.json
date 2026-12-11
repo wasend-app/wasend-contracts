@@ -1,0 +1,4 @@
+{
+  "empty page": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0,"last_page":1},"sort":"shopify_created_at","filter":{},"last_sync_at":null},
+  "page with an order without email or phone": {"items":[{"id":5551234567891,"shop_id":4001,"shopify_customer_id":6815805046839,"status":"CREATED","order_name":"#1002","total_price":"20.50","currency_code":"USD","data":{"customer":{"id":"6815805046839","first_name":"Sam","last_name":null,"email":null,"display_phone_number":null},"order":{"id":"5551234567891","name":"#1002","subtotal_price":"20.50","order_status_url":null,"line_items":[{"title":"Hat","variant_title":null}]}},"has_message":false,"message_count":0,"last_sent_at":null,"shopify_created_at":"2026-01-15T09:00:00.000000Z","created_at":"2026-01-15T09:00:05.000000Z"}],"pagination":{"current_page":1,"per_page":20,"total":1,"last_page":1},"sort":"shopify_created_at","filter":{"search":"Sam"},"last_sync_at":"2026-01-15T12:00:00.000000Z"}
+}

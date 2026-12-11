@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/manual/abandoned-checkout.json",
+  "x-producer": "wasend-api",
+  "title": "AbandonedCheckout",
+  "description": "One row of the manual-send abandoned checkout list. Only fields the app reads; known deviations from the conventions in docs/manual-drift.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "shop_id",
+    "shopify_checkout_id",
+    "shopify_customer_id",
+    "customer_name",
+    "email",
+    "phone",
+    "total_price",
+    "currency",
+    "line_items",
+    "abandoned_checkout_url",
+    "checkout_created_at",
+    "abandoned_at",
+    "status",
+    "recovery_sent_at",
+    "shopify_checkout_data",
+    "has_message",
+    "message_count",
+    "last_sent_at"
+  ],
+  "properties": {
+    "id": {
+      "description": "Same value as shopify_checkout_id.",
+      "$ref": "../common/id.json"
+    },
+    "shop_id": {
+      "description": "Shopify shop id as a JSON number (M1).",
+      "type": "integer",
+      "x-drift": "M1"
+    },
+    "shopify_checkout_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "shopify_customer_id": {
+      "description": "Shopify customer id as a JSON number (M1). Null for a guest checkout.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-drift": "M1"
+    },
+    "customer_name": {
+      "description": "First and last name joined by a space; an empty string when the checkout has no customer (guest).",
+      "type": "string"
+    },
+    "email": {
+      "description": "Null when the shopper did not enter an email. Comes from the abandoned_checkouts.email column.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phone": {
+      "description": "Recipient phone; the list only returns checkouts that have one.",
+      "type": "string"
+    },
+    "total_price": {
+      "description": "Decimal string with two digits, in currency (M2).",
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "currency": {
+      "description": "ISO 4217 code.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "line_items": {
+      "description": "Null when the sync stored no cart lines.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line_item"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "abandoned_checkout_url": {
+      "description": "Null when Shopify gave no recovery url.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkout_created_at": {
+      "description": "Null when the sync did not store it.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "abandoned_at": {
+      "description": "Null until the checkout is marked abandoned.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "description": "Upper case like the stored status (M8). The list excludes PENDING and EXPIRED checkouts.",
+      "type": "string",
+      "x-drift": "M8",
+      "enum": [
+        "ABANDONED",
+        "COMPLETED",
+        "RECOVERED"
+      ]
+    },
+    "recovery_sent_at": {
+      "description": "Null when no recovery message was sent.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "shopify_checkout_data": {
+      "$ref": "#/$defs/checkout_data"
+    },
+    "has_message": {
+      "type": "boolean"
+    },
+    "message_count": {
+      "description": "Manual and extension messages that did not fail.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_sent_at": {
+      "description": "Null when no message was sent.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "line_item": {
+      "title": "AbandonedCheckoutLineItem",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "quantity",
+        "featured_image"
+      ],
+      "properties": {
+        "title": {
+          "description": "Null when Shopify returns a line without a title (the app type says string, M3).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "featured_image": {
+          "description": "Null when the product has no image.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "checkout_data": {
+      "title": "AbandonedCheckoutData",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer"
+      ],
+      "properties": {
+        "customer": {
+          "description": "Null for a guest checkout.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/customer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "customer": {
+      "title": "AbandonedCheckoutCustomer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firstName",
+        "lastName"
+      ],
+      "properties": {
+        "firstName": {
+          "description": "Null when the shopper gave no first name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastName": {
+          "description": "Null when the shopper gave no last name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/manual/order-page.json",
+  "x-producer": "wasend-api",
+  "title": "OrderPage",
+  "description": "Offset page of orders with the applied sort and filter echoed back and the last successful sync.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "pagination",
+    "sort",
+    "filter",
+    "last_sync_at"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "order.json"
+      }
+    },
+    "pagination": {
+      "$ref": "../common/page.json#/$defs/offset_pagination"
+    },
+    "sort": {
+      "type": "string"
+    },
+    "filter": {
+      "description": "Echo of the applied filters; keys depend on the list, so the map is open (M4).",
+      "type": "object"
+    },
+    "last_sync_at": {
+      "description": "Null when the resource never synced successfully.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

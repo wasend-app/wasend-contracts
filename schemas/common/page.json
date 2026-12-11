@@ -16,6 +16,36 @@
     "has_more": {
       "title": "HasMore",
       "type": "boolean"
+    },
+    "offset_pagination": {
+      "title": "OffsetPagination",
+      "description": "Page counters of an offset-paginated list.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_page",
+        "per_page",
+        "total",
+        "last_page"
+      ],
+      "properties": {
+        "current_page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "per_page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_page": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   }
 }

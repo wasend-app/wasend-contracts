@@ -27,6 +27,7 @@ export const createAjv = (options = {}) => {
   addFormats(ajv, ['date-time', 'uri'])
   ajv.addKeyword({ keyword: 'x-producer', schemaType: 'string' })
   ajv.addKeyword({ keyword: 'x-passthrough', schemaType: 'string' })
+  ajv.addKeyword({ keyword: 'x-drift', schemaType: 'string' })
 
   return ajv
 }

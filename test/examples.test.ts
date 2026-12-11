@@ -12,6 +12,7 @@ type Validate = (value: unknown) => boolean
 const EXAMPLES = join(import.meta.dirname, '..', 'examples')
 
 const inboxSchemas = loadSchemas().filter(({ domain }) => domain === 'inbox')
+const exampledSchemas = loadSchemas().filter(({ domain }) => domain !== 'common')
 
 const casesOf = (domain: string, base: string, kind: 'valid' | 'invalid'): Cases => {
   const path = join(EXAMPLES, domain, `${base}.${kind}.json`)
@@ -30,11 +31,11 @@ const constOf = (base: string): string => {
 }
 
 describe('examples', () => {
-  for (const { base, name } of inboxSchemas) {
-    describe(`${base}`, () => {
+  for (const { domain, base, name } of exampledSchemas) {
+    describe(`${domain}/${base}`, () => {
       const validate = validatorOf(name)
-      const valid = Object.entries(casesOf('inbox', base, 'valid'))
-      const invalid = Object.entries(casesOf('inbox', base, 'invalid'))
+      const valid = Object.entries(casesOf(domain, base, 'valid'))
+      const invalid = Object.entries(casesOf(domain, base, 'invalid'))
 
       it('has valid and invalid examples', () => {
         expect(valid.length, `${base}.valid.json`).toBeGreaterThan(0)

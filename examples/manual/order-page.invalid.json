@@ -1,0 +1,6 @@
+{
+  "without last_sync_at": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0,"last_page":1},"sort":"shopify_created_at","filter":{}},
+  "pagination as a string": {"items":[],"pagination":"1","sort":"shopify_created_at","filter":{},"last_sync_at":null},
+  "extra key on the page": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0,"last_page":1},"sort":"shopify_created_at","filter":{},"last_sync_at":null,"next_cursor":null},
+  "one broken item fails the strict page": {"items":[{"id":1}],"pagination":{"current_page":1,"per_page":20,"total":1,"last_page":1},"sort":"shopify_created_at","filter":{},"last_sync_at":null}
+}

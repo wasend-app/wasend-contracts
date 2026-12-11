@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import standaloneCode from 'ajv/dist/standalone/index.js'
@@ -173,8 +173,26 @@ const index = [
   ``
 ].join('\n')
 
+const titlesIn = (node) =>
+  node && typeof node === 'object'
+    ? [...(typeof node.title === 'string' ? [node.title] : []), ...Object.values(node).flatMap(titlesIn)]
+    : []
+const commonTypes = new Set(schemas.filter(({ domain }) => domain === 'common').flatMap(({ schema }) => titlesIn(schema)))
+const isCommon = (name) => commonTypes.has(name.replace(/\d+$/, ''))
+const exported = new Set()
+
 const declarations = [
-  ...domains.map((domain) => `export type * from './types/${domain}.js'`),
+  ...domains.map((domain) => {
+    const names = [...readFileSync(join(TYPES, `${domain}.d.ts`), 'utf8').matchAll(/^export (?:interface|type) (\w+)/gm)].map(
+      ([, name]) => name
+    )
+    const clashes = names.filter((name) => exported.has(name) && !isCommon(name))
+    if (clashes.length > 0) throw new Error(`${domain} redeclares types of another domain: ${clashes.join(', ')}`)
+    const fresh = names.filter((name) => !exported.has(name))
+    for (const name of fresh) exported.add(name)
+
+    return `export type { ${fresh.join(', ')} } from './types/${domain}.js'`
+  }),
   ...domains.map(
     (domain) =>
       `import type { ${contracts

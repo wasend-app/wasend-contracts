@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
 import { describe, expect, it } from 'vitest'
 
 import { BASE_ID, createAjv, loadSchemas, PRODUCERS } from '../scripts/schemas.mjs'
@@ -46,7 +49,7 @@ const propertiesWhere = (matches: (key: string) => boolean) =>
     const found: { at: string; node: Node; root: Node }[] = []
     walk(schema, (node, path) => {
       for (const [key, property] of Object.entries((node.properties ?? {}) as Record<string, Node>))
-        if (matches(key)) found.push({ at: `${schema.$id}${path}/properties/${key}`, node: property, root: schema })
+        if (matches(key) && !property['x-drift']) found.push({ at: `${schema.$id}${path}/properties/${key}`, node: property, root: schema })
     })
 
     return found
@@ -59,6 +62,19 @@ const isIdKey = (key: string) => /(^id$|_id$|wamid$|^bsuid$)/.test(key)
 const isTimeKey = (key: string) => /_at$/.test(key)
 
 describe('schemas', () => {
+  it('points every x-drift at a row of its domain drift doc', () => {
+    const orphans: string[] = []
+    for (const { domain, base, schema } of schemas)
+      walk(schema, (node, path) => {
+        const drift = node['x-drift']
+        if (typeof drift !== 'string') return
+        const doc = join(import.meta.dirname, '..', 'docs', `${domain}-drift.md`)
+        const rows = existsSync(doc) ? readFileSync(doc, 'utf8') : ''
+        if (!rows.includes(`| ${drift} |`)) orphans.push(`${domain}/${base}${path}: ${drift}`)
+      })
+    expect(orphans).toEqual([])
+  })
+
   it('compile in strict mode', () => {
     const ajv = createAjv()
     for (const { schema } of schemas) ajv.addSchema(schema)
@@ -173,7 +189,7 @@ describe('schemas', () => {
     const shouting: string[] = []
     for (const { domain, base, schema } of schemas)
       walk(schema, (node, path, lenient) => {
-        if (lenient || !Array.isArray(node.enum)) return
+        if (lenient || node['x-drift'] || !Array.isArray(node.enum)) return
         for (const value of node.enum as unknown[])
           if (typeof value === 'string' && value !== value.toLowerCase()) shouting.push(`${domain}/${base}${path}: ${value}`)
       })
@@ -188,6 +204,7 @@ describe('schemas', () => {
       walk(schema, (node, path) => {
         for (const key of Object.keys((node.properties ?? {}) as Node)) {
           if (key === 'kind' && unionsByKind.includes(base)) continue
+          if (((node.properties as Record<string, Node>)[key] as Node)['x-drift']) continue
           expect(banned, `${base}${path}/${key}`).not.toContain(key)
         }
       })

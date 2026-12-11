@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/manual/order.json",
+  "x-producer": "wasend-api",
+  "title": "Order",
+  "description": "One row of the manual-send order list. Only fields the app reads; known deviations from the conventions in docs/manual-drift.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "shop_id",
+    "shopify_customer_id",
+    "status",
+    "order_name",
+    "total_price",
+    "currency_code",
+    "data",
+    "has_message",
+    "message_count",
+    "last_sent_at",
+    "shopify_created_at",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "description": "Shopify order id as a JSON number (M1).",
+      "type": "integer",
+      "x-drift": "M1"
+    },
+    "shop_id": {
+      "description": "Shopify shop id as a JSON number (M1).",
+      "type": "integer",
+      "x-drift": "M1"
+    },
+    "shopify_customer_id": {
+      "description": "Shopify customer id as a JSON number (M1). Null for an order without a customer.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-drift": "M1"
+    },
+    "status": {
+      "description": "Stored order status, upper case (CREATED, PAID, FULFILLED, REFUNDED, CANCELLED); left a string because the app types it as one (M5).",
+      "type": "string"
+    },
+    "order_name": {
+      "description": "Null when the order has no name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "total_price": {
+      "description": "Decimal string with two digits, in currency_code (M2). Null when Shopify gave no total.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+    },
+    "currency_code": {
+      "description": "ISO 4217 code. Null when Shopify gave none.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "data": {
+      "$ref": "#/$defs/data"
+    },
+    "has_message": {
+      "type": "boolean"
+    },
+    "message_count": {
+      "description": "Manual and extension messages that did not fail.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_sent_at": {
+      "description": "Null when no message was sent.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "shopify_created_at": {
+      "description": "Null when the sync did not store it.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "description": "Null on rows inserted without timestamps.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "data": {
+      "title": "OrderData",
+      "description": "Always both objects; every leaf is null when the stored order lacks it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "customer",
+        "order"
+      ],
+      "properties": {
+        "customer": {
+          "$ref": "#/$defs/customer"
+        },
+        "order": {
+          "$ref": "#/$defs/order"
+        }
+      }
+    },
+    "customer": {
+      "title": "OrderCustomer",
+      "description": "All fields are null for an order without a customer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "first_name",
+        "last_name",
+        "email",
+        "display_phone_number"
+      ],
+      "properties": {
+        "id": {
+          "description": "Null for an order without a customer.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_name": {
+          "description": "Null when the customer has no first name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_name": {
+          "description": "Null when the customer has no last name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "email": {
+          "description": "Null when the customer has no email.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display_phone_number": {
+          "description": "Derived `+` formatted phone (M6). Null when the customer has no phone.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-drift": "M6"
+        }
+      }
+    },
+    "order": {
+      "title": "OrderDetails",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "subtotal_price",
+        "order_status_url",
+        "line_items"
+      ],
+      "properties": {
+        "id": {
+          "description": "Null when the stored order has no id.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "description": "Null when the order has no name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subtotal_price": {
+          "description": "Null when the stored order has no subtotal.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "order_status_url": {
+          "description": "Null when Shopify gave no status page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line_items": {
+          "description": "Empty when the stored order has no lines.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line_item"
+          }
+        }
+      }
+    },
+    "line_item": {
+      "title": "OrderLineItem",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "variant_title"
+      ],
+      "properties": {
+        "title": {
+          "description": "Null when the stored line has no title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant_title": {
+          "description": "Null for a product without variants.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
