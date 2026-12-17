@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-variant.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogVariant",
+  "description": "One Shopify variant and its state in the Meta catalog.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "image", "price", "availability", "status", "errors"],
+  "properties": {
+    "id": {
+      "description": "Shopify variant id.",
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "title": { "type": "string" },
+    "image": {
+      "description": "Null when the variant has no media.",
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "price": {
+      "description": "Price in the catalog market.",
+      "$ref": "../common/money.json"
+    },
+    "availability": { "$ref": "catalog-availability.json" },
+    "status": { "$ref": "catalog-item-status.json" },
+    "errors": {
+      "description": "Meta's issue messages for the variant, as text. Empty unless status is failed.",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

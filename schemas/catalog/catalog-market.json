@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-market.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogMarket",
+  "description": "The Shopify market whose prices and currency the catalog uses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "country", "currency"],
+  "properties": {
+    "id": {
+      "description": "Shopify Market GID, for example gid://shopify/Market/1.",
+      "$ref": "../common/id.json"
+    },
+    "name": { "type": "string" },
+    "country": {
+      "description": "ISO 3166-1 alpha-2 code.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "currency": {
+      "description": "ISO 4217 code.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    }
+  }
+}

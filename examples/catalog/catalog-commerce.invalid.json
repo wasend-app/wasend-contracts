@@ -1,0 +1,4 @@
+{
+  "flag as a number": { "catalog_visible": 1, "cart_enabled": true },
+  "without cart_enabled": { "catalog_visible": true }
+}

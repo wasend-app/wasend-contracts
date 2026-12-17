@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/granted-catalog.json",
+  "x-producer": "wasend-api",
+  "title": "GrantedCatalog",
+  "description": "A Meta catalog the merchant granted WaSend access to.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "vertical", "eligible", "issue"],
+  "properties": {
+    "id": {
+      "description": "Meta catalog id.",
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "name": { "type": "string" },
+    "vertical": {
+      "description": "Meta catalog vertical, for example commerce or generic.",
+      "type": "string"
+    },
+    "eligible": {
+      "description": "True exactly when issue is null.",
+      "type": "boolean"
+    },
+    "issue": {
+      "description": "Null when the catalog can be chosen.",
+      "anyOf": [{ "$ref": "catalog-issue.json" }, { "type": "null" }]
+    }
+  }
+}

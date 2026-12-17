@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-removal-page.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogRemovalPage",
+  "description": "Body of GET /catalog/sync/removals: one cursor page of items the sync would remove.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "next_cursor",
+    "has_more"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "catalog-removal-item.json"
+      }
+    },
+    "next_cursor": {
+      "$ref": "../common/page.json#/$defs/next_cursor"
+    },
+    "has_more": {
+      "$ref": "../common/page.json#/$defs/has_more"
+    }
+  }
+}

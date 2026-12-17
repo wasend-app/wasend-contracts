@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-conditions.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogConditions",
+  "description": "Which Shopify products the catalog syncs: a group of rules, stored as the merchant saved it. A group nests groups. The labels are display text the producer stores next to each rule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "operator", "rules"],
+  "properties": {
+    "type": { "const": "group" },
+    "operator": { "type": "string", "enum": ["and", "or"] },
+    "rules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#" },
+          {
+            "title": "CatalogConditionRule",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "field", "operator", "value", "labels"],
+            "properties": {
+              "type": { "const": "rule" },
+              "field": {
+                "type": "string",
+                "enum": ["product.status", "product.online_store", "product.product_type", "product.vendor", "product.tag"]
+              },
+              "operator": { "type": "string", "enum": ["eq", "neq"] },
+              "value": {
+                "description": "product.status: active, draft or archived. product.online_store: published or unpublished. The other fields: free text.",
+                "type": "string",
+                "minLength": 1
+              },
+              "labels": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["field", "operator", "value"],
+                "properties": {
+                  "field": { "type": "string" },
+                  "operator": { "type": "string" },
+                  "value": { "type": "string" }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

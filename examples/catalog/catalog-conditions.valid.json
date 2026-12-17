@@ -1,0 +1,25 @@
+{
+  "default scope": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      { "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "equals", "value": "Active" } },
+      { "type": "rule", "field": "product.online_store", "operator": "eq", "value": "published", "labels": { "field": "Online Store", "operator": "equals", "value": "Published" } }
+    ]
+  },
+  "nested group": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      { "type": "rule", "field": "product.vendor", "operator": "neq", "value": "Acme", "labels": { "field": "Vendor", "operator": "does not equal", "value": "Acme" } },
+      {
+        "type": "group",
+        "operator": "or",
+        "rules": [
+          { "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "equals", "value": "sale" } },
+          { "type": "rule", "field": "product.product_type", "operator": "eq", "value": "Shoes", "labels": { "field": "Type", "operator": "equals", "value": "Shoes" } }
+        ]
+      }
+    ]
+  }
+}

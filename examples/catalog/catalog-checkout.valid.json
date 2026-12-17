@@ -1,0 +1,4 @@
+{
+  "default": { "auto_reply": true, "body": "Hi {{customer_name}}, your cart ({{item_count}} items, {{cart_total}}) is ready. Tap below to check out.", "button_label": "Checkout", "discount_code": null },
+  "saved with discount": { "auto_reply": false, "body": "Hello {{customer_name}}, {{cart_total}}", "button_label": "Pay now", "discount_code": "WELCOME10" }
+}

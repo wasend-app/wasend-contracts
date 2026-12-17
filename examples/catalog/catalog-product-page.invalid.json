@@ -1,0 +1,6 @@
+{
+  "without counts": { "items": [], "next_cursor": null, "has_more": false },
+  "without has_more": { "counts": { "all": 0, "issues": 0, "out_of_stock": 0, "excluded": 0 }, "items": [], "next_cursor": null },
+  "empty cursor": { "counts": { "all": 0, "issues": 0, "out_of_stock": 0, "excluded": 0 }, "items": [], "next_cursor": "", "has_more": false },
+  "one broken item fails the strict page": { "counts": { "all": 1, "issues": 0, "out_of_stock": 0, "excluded": 0 }, "items": [{ "id": 1 }], "next_cursor": null, "has_more": false }
+}

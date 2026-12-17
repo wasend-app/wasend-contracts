@@ -1,0 +1,14 @@
+{
+  "with image and price": {
+    "id": "SKU-RED",
+    "name": "Red mug",
+    "image_url": "https://cdn.example.com/red.jpg",
+    "display_price": "$24.00"
+  },
+  "without image and price": {
+    "id": "SKU-BLUE",
+    "name": "Blue mug",
+    "image_url": null,
+    "display_price": null
+  }
+}

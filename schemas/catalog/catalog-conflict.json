@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-conflict.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogConflict",
+  "description": "The WhatsApp Business Account already links a catalog this shop did not choose.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalog_id", "shop"],
+  "properties": {
+    "catalog_id": {
+      "description": "Meta id of the catalog linked to the account.",
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "shop": {
+      "description": "Partly hidden domain of the other WaSend shop that owns the catalog, for example •••••store.myshopify.com. Null when no WaSend shop owns it.",
+      "type": ["string", "null"]
+    }
+  }
+}

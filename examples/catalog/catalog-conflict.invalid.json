@@ -1,0 +1,5 @@
+{
+  "numeric catalog id": { "catalog_id": 999, "shop": null },
+  "without shop": { "catalog_id": "999" },
+  "extra key": { "catalog_id": "999", "shop": null, "shop_id": "1" }
+}

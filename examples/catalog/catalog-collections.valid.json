@@ -1,0 +1,42 @@
+{
+  "three collections": {
+    "items": [
+      {
+        "id": "7",
+        "title": "Summer",
+        "kind": "manual",
+        "rule": null,
+        "products_count": 2,
+        "status": "synced",
+        "enabled": true,
+        "error": null,
+        "synced_at": "2026-12-12T10:00:00.000000Z"
+      },
+      {
+        "id": "8",
+        "title": "Tagged sale",
+        "kind": "smart",
+        "rule": "Product tag tagged with sale",
+        "products_count": 0,
+        "status": "failed",
+        "enabled": true,
+        "error": "Invalid filter",
+        "synced_at": null
+      },
+      {
+        "id": "9",
+        "title": "Winter",
+        "kind": "manual",
+        "rule": null,
+        "products_count": 5,
+        "status": "not_selected",
+        "enabled": false,
+        "error": null,
+        "synced_at": null
+      }
+    ]
+  },
+  "none": {
+    "items": []
+  }
+}

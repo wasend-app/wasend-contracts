@@ -1,0 +1,127 @@
+{
+  "ready": {
+    "state": "ready", "conditions": null, "source": null, "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "reconnect_required": {
+    "state": "reconnect_required", "conditions": null, "source": null, "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "catalog_access_lost": {
+    "state": "catalog_access_lost", "conditions": null, "source": null, "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "not_supported": {
+    "state": "not_supported", "conditions": null, "source": null, "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "choose_catalog": {
+    "state": "choose_catalog", "conditions": null, "source": null, "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": [
+      { "id": "111", "name": "Facebook & Instagram", "vertical": "commerce", "eligible": true, "issue": null },
+      { "id": "444", "name": "Shop Catalog", "vertical": "generic", "eligible": false, "issue": "catalog_type_unsupported" }
+    ],
+    "conflict": null, "paused_reason": null
+  },
+  "conflict other catalog": {
+    "state": "conflict", "conditions": null, "source": null, "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": null, "conflict": { "catalog_id": "999", "shop": null }, "paused_reason": null
+  },
+  "conflict other shop": {
+    "state": "conflict", "conditions": null, "source": "wasend", "meta_catalog": null, "market": null, "commerce": null, "sync": null,
+    "granted_catalogs": null, "conflict": { "catalog_id": "888", "shop": "•••••store.myshopify.com" }, "paused_reason": null
+  },
+  "syncing": {
+    "state": "syncing",
+    "conditions": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        { "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "equals", "value": "Active" } },
+        { "type": "rule", "field": "product.online_store", "operator": "eq", "value": "published", "labels": { "field": "Online Store", "operator": "equals", "value": "Published" } }
+      ]
+    },
+    "source": "wasend",
+    "meta_catalog": { "id": "555", "name": "WaSend - shop", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/555/products?business_id=BIZ_1" },
+    "market": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "USD" },
+    "commerce": { "catalog_visible": true, "cart_enabled": true },
+    "sync": { "phase": "processing", "total": 10, "sent": 10, "processed": 8, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null },
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "needs_review": {
+    "state": "needs_review",
+    "conditions": {
+      "type": "group",
+      "operator": "and",
+      "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "equals", "value": "sale" } }]
+    },
+    "source": "wasend",
+    "meta_catalog": { "id": "555", "name": "WaSend - shop", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/555/products?business_id=BIZ_1" },
+    "market": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "USD" },
+    "commerce": { "catalog_visible": true, "cart_enabled": true },
+    "sync": { "phase": "needs_review", "total": 10, "sent": 10, "processed": 10, "failed": 0, "seen": 4, "to_remove": 6, "unmanaged": 2 },
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "live wasend": {
+    "state": "live",
+    "conditions": {
+      "type": "group",
+      "operator": "and",
+      "rules": [{ "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "equals", "value": "Active" } }]
+    },
+    "source": "wasend",
+    "meta_catalog": { "id": "555", "name": "WaSend - shop", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/555/products?business_id=BIZ_1" },
+    "market": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "USD" },
+    "commerce": { "catalog_visible": true, "cart_enabled": true },
+    "sync": { "phase": "done", "total": 10, "sent": 10, "processed": 8, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null },
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "live external": {
+    "state": "live", "conditions": null, "source": "external",
+    "meta_catalog": { "id": "777", "name": "Facebook & Instagram", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/777/products?business_id=BIZ_1" },
+    "market": null, "commerce": { "catalog_visible": true, "cart_enabled": false }, "sync": null,
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  },
+  "paused by merchant": {
+    "state": "paused",
+    "conditions": {
+      "type": "group",
+      "operator": "and",
+      "rules": [{ "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "equals", "value": "Active" } }]
+    },
+    "source": "wasend",
+    "meta_catalog": { "id": "555", "name": "WaSend - shop", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/555/products?business_id=BIZ_1" },
+    "market": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "USD" },
+    "commerce": { "catalog_visible": false, "cart_enabled": false },
+    "sync": { "phase": "done", "total": 10, "sent": 10, "processed": 8, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null },
+    "granted_catalogs": null, "conflict": null, "paused_reason": "turned_off"
+  },
+  "paused after uninstall": {
+    "state": "paused",
+    "conditions": {
+      "type": "group",
+      "operator": "and",
+      "rules": [{ "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "equals", "value": "Active" } }]
+    },
+    "source": "wasend",
+    "meta_catalog": { "id": "555", "name": "WaSend - shop", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/555/products?business_id=BIZ_1" },
+    "market": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "USD" },
+    "commerce": { "catalog_visible": false, "cart_enabled": false },
+    "sync": { "phase": "done", "total": 10, "sent": 10, "processed": 10, "failed": 0, "seen": null, "to_remove": null, "unmanaged": null },
+    "granted_catalogs": null, "conflict": null, "paused_reason": "uninstalled"
+  },
+  "failed": {
+    "state": "failed",
+    "conditions": {
+      "type": "group",
+      "operator": "and",
+      "rules": [{ "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "equals", "value": "Active" } }]
+    },
+    "source": "wasend",
+    "meta_catalog": { "id": "555", "name": "WaSend - shop", "commerce_manager_url": "https://business.facebook.com/commerce/catalogs/555/products?business_id=BIZ_1" },
+    "market": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "USD" },
+    "commerce": { "catalog_visible": true, "cart_enabled": true },
+    "sync": { "phase": "failed", "total": 10, "sent": 4, "processed": 0, "failed": 4, "seen": null, "to_remove": null, "unmanaged": null },
+    "granted_catalogs": null, "conflict": null, "paused_reason": null
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog.json",
+  "x-producer": "wasend-api",
+  "title": "Catalog",
+  "description": "Catalog overview of a shop: body of GET /catalog and of every catalog action (start, connect, scope, sync, pause, market, commerce, confirm-removal). Every key is always sent. state choose_catalog carries granted_catalogs, state conflict carries conflict, every other state carries neither.",
+  "type": "object",
+  "oneOf": [
+    {
+      "title": "CatalogChoosing",
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/fields" }],
+      "required": ["state", "granted_catalogs", "conflict"],
+      "properties": {
+        "state": { "const": "choose_catalog" },
+        "granted_catalogs": {
+          "type": "array",
+          "items": { "$ref": "granted-catalog.json" }
+        },
+        "conflict": { "type": "null" }
+      },
+      "unevaluatedProperties": false
+    },
+    {
+      "title": "CatalogInConflict",
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/fields" }],
+      "required": ["state", "granted_catalogs", "conflict"],
+      "properties": {
+        "state": { "const": "conflict" },
+        "granted_catalogs": { "type": "null" },
+        "conflict": { "$ref": "catalog-conflict.json" }
+      },
+      "unevaluatedProperties": false
+    },
+    {
+      "title": "CatalogSetup",
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/fields" }],
+      "required": ["state", "granted_catalogs", "conflict"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "reconnect_required",
+            "catalog_access_lost",
+            "not_supported",
+            "ready",
+            "syncing",
+            "needs_review",
+            "live",
+            "paused",
+            "failed"
+          ]
+        },
+        "granted_catalogs": { "type": "null" },
+        "conflict": { "type": "null" }
+      },
+      "unevaluatedProperties": false
+    }
+  ],
+  "$defs": {
+    "fields": {
+      "title": "CatalogFields",
+      "description": "Keys every catalog overview has. state, granted_catalogs and conflict are not here: each variant owns them.",
+      "type": "object",
+      "required": ["conditions", "source", "meta_catalog", "market", "commerce", "sync", "paused_reason"],
+      "properties": {
+        "conditions": {
+          "description": "Null until a WaSend-managed catalog is chosen, and for an external catalog (WaSend does not choose its products).",
+          "anyOf": [{ "$ref": "catalog-conditions.json" }, { "type": "null" }]
+        },
+        "source": {
+          "description": "Null until the shop has a catalog, and in state conflict when the shop has none.",
+          "anyOf": [{ "$ref": "catalog-source.json" }, { "type": "null" }]
+        },
+        "meta_catalog": {
+          "description": "Null until the shop is linked to a Meta catalog.",
+          "anyOf": [{ "$ref": "catalog-meta-catalog.json" }, { "type": "null" }]
+        },
+        "market": {
+          "description": "Null until a WaSend-managed catalog has a market, and for an external catalog.",
+          "anyOf": [{ "$ref": "catalog-market.json" }, { "type": "null" }]
+        },
+        "commerce": {
+          "description": "Null until the shop is linked to a Meta catalog.",
+          "anyOf": [{ "$ref": "catalog-commerce.json" }, { "type": "null" }]
+        },
+        "sync": {
+          "description": "Null until a sync ran, and for an external catalog (WaSend does not sync it).",
+          "anyOf": [{ "$ref": "catalog-sync-progress.json" }, { "type": "null" }]
+        },
+        "paused_reason": {
+          "description": "Null unless the catalog is paused.",
+          "anyOf": [{ "$ref": "catalog-pause-reason.json" }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

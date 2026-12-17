@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-collection.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCollection",
+  "description": "One Shopify collection and whether it is set in the Meta catalog. Body of PATCH /catalog/collections/{collectionId}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "kind", "rule", "products_count", "status", "enabled", "error", "synced_at"],
+  "properties": {
+    "id": {
+      "description": "Shopify collection id.",
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "title": { "type": "string" },
+    "kind": { "$ref": "catalog-collection-kind.json" },
+    "rule": {
+      "description": "Display text of the smart collection rules, for example \"Product tag tagged with sale\". Null for a manual collection.",
+      "type": ["string", "null"]
+    },
+    "products_count": { "type": "integer", "minimum": 0 },
+    "status": { "$ref": "catalog-collection-status.json" },
+    "enabled": {
+      "description": "True when the merchant selected the collection for the catalog.",
+      "type": "boolean"
+    },
+    "error": {
+      "description": "Meta's error text. Null unless status is failed.",
+      "type": ["string", "null"]
+    },
+    "synced_at": {
+      "description": "Null until the collection synced once.",
+      "anyOf": [{ "$ref": "../common/timestamp.json" }, { "type": "null" }]
+    }
+  }
+}

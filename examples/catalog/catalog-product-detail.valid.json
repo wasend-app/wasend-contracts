@@ -1,0 +1,16 @@
+{
+  "live catalog": {
+    "id": "1", "title": "Runner", "image": "https://cdn.example.com/featured.jpg", "excluded": true,
+    "variants": [
+      { "id": "10", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "synced", "errors": [] },
+      { "id": "11", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "out_of_stock", "status": "failed", "errors": ["Missing image"] }
+    ],
+    "in_scope": true,
+    "catalog": { "state": "live" }
+  },
+  "paused catalog": {
+    "id": "2", "title": "Runner", "image": null, "excluded": false, "variants": [],
+    "in_scope": false,
+    "catalog": { "state": "paused" }
+  }
+}

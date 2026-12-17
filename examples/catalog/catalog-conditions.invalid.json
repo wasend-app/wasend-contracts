@@ -1,0 +1,28 @@
+{
+  "segment condition is not a catalog rule": {
+    "type": "group",
+    "operator": "and",
+    "rules": [{ "type": "segment_condition", "segment_id": "1", "segment_name": "VIP" }]
+  },
+  "unknown field": {
+    "type": "group",
+    "operator": "and",
+    "rules": [{ "type": "rule", "field": "customer.email", "operator": "eq", "value": "a", "labels": { "field": "Email", "operator": "equals", "value": "a" } }]
+  },
+  "unsupported operator": {
+    "type": "group",
+    "operator": "and",
+    "rules": [{ "type": "rule", "field": "product.tag", "operator": "contains", "value": "a", "labels": { "field": "Tag", "operator": "contains", "value": "a" } }]
+  },
+  "rule without labels": {
+    "type": "group",
+    "operator": "and",
+    "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "a" }]
+  },
+  "numeric value": {
+    "type": "group",
+    "operator": "and",
+    "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": 1, "labels": { "field": "Tag", "operator": "equals", "value": "1" } }]
+  },
+  "root is a rule": { "type": "rule", "field": "product.tag", "operator": "eq", "value": "a", "labels": { "field": "Tag", "operator": "equals", "value": "a" } }
+}

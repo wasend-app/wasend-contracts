@@ -1,0 +1,4 @@
+{
+  "with revenue": { "carts": 3, "links_sent": 2, "orders": 1, "revenue": { "amount": "600.00", "currency": "USD" } },
+  "no carts": { "carts": 0, "links_sent": 0, "orders": 0, "revenue": { "amount": "0.00", "currency": "INR" } }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-checkout.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCheckout",
+  "description": "Cart checkout reply settings. Body of GET and PUT /catalog/checkout.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["auto_reply", "body", "button_label", "discount_code"],
+  "properties": {
+    "auto_reply": { "type": "boolean" },
+    "body": {
+      "description": "Reply text with {{customer_name}}, {{item_count}} and {{cart_total}} placeholders.",
+      "type": "string"
+    },
+    "button_label": { "type": "string" },
+    "discount_code": {
+      "description": "Null when no discount is applied to the checkout link.",
+      "type": ["string", "null"]
+    }
+  }
+}
