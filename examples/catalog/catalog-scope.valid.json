@@ -1,0 +1,35 @@
+{
+  "conditions only": {
+    "include": {
+      "conditions": {
+        "type": "group",
+        "operator": "and",
+        "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "is", "value": "sale" } }]
+      },
+      "products": []
+    },
+    "exclude": { "conditions": { "type": "group", "operator": "or", "rules": [] }, "products": [] }
+  },
+  "picked products only": {
+    "include": { "conditions": { "type": "group", "operator": "and", "rules": [] }, "products": ["1", "2"] },
+    "exclude": { "conditions": { "type": "group", "operator": "or", "rules": [] }, "products": [] }
+  },
+  "both blocks": {
+    "include": {
+      "conditions": {
+        "type": "group",
+        "operator": "and",
+        "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "is", "value": "sale" } }]
+      },
+      "products": ["1"]
+    },
+    "exclude": {
+      "conditions": {
+        "type": "group",
+        "operator": "or",
+        "rules": [{ "type": "rule", "field": "product.vendor", "operator": "eq", "value": "Acme", "labels": { "field": "Vendor", "operator": "is", "value": "Acme" } }]
+      },
+      "products": ["9"]
+    }
+  }
+}

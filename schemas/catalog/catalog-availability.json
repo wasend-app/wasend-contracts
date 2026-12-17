@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-availability.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogAvailability",
+  "type": "string",
+  "enum": ["in_stock", "out_of_stock"]
+}

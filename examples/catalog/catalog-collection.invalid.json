@@ -1,0 +1,7 @@
+{
+  "numeric id": { "id": 7, "title": "Summer", "kind": "manual", "rule": null, "products_count": 2, "status": "synced", "enabled": true, "error": null, "synced_at": null },
+  "synced_at without Z": { "id": "7", "title": "Summer", "kind": "manual", "rule": null, "products_count": 2, "status": "synced", "enabled": true, "error": null, "synced_at": "2026-12-12 10:00:00" },
+  "synced_at as unix seconds": { "id": "7", "title": "Summer", "kind": "manual", "rule": null, "products_count": 2, "status": "synced", "enabled": true, "error": null, "synced_at": 1796000000 },
+  "unknown kind": { "id": "7", "title": "Summer", "kind": "automatic", "rule": null, "products_count": 2, "status": "synced", "enabled": true, "error": null, "synced_at": null },
+  "without error": { "id": "7", "title": "Summer", "kind": "manual", "rule": null, "products_count": 2, "status": "synced", "enabled": true, "synced_at": null }
+}

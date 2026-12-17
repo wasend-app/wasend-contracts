@@ -1,0 +1,4 @@
+{
+  "other catalog on the account": { "catalog_id": "999", "shop": null },
+  "other shop owns it": { "catalog_id": "888", "shop": "•••••store.myshopify.com" }
+}

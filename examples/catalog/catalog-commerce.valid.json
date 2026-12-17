@@ -1,0 +1,4 @@
+{
+  "both on": { "catalog_visible": true, "cart_enabled": true },
+  "both off": { "catalog_visible": false, "cart_enabled": false }
+}

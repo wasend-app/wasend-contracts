@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-pause-reason.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogPauseReason",
+  "description": "Why the catalog is off: the app was uninstalled, the merchant turned it off, or support suspended it.",
+  "type": "string",
+  "enum": ["uninstalled", "turned_off", "suspended"]
+}

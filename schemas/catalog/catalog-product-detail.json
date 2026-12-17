@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-product-detail.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogProductDetail",
+  "description": "Body of GET /catalog/products/{productId}: the product keys of catalog-product.json plus whether the product matches the catalog conditions and the catalog state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "image", "variants", "in_scope", "catalog"],
+  "properties": {
+    "id": {
+      "description": "Shopify product id.",
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "title": { "type": "string" },
+    "image": {
+      "description": "Null when the product has no featured image.",
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "variants": {
+      "type": "array",
+      "items": { "$ref": "catalog-variant.json" }
+    },
+    "in_scope": {
+      "description": "True when the catalog scope selects the product.",
+      "type": "boolean"
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "$ref": "catalog-state.json" }
+      }
+    }
+  }
+}

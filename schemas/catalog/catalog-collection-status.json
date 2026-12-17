@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-collection-status.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCollectionStatus",
+  "description": "Sync status of a collection set in Meta. not_selected: the merchant did not enable it.",
+  "type": "string",
+  "enum": ["processing", "synced", "failed", "not_selected"]
+}

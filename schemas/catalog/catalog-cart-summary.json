@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-cart-summary.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCartSummary",
+  "description": "Cart results of the last N days. Body of GET /catalog/carts/summary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["carts", "links_sent", "orders", "revenue"],
+  "properties": {
+    "carts": { "type": "integer", "minimum": 0 },
+    "links_sent": { "type": "integer", "minimum": 0 },
+    "orders": { "type": "integer", "minimum": 0 },
+    "revenue": {
+      "description": "Revenue of the orders, in the currency of the catalog market.",
+      "$ref": "../common/money.json"
+    }
+  }
+}

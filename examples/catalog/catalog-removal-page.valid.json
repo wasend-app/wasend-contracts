@@ -1,0 +1,25 @@
+{
+  "with next page": {
+    "items": [
+      {
+        "id": "SKU-RED",
+        "name": "Red mug",
+        "image_url": "https://cdn.example.com/red.jpg",
+        "display_price": "$24.00"
+      },
+      {
+        "id": "SKU-BLUE",
+        "name": "Blue mug",
+        "image_url": null,
+        "display_price": null
+      }
+    ],
+    "next_cursor": "cursor_2",
+    "has_more": true
+  },
+  "last page": {
+    "items": [],
+    "next_cursor": null,
+    "has_more": false
+  }
+}

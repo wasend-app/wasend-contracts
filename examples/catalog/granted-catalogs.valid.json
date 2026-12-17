@@ -1,0 +1,9 @@
+{
+  "two catalogs": {
+    "catalogs": [
+      { "id": "333", "name": "Shop", "vertical": "commerce", "eligible": true, "issue": null },
+      { "id": "444", "name": "Shop Catalog", "vertical": "generic", "eligible": false, "issue": "catalog_type_unsupported" }
+    ]
+  },
+  "none granted": { "catalogs": [] }
+}

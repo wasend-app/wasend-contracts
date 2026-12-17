@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/granted-catalogs.json",
+  "x-producer": "wasend-api",
+  "title": "GrantedCatalogs",
+  "description": "Body of GET /catalog/granted-catalogs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalogs"],
+  "properties": {
+    "catalogs": {
+      "type": "array",
+      "items": { "$ref": "granted-catalog.json" }
+    }
+  }
+}

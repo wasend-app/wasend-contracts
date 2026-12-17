@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-collection-kind.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCollectionKind",
+  "description": "Shopify collection type: manual (hand-picked products) or smart (rule based).",
+  "type": "string",
+  "enum": ["manual", "smart"]
+}

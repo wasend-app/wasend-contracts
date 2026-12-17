@@ -1,0 +1,20 @@
+{
+  "without next_cursor": {
+    "items": [],
+    "has_more": false
+  },
+  "empty cursor": {
+    "items": [],
+    "next_cursor": "",
+    "has_more": true
+  },
+  "one broken item fails the strict page": {
+    "items": [
+      {
+        "id": 1
+      }
+    ],
+    "next_cursor": null,
+    "has_more": false
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-conditions.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogConditions",
+  "description": "Rules joined by one operator. No rule selects no product. Rules never nest. The labels are display text the producer stores next to each rule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "operator", "rules"],
+  "properties": {
+    "type": {
+      "const": "group"
+    },
+    "operator": {
+      "type": "string",
+      "enum": ["and", "or"]
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "title": "CatalogConditionRule",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "field", "operator", "value", "labels"],
+        "properties": {
+          "type": {
+            "const": "rule"
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "product.status",
+              "product.online_store",
+              "product.product_type",
+              "product.vendor",
+              "product.tag",
+              "product.price",
+              "product.compare_at_price",
+              "product.inventory"
+            ]
+          },
+          "operator": {
+            "type": "string",
+            "enum": ["eq", "neq", "gt", "lt"]
+          },
+          "value": {
+            "description": "product.status: active, draft or archived. product.online_store: published or unpublished. product.price: a decimal amount in the shop currency, such as 25.00, compared with the base price of each variant. product.compare_at_price: set or not_set, whether a variant has a compare-at price. product.inventory: a whole number, compared with the total stock; a product that does not track stock is below every number. Only product.price and product.inventory take gt and lt. The other fields: free text.",
+            "type": "string",
+            "minLength": 1
+          },
+          "labels": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "operator", "value"],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

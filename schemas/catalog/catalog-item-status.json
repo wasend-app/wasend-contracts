@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-item-status.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogItemStatus",
+  "description": "Sync status of one variant in the Meta catalog.",
+  "type": "string",
+  "enum": ["synced", "processing", "failed", "hidden"]
+}

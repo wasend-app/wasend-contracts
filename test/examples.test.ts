@@ -69,6 +69,19 @@ describe('examples', () => {
     expect([...types].sort()).toEqual([...wanted].sort())
   })
 
+  it('cover every catalog state, each in exactly one catalog variant', () => {
+    const catalogSchemas = loadSchemas().filter(({ domain }) => domain === 'catalog')
+    const variants = (catalogSchemas.find(({ base }) => base === 'catalog')?.schema as {
+      oneOf: { properties: { state: { const?: string; enum?: string[] } } }[]
+    }).oneOf
+    const declared = variants.flatMap(({ properties }) => properties.state.enum ?? [properties.state.const])
+    const listed = (catalogSchemas.find(({ base }) => base === 'catalog-state')?.schema as { enum: string[] }).enum
+    const shown = (Object.values(casesOf('catalog', 'catalog', 'valid')) as { state: string }[]).map(({ state }) => state)
+
+    expect([...declared].sort()).toEqual([...listed].sort())
+    expect([...new Set(shown)].sort()).toEqual([...listed].sort())
+  })
+
   it('cover every socket frame and inbox event type', () => {
     const typesIn = (base: string) => new Set(valuesOf(base).map((value) => value.type))
     const wanted = (union: string) =>

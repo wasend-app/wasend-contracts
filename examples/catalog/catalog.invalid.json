@@ -1,0 +1,110 @@
+{
+  "unknown state": {
+    "scope": null,
+    "state": "archived",
+    "source": null,
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": null,
+    "paused_reason": null
+  },
+  "choose_catalog without granted_catalogs": {
+    "scope": null,
+    "state": "choose_catalog",
+    "source": null,
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": null,
+    "paused_reason": null
+  },
+  "conflict state without conflict": {
+    "scope": null,
+    "state": "conflict",
+    "source": null,
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": null,
+    "paused_reason": null
+  },
+  "granted_catalogs outside choose_catalog": {
+    "scope": null,
+    "state": "live",
+    "source": "external",
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": [],
+    "conflict": null,
+    "paused_reason": null
+  },
+  "conflict outside the conflict state": {
+    "scope": null,
+    "state": "ready",
+    "source": null,
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": { "catalog_id": "999", "shop": null },
+    "paused_reason": null
+  },
+  "without paused_reason": {
+    "scope": null,
+    "state": "ready",
+    "source": null,
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": null
+  },
+  "unknown paused_reason": {
+    "scope": null,
+    "state": "paused",
+    "source": "wasend",
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": null,
+    "paused_reason": "billing"
+  },
+  "sync without unmanaged": {
+    "scope": null,
+    "state": "syncing",
+    "source": "wasend",
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": { "phase": "processing", "total": 10, "sent": 10, "processed": 8, "failed": 1, "seen": null, "to_remove": null },
+    "granted_catalogs": null,
+    "conflict": null,
+    "paused_reason": null
+  },
+  "extra key": {
+    "scope": null,
+    "state": "ready",
+    "source": null,
+    "meta_catalog": null,
+    "market": null,
+    "commerce": null,
+    "sync": null,
+    "granted_catalogs": null,
+    "conflict": null,
+    "paused_reason": null,
+    "message": "ok"
+  }
+}

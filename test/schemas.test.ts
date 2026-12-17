@@ -100,6 +100,7 @@ describe('schemas', () => {
   it('close every object that lists properties', () => {
     const composable = [
       'https://contracts.wasend.io/inbox/message.json#/$defs/envelope',
+      'https://contracts.wasend.io/catalog/catalog.json#/$defs/fields',
       'https://contracts.wasend.io/common/envelope.json#/$defs/event',
       'https://contracts.wasend.io/common/envelope.json#/$defs/frame'
     ]
@@ -198,7 +199,7 @@ describe('schemas', () => {
 
   it('keep derived presentation fields off the wire', () => {
     const banned = ['display_name', 'display_phone_number', 'content', 'last_error_message', 'reference', 'performance_url', 'link', 'kind']
-    const unionsByKind = ['message', 'activity']
+    const unionsByKind = ['message', 'activity', 'catalog-collection']
 
     for (const { base, schema } of contracts)
       walk(schema, (node, path) => {

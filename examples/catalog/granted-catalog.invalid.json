@@ -1,0 +1,6 @@
+{
+  "numeric id": { "id": 111, "name": "Facebook & Instagram", "vertical": "commerce", "eligible": true, "issue": null },
+  "id with letters": { "id": "cat_1", "name": "Facebook & Instagram", "vertical": "commerce", "eligible": true, "issue": null },
+  "unknown issue": { "id": "111", "name": "A", "vertical": "commerce", "eligible": false, "issue": "empty" },
+  "without issue": { "id": "111", "name": "A", "vertical": "commerce", "eligible": true }
+}

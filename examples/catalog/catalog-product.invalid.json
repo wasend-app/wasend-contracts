@@ -1,0 +1,5 @@
+{
+  "numeric id": { "id": 1, "title": "Runner", "image": null, "variants": [] },
+  "derived status on the wire": { "id": "1", "title": "Runner", "image": null, "variants": [], "status": "synced" },
+  "broken variant": { "id": "1", "title": "Runner", "image": null, "variants": [{ "id": "10" }] }
+}
