@@ -41,17 +41,7 @@
       "properties": {
         "state": {
           "type": "string",
-          "enum": [
-            "reconnect_required",
-            "catalog_access_lost",
-            "not_supported",
-            "ready",
-            "syncing",
-            "needs_review",
-            "live",
-            "paused",
-            "failed"
-          ]
+          "enum": ["reconnect_required", "catalog_access_lost", "not_supported", "ready", "syncing", "needs_review", "live", "paused", "failed"]
         },
         "granted_catalogs": { "type": "null" },
         "conflict": { "type": "null" }
@@ -64,11 +54,11 @@
       "title": "CatalogFields",
       "description": "Keys every catalog overview has. state, granted_catalogs and conflict are not here: each variant owns them.",
       "type": "object",
-      "required": ["conditions", "source", "meta_catalog", "market", "commerce", "sync", "paused_reason"],
+      "required": ["scope", "source", "meta_catalog", "market", "commerce", "sync", "paused_reason"],
       "properties": {
-        "conditions": {
+        "scope": {
           "description": "Null until a WaSend-managed catalog is chosen, and for an external catalog (WaSend does not choose its products).",
-          "anyOf": [{ "$ref": "catalog-conditions.json" }, { "type": "null" }]
+          "anyOf": [{ "$ref": "catalog-scope.json" }, { "type": "null" }]
         },
         "source": {
           "description": "Null until the shop has a catalog, and in state conflict when the shop has none.",

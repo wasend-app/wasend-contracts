@@ -1,0 +1,31 @@
+{
+  "without exclude": {
+    "include": {
+      "conditions": {
+        "type": "group",
+        "operator": "and",
+        "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "is", "value": "sale" } }]
+      },
+      "products": []
+    }
+  },
+  "gid instead of id": {
+    "include": { "conditions": { "type": "group", "operator": "and", "rules": [] }, "products": ["gid://shopify/Product/1"] },
+    "exclude": { "conditions": { "type": "group", "operator": "or", "rules": [] }, "products": [] }
+  },
+  "numeric id": {
+    "include": { "conditions": { "type": "group", "operator": "and", "rules": [] }, "products": [1] },
+    "exclude": { "conditions": { "type": "group", "operator": "or", "rules": [] }, "products": [] }
+  },
+  "same product twice": {
+    "include": { "conditions": { "type": "group", "operator": "and", "rules": [] }, "products": ["1", "1"] },
+    "exclude": { "conditions": { "type": "group", "operator": "or", "rules": [] }, "products": [] }
+  },
+  "conditions is a list": {
+    "include": {
+      "conditions": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "is", "value": "sale" } }],
+      "products": []
+    },
+    "exclude": { "conditions": { "type": "group", "operator": "or", "rules": [] }, "products": [] }
+  }
+}

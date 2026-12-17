@@ -1,6 +1,5 @@
 {
-  "numeric id": { "id": 1, "title": "Runner", "image": null, "excluded": false, "variants": [] },
-  "without excluded": { "id": "1", "title": "Runner", "image": null, "variants": [] },
-  "derived status on the wire": { "id": "1", "title": "Runner", "image": null, "excluded": false, "variants": [], "status": "synced" },
-  "broken variant": { "id": "1", "title": "Runner", "image": null, "excluded": false, "variants": [{ "id": "10" }] }
+  "numeric id": { "id": 1, "title": "Runner", "image": null, "variants": [] },
+  "derived status on the wire": { "id": "1", "title": "Runner", "image": null, "variants": [], "status": "synced" },
+  "broken variant": { "id": "1", "title": "Runner", "image": null, "variants": [{ "id": "10" }] }
 }

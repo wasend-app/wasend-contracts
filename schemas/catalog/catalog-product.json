@@ -6,7 +6,7 @@
   "description": "One Shopify product with its variants. The client derives the product status and the error list from the variants.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "image", "excluded", "variants"],
+  "required": ["id", "title", "image", "variants"],
   "properties": {
     "id": {
       "description": "Shopify product id.",
@@ -17,10 +17,6 @@
       "description": "Null when the product has no featured image.",
       "type": ["string", "null"],
       "format": "uri"
-    },
-    "excluded": {
-      "description": "True when the merchant excluded the product from the catalog.",
-      "type": "boolean"
     },
     "variants": {
       "type": "array",

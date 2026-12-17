@@ -1,13 +1,13 @@
 {
   "with variants": {
-    "id": "1", "title": "Runner", "image": "https://cdn.example.com/featured.jpg", "excluded": false,
+    "id": "1", "title": "Runner", "image": "https://cdn.example.com/featured.jpg",
     "variants": [
       { "id": "10", "title": "Default", "image": "https://cdn.example.com/variant.jpg", "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "synced", "errors": [] },
       { "id": "11", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "out_of_stock", "status": "failed", "errors": ["Missing image"] }
     ]
   },
-  "excluded without image": {
-    "id": "2", "title": "Runner", "image": null, "excluded": true,
+  "without image": {
+    "id": "2", "title": "Runner", "image": null,
     "variants": [{ "id": "20", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "processing", "errors": [] }]
   }
 }

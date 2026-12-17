@@ -1,6 +1,6 @@
 {
-  "without in_scope": { "id": "1", "title": "Runner", "image": null, "excluded": false, "variants": [], "catalog": { "state": "live" } },
-  "unknown catalog state": { "id": "1", "title": "Runner", "image": null, "excluded": false, "variants": [], "in_scope": true, "catalog": { "state": "archived" } },
-  "catalog is the whole overview": { "id": "1", "title": "Runner", "image": null, "excluded": false, "variants": [], "in_scope": true, "catalog": { "state": "live", "source": "wasend" } },
-  "plain product": { "id": "1", "title": "Runner", "image": null, "excluded": false, "variants": [] }
+  "without in_scope": { "id": "1", "title": "Runner", "image": null, "variants": [], "catalog": { "state": "live" } },
+  "unknown catalog state": { "id": "1", "title": "Runner", "image": null, "variants": [], "in_scope": true, "catalog": { "state": "archived" } },
+  "catalog is the whole overview": { "id": "1", "title": "Runner", "image": null, "variants": [], "in_scope": true, "catalog": { "state": "live", "source": "wasend" } },
+  "plain product": { "id": "1", "title": "Runner", "image": null, "variants": [] }
 }

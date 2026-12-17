@@ -1,28 +1,35 @@
 {
-  "segment condition is not a catalog rule": {
-    "type": "group",
-    "operator": "and",
-    "rules": [{ "type": "segment_condition", "segment_id": "1", "segment_name": "VIP" }]
-  },
+  "segment condition is not a catalog rule": { "type": "group", "operator": "and", "rules": [{ "type": "segment_condition", "segment_id": "1", "segment_name": "VIP" }] },
   "unknown field": {
     "type": "group",
     "operator": "and",
-    "rules": [{ "type": "rule", "field": "customer.email", "operator": "eq", "value": "a", "labels": { "field": "Email", "operator": "equals", "value": "a" } }]
+    "rules": [{ "type": "rule", "field": "customer.email", "operator": "eq", "value": "a", "labels": { "field": "Email", "operator": "is", "value": "a" } }]
   },
   "unsupported operator": {
     "type": "group",
     "operator": "and",
     "rules": [{ "type": "rule", "field": "product.tag", "operator": "contains", "value": "a", "labels": { "field": "Tag", "operator": "contains", "value": "a" } }]
   },
-  "rule without labels": {
-    "type": "group",
-    "operator": "and",
-    "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "a" }]
-  },
+  "rule without labels": { "type": "group", "operator": "and", "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": "a" }] },
   "numeric value": {
     "type": "group",
     "operator": "and",
-    "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": 1, "labels": { "field": "Tag", "operator": "equals", "value": "1" } }]
+    "rules": [{ "type": "rule", "field": "product.tag", "operator": "eq", "value": 1, "labels": { "field": "Tag", "operator": "is", "value": "1" } }]
   },
-  "root is a rule": { "type": "rule", "field": "product.tag", "operator": "eq", "value": "a", "labels": { "field": "Tag", "operator": "equals", "value": "a" } }
+  "root is a rule": { "type": "rule", "field": "product.tag", "operator": "eq", "value": "a", "labels": { "field": "Tag", "operator": "is", "value": "a" } },
+  "nested group": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      { "type": "rule", "field": "product.vendor", "operator": "neq", "value": "Acme", "labels": { "field": "Vendor", "operator": "does not equal", "value": "Acme" } },
+      {
+        "type": "group",
+        "operator": "or",
+        "rules": [
+          { "type": "rule", "field": "product.tag", "operator": "eq", "value": "sale", "labels": { "field": "Tag", "operator": "is", "value": "sale" } },
+          { "type": "rule", "field": "product.product_type", "operator": "eq", "value": "Shoes", "labels": { "field": "Type", "operator": "is", "value": "Shoes" } }
+        ]
+      }
+    ]
+  }
 }

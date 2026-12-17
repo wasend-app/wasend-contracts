@@ -1,4 +1,4 @@
 {
-  "counts": { "all": 2, "issues": 1, "out_of_stock": 2, "excluded": 2 },
-  "empty": { "all": 0, "issues": 0, "out_of_stock": 0, "excluded": 0 }
+  "counts": { "all": 2, "issues": 1, "out_of_stock": 2 },
+  "empty": { "all": 0, "issues": 0, "out_of_stock": 0 }
 }
