@@ -1164,7 +1164,7 @@
         },
         {
           "title": "OutboundInteractiveBody",
-          "description": "Interactive message WaSend sends, kept in Meta's request shape. header, body, footer and action are optional because each interactive type uses a different subset. The inbox shows the body text only. The catalog types have their own bodies below because the inbox reads their products.",
+          "description": "Interactive message WaSend sends, kept in Meta's request shape. header, body, footer and action are optional because each interactive type uses a different subset. The inbox shows the body text only. The link and catalog types have their own bodies below because the inbox draws their button and products.",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -1176,7 +1176,6 @@
               "enum": [
                 "button",
                 "list",
-                "cta_url",
                 "flow",
                 "location_request_message",
                 "address_message",
@@ -1198,6 +1197,37 @@
               "type": "object",
               "x-passthrough": "meta",
               "description": "Meta object (buttons, sections, url) WaSend builds for the send and stores verbatim; the inbox does not read it, so it has no typed subset."
+            }
+          }
+        },
+        {
+          "title": "LinkInteractiveBody",
+          "description": "Text with one link button, such as the checkout reply to a cart. Meta's request shape.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "body", "action"],
+          "properties": {
+            "type": { "const": "cta_url" },
+            "header": {
+              "type": "object",
+              "x-passthrough": "meta",
+              "description": "Meta object WaSend builds for the send and stores verbatim; the inbox does not read it."
+            },
+            "body": { "$ref": "#/$defs/interactive_text" },
+            "footer": { "$ref": "#/$defs/interactive_text" },
+            "action": {
+              "title": "LinkAction",
+              "type": "object",
+              "x-passthrough": "meta",
+              "required": ["parameters"],
+              "properties": {
+                "parameters": {
+                  "type": "object",
+                  "x-passthrough": "meta",
+                  "required": ["display_text", "url"],
+                  "properties": { "display_text": { "type": "string" }, "url": { "type": "string" } }
+                }
+              }
             }
           }
         },
