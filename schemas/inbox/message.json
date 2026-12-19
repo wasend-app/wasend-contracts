@@ -1546,23 +1546,57 @@
         "buttons": {
           "type": "array",
           "items": {
-            "title": "RenderedButton",
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "type",
-              "text"
-            ],
-            "properties": {
-              "type": {
-                "type": "string",
-                "minLength": 1
-              },
-              "text": {
-                "type": "string"
+            "$ref": "#/$defs/renderedButton"
+          }
+        },
+        "products": {
+          "title": "RenderedProducts",
+          "description": "Catalog products the template was sent with. Optional because only a catalog, product or product carousel template has them, and a catalog template sent without a thumbnail names none.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "product_retailer_ids",
+            "card_button"
+          ],
+          "properties": {
+            "product_retailer_ids": {
+              "type": "array",
+              "minItems": 1,
+              "description": "In the order sent. The first one is the thumbnail of a catalog or multi-product template.",
+              "items": {
+                "$ref": "../common/id.json"
               }
+            },
+            "card_button": {
+              "description": "The button every carousel card carries. Null when the template is not a carousel.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/renderedButton"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           }
+        }
+      }
+    },
+    "renderedButton": {
+      "title": "RenderedButton",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
         }
       }
     }
