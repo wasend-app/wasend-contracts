@@ -1,0 +1,4 @@
+{
+  "without unavailable_body": { "catalog_body": "Browse", "products_body": "Picks" },
+  "empty text": { "catalog_body": "", "products_body": "Picks", "unavailable_body": "Sorry" }
+}
