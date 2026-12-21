@@ -1,0 +1,26 @@
+{
+  "with thumbnail": {
+    "type": "catalog_message",
+    "body": {
+      "text": "Browse our catalog"
+    },
+    "footer": {
+      "text": "Best deals"
+    },
+    "action": {
+      "name": "catalog_message",
+      "parameters": {
+        "thumbnail_product_retailer_id": "2lc20305pt"
+      }
+    }
+  },
+  "without thumbnail": {
+    "type": "catalog_message",
+    "body": {
+      "text": "Browse our catalog"
+    },
+    "action": {
+      "name": "catalog_message"
+    }
+  }
+}

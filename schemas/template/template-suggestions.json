@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-suggestions.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateSuggestions",
+  "description": "Suggested bindings of the library template a template came from, by campaign scope, then entity, then slot (body.1, header.1, button.0). Prefix and suffix are already folded into a text value.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "broadcast": {
+      "$ref": "#/$defs/entities"
+    },
+    "inbox": {
+      "$ref": "#/$defs/entities"
+    },
+    "shopify_flow": {
+      "$ref": "#/$defs/entities"
+    },
+    "workflow": {
+      "$ref": "#/$defs/entities"
+    }
+  },
+  "$defs": {
+    "entities": {
+      "title": "SuggestedEntities",
+      "description": "Keyed by entity (customer, order, checkout).",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/slots"
+      }
+    },
+    "slots": {
+      "title": "SuggestedSlots",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(header|body|button)\\.[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/slot"
+      }
+    },
+    "slot": {
+      "title": "SuggestedBinding",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/integration"
+        },
+        {
+          "$ref": "#/$defs/quickReply"
+        },
+        {
+          "$ref": "#/$defs/media"
+        }
+      ]
+    },
+    "text": {
+      "title": "TextBinding",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "param": {
+          "$ref": "#/$defs/param"
+        }
+      }
+    },
+    "integration": {
+      "title": "IntegrationBinding",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "integration",
+        "provider"
+      ],
+      "properties": {
+        "type": {
+          "const": "integration"
+        },
+        "integration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "description": "Absent when the integration has no fallback text.",
+          "type": "string"
+        },
+        "param": {
+          "$ref": "#/$defs/param"
+        }
+      }
+    },
+    "media": {
+      "title": "MediaBinding",
+      "description": "Media header bound to an uploaded file (static) or a variable resolved per recipient.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "source",
+        "value",
+        "param"
+      ],
+      "properties": {
+        "type": {
+          "const": "media"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "static",
+            "variable"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "param": {
+          "$ref": "#/$defs/param"
+        },
+        "fallback": {
+          "type": "string"
+        }
+      }
+    },
+    "quickReply": {
+      "title": "QuickReplyBinding",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "action_handle"
+      ],
+      "properties": {
+        "type": {
+          "const": "quick_reply"
+        },
+        "action_handle": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "param": {
+      "title": "BindingParam",
+      "type": "string",
+      "enum": [
+        "text",
+        "image",
+        "video",
+        "document",
+        "location",
+        "coupon_code"
+      ],
+      "description": "Kind of value the slot takes; absent means text."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "lowercase component type": {
+    "type": "body",
+    "text": "Hi"
+  },
+  "header without format": {
+    "type": "HEADER",
+    "text": "Hi"
+  },
+  "unknown key on a body": {
+    "type": "BODY",
+    "text": "Hi",
+    "extra": true
+  },
+  "unknown button type": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "SHARE",
+        "text": "Share"
+      }
+    ]
+  },
+  "phone button without number": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "PHONE_NUMBER",
+        "text": "Call"
+      }
+    ]
+  },
+  "carousel card with a footer": {
+    "type": "CAROUSEL",
+    "cards": [
+      {
+        "components": [
+          {
+            "type": "FOOTER",
+            "text": "x"
+          }
+        ]
+      }
+    ]
+  }
+}

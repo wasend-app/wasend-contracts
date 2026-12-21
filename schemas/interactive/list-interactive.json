@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/list-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "ListInteractiveBody",
+  "description": "List message: a button that opens up to 10 rows. The rows of all sections together are at most 10, which a schema cannot count. A section title is required when there is more than one section. https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-list-messages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "list"
+    },
+    "header": {
+      "$ref": "interactive-header.json#/$defs/text"
+    },
+    "body": {
+      "title": "ListBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      }
+    },
+    "footer": {
+      "$ref": "interactive-footer.json"
+    },
+    "action": {
+      "title": "ListAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "button",
+        "sections"
+      ],
+      "properties": {
+        "button": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "title": "ListSection",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rows"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "rows": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "title": "ListRow",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "title"
+                  ],
+                  "properties": {
+                    "id": {
+                      "$ref": "../common/id.json",
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 72
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "if": {
+            "type": "array",
+            "minItems": 2
+          },
+          "then": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

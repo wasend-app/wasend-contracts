@@ -9,6 +9,7 @@
   "contacts": "contacts",
   "interactive": "interactive",
   "button": "button",
+  "order": "order",
   "reaction": "reaction",
   "template": "template",
   "unsupported": "unsupported"

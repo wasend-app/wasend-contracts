@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/location-request-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "LocationRequestInteractiveBody",
+  "description": "Body text and a send-location button; the answer arrives as a location message. https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/location-request-messages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "location_request_message"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "action": {
+      "title": "LocationRequestAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "const": "send_location"
+        }
+      }
+    }
+  }
+}

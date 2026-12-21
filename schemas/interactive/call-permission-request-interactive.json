@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/call-permission-request-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "CallPermissionRequestInteractiveBody",
+  "description": "Asks the customer to let the business call them. Meta fixes everything except the body. https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "call_permission_request"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "action": {
+      "title": "CallPermissionRequestAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "const": "call_permission_request"
+        }
+      }
+    }
+  }
+}

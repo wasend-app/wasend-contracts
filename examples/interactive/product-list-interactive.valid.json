@@ -1,0 +1,87 @@
+{
+  "one section": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "Lucky Shrub"
+    },
+    "body": {
+      "text": "Our picks"
+    },
+    "action": {
+      "catalog_id": "1537566713439863",
+      "sections": [
+        {
+          "title": "Lucky Shrub",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            },
+            {
+              "product_retailer_id": "b"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "two sections": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "Shop"
+    },
+    "body": {
+      "text": "Our picks"
+    },
+    "footer": {
+      "text": "Free shipping"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "New",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        },
+        {
+          "title": "Sale",
+          "product_items": [
+            {
+              "product_retailer_id": "b"
+            },
+            {
+              "product_retailer_id": "c"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "one section without title": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "Shop"
+    },
+    "body": {
+      "text": "Picks"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

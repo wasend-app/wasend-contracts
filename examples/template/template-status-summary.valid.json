@@ -1,0 +1,40 @@
+{
+  "every status counted": {
+    "APPROVED": 0,
+    "PENDING": 1,
+    "REJECTED": 2,
+    "DRAFT": 0,
+    "FAILED": 1,
+    "SUBMITTING": 2,
+    "PENDING_DELETION": 0,
+    "DELETED": 1,
+    "PAUSED": 2,
+    "DISABLED": 0,
+    "FLAGGED": 1,
+    "IN_APPEAL": 2,
+    "ARCHIVED": 0,
+    "UNARCHIVED": 1,
+    "LIMIT_EXCEEDED": 2,
+    "LOCKED": 0,
+    "total": 15
+  },
+  "empty shop": {
+    "APPROVED": 0,
+    "PENDING": 0,
+    "REJECTED": 0,
+    "DRAFT": 0,
+    "FAILED": 0,
+    "SUBMITTING": 0,
+    "PENDING_DELETION": 0,
+    "DELETED": 0,
+    "PAUSED": 0,
+    "DISABLED": 0,
+    "FLAGGED": 0,
+    "IN_APPEAL": 0,
+    "ARCHIVED": 0,
+    "UNARCHIVED": 0,
+    "LIMIT_EXCEEDED": 0,
+    "LOCKED": 0,
+    "total": 0
+  }
+}

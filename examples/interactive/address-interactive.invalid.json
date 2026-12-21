@@ -1,0 +1,77 @@
+{
+  "no country": {
+    "type": "address_message",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {}
+    }
+  },
+  "country in lowercase": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "in"
+      }
+    }
+  },
+  "pin code over 6": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN",
+        "values": {
+          "in_pin_code": "4000630"
+        }
+      }
+    }
+  },
+  "unknown field": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN",
+        "values": {
+          "street": "x"
+        }
+      }
+    }
+  },
+  "empty saved addresses": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN",
+        "saved_addresses": []
+      }
+    }
+  },
+  "parameters as string": {
+    "type": "address_message",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": "JSON Payload"
+    }
+  }
+}

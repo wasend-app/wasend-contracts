@@ -1,0 +1,245 @@
+{
+  "button message": {
+    "type": "button",
+    "header": {
+      "type": "image",
+      "image": {
+        "id": "2762702990552401"
+      }
+    },
+    "body": {
+      "text": "Your workshop is at 9am tomorrow. Need to reschedule?"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "change-button",
+            "title": "Change"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "cancel-button",
+            "title": "Cancel"
+          }
+        }
+      ]
+    }
+  },
+  "list message": {
+    "type": "list",
+    "header": {
+      "type": "text",
+      "text": "Choose Shipping Option"
+    },
+    "body": {
+      "text": "Which shipping option do you prefer?"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "button": "Shipping Options",
+      "sections": [
+        {
+          "title": "I want it ASAP!",
+          "rows": [
+            {
+              "id": "priority_express",
+              "title": "Priority Mail Express",
+              "description": "Next Day to 2 Days"
+            },
+            {
+              "id": "priority_mail",
+              "title": "Priority Mail",
+              "description": "1-3 Days"
+            }
+          ]
+        },
+        {
+          "title": "I can wait a bit",
+          "rows": [
+            {
+              "id": "ground",
+              "title": "USPS Ground Advantage"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cta url message": {
+    "type": "cta_url",
+    "body": {
+      "text": "Hi Asha, your cart (2 items, Rs. 1,998) is ready."
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1"
+      }
+    }
+  },
+  "catalog message": {
+    "type": "catalog_message",
+    "body": {
+      "text": "Browse our catalog"
+    },
+    "footer": {
+      "text": "Best deals"
+    },
+    "action": {
+      "name": "catalog_message",
+      "parameters": {
+        "thumbnail_product_retailer_id": "2lc20305pt"
+      }
+    }
+  },
+  "product message": {
+    "type": "product",
+    "body": {
+      "text": "This one suits you"
+    },
+    "footer": {
+      "text": "Free shipping"
+    },
+    "action": {
+      "catalog_id": "1537566713439863",
+      "product_retailer_id": "2lc20305pt"
+    }
+  },
+  "product list message": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "Lucky Shrub"
+    },
+    "body": {
+      "text": "Our picks"
+    },
+    "action": {
+      "catalog_id": "1537566713439863",
+      "sections": [
+        {
+          "title": "Lucky Shrub",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            },
+            {
+              "product_retailer_id": "b"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "carousel message": {
+    "type": "carousel",
+    "body": {
+      "text": "Our latest arrivals:"
+    },
+    "action": {
+      "cards": [
+        {
+          "card_index": 0,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/0.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "Buy now",
+              "url": "https://shop.luckyshrub.com/latest/0"
+            }
+          }
+        },
+        {
+          "card_index": 1,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/1.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "Buy now",
+              "url": "https://shop.luckyshrub.com/latest/1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "flow message": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!",
+        "flow_id": "1234567890"
+      }
+    }
+  },
+  "location request message": {
+    "type": "location_request_message",
+    "body": {
+      "text": "Share your pickup location"
+    },
+    "action": {
+      "name": "send_location"
+    }
+  },
+  "address message": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN"
+      }
+    }
+  },
+  "call permission request message": {
+    "type": "call_permission_request",
+    "body": {
+      "text": "We would like to call you about order ON-12853."
+    },
+    "action": {
+      "name": "call_permission_request"
+    }
+  }
+}

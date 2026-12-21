@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/catalog-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogInteractiveBody",
+  "description": "The whole catalog, sent with a View catalog button. https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalog-messages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "catalog_message"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "footer": {
+      "$ref": "interactive-footer.json"
+    },
+    "action": {
+      "title": "CatalogAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "const": "catalog_message"
+        },
+        "parameters": {
+          "title": "CatalogParameters",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "thumbnail_product_retailer_id"
+          ],
+          "properties": {
+            "thumbnail_product_retailer_id": {
+              "$ref": "../common/id.json"
+            }
+          },
+          "description": "Absent when the sender chose no thumbnail: WhatsApp then shows the first product of the catalog."
+        }
+      }
+    }
+  }
+}

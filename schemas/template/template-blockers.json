@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-blockers.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateBlockers",
+  "description": "Body of GET /message-templates/{id}/blockers: what still sends the template and stops its deletion.",
+  "type": "array",
+  "items": {
+    "title": "TemplateBlocker",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "type",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "description": "Broadcast or workflow id; restock for the back in stock alert.",
+        "$ref": "../common/id.json"
+      },
+      "name": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "broadcast",
+          "workflow",
+          "back_in_stock"
+        ]
+      },
+      "status": {
+        "description": "Status of the broadcast or workflow; enabled or disabled for back_in_stock.",
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

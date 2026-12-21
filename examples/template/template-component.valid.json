@@ -1,0 +1,237 @@
+{
+  "standard header 0": {
+    "type": "HEADER",
+    "format": "IMAGE",
+    "example": {
+      "header_handle": [
+        "https://scontent.whatsapp.net/v/t61/header.png"
+      ]
+    }
+  },
+  "standard body 1": {
+    "type": "BODY",
+    "text": "Hi {{1}}, your order {{2}} is confirmed.",
+    "example": {
+      "body_text": [
+        [
+          "Asha",
+          "#1001"
+        ]
+      ]
+    }
+  },
+  "standard footer 2": {
+    "type": "FOOTER",
+    "text": "Reply STOP to opt out"
+  },
+  "standard buttons 3": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "URL",
+        "text": "Track order",
+        "url": "https://shop.example.com/r/{{1}}",
+        "example": [
+          "https://shop.example.com/r/abc"
+        ]
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "Stop promotions"
+      },
+      {
+        "type": "PHONE_NUMBER",
+        "text": "Call us",
+        "phone_number": "+919800000000"
+      },
+      {
+        "type": "COPY_CODE",
+        "example": "SAVE10"
+      }
+    ]
+  },
+  "catalog body 0": {
+    "type": "BODY",
+    "text": "Browse our new arrivals, {{1}}.",
+    "example": {
+      "body_text": [
+        [
+          "Asha"
+        ]
+      ]
+    }
+  },
+  "catalog footer 1": {
+    "type": "FOOTER",
+    "text": "Free shipping over 999"
+  },
+  "catalog buttons 2": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "CATALOG",
+        "text": "View catalog"
+      }
+    ]
+  },
+  "multi_product header 0": {
+    "type": "HEADER",
+    "format": "TEXT",
+    "text": "Picked for you"
+  },
+  "multi_product body 1": {
+    "type": "BODY",
+    "text": "Hi {{1}}, these are back in stock.",
+    "example": {
+      "body_text": [
+        [
+          "Asha"
+        ]
+      ]
+    }
+  },
+  "multi_product buttons 2": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "MPM",
+        "text": "View items"
+      }
+    ]
+  },
+  "single_product header 0": {
+    "type": "HEADER",
+    "format": "PRODUCT"
+  },
+  "single_product body 1": {
+    "type": "BODY",
+    "text": "Still thinking about it?"
+  },
+  "single_product buttons 2": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "SPM",
+        "text": "View"
+      }
+    ]
+  },
+  "product_carousel body 0": {
+    "type": "BODY",
+    "text": "Our bestsellers this week."
+  },
+  "product_carousel carousel 1": {
+    "type": "CAROUSEL",
+    "cards": [
+      {
+        "components": [
+          {
+            "type": "HEADER",
+            "format": "PRODUCT"
+          },
+          {
+            "type": "BUTTONS",
+            "buttons": [
+              {
+                "type": "SPM",
+                "text": "View"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "components": [
+          {
+            "type": "HEADER",
+            "format": "PRODUCT"
+          },
+          {
+            "type": "BUTTONS",
+            "buttons": [
+              {
+                "type": "SPM",
+                "text": "View"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "authentication body 0": {
+    "type": "BODY",
+    "text": "{{1}} is your verification code.",
+    "add_security_recommendation": true,
+    "example": {
+      "body_text": [
+        [
+          "123456"
+        ]
+      ]
+    }
+  },
+  "authentication footer 1": {
+    "type": "FOOTER",
+    "text": "This code expires in 10 minutes.",
+    "code_expiration_minutes": 10
+  },
+  "authentication buttons 2": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "OTP",
+        "otp_type": "COPY_CODE",
+        "text": "Copy code"
+      }
+    ]
+  },
+  "named header 0": {
+    "type": "HEADER",
+    "format": "TEXT",
+    "text": "Hello {{first_name}}",
+    "example": {
+      "header_text_named_params": [
+        {
+          "param_name": "first_name",
+          "example": "Asha"
+        }
+      ]
+    }
+  },
+  "named body 1": {
+    "type": "BODY",
+    "text": "Your order {{order_number}} shipped.",
+    "example": {
+      "body_text_named_params": [
+        {
+          "param_name": "order_number",
+          "example": "#1001"
+        }
+      ]
+    }
+  },
+  "named buttons 2": {
+    "type": "BUTTONS",
+    "buttons": [
+      {
+        "type": "FLOW",
+        "text": "Book now",
+        "flow_id": "123456789",
+        "flow_action": "navigate",
+        "navigate_screen": "WELCOME"
+      },
+      {
+        "type": "VOICE_CALL",
+        "text": "Call on WhatsApp"
+      }
+    ]
+  },
+  "named limited_time_offer 3": {
+    "type": "LIMITED_TIME_OFFER",
+    "limited_time_offer": {
+      "text": "Ends soon",
+      "has_expiration": true
+    }
+  }
+}

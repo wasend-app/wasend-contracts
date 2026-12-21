@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/button-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "ButtonInteractiveBody",
+  "description": "Reply buttons message: up to three quick-reply buttons. https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages. Button titles must be unique within the message.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "button"
+    },
+    "header": {
+      "$ref": "interactive-header.json"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "footer": {
+      "$ref": "interactive-footer.json"
+    },
+    "action": {
+      "title": "ButtonAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "buttons"
+      ],
+      "properties": {
+        "buttons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "title": "ReplyButton",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "reply"
+            ],
+            "properties": {
+              "type": {
+                "const": "reply"
+              },
+              "reply": {
+                "title": "ReplyButtonOption",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "../common/id.json",
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
