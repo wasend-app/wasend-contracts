@@ -3,7 +3,7 @@
   "$id": "https://contracts.wasend.io/template/catalog-template-slot.json",
   "x-producer": "wasend-api",
   "title": "CatalogTemplateSlot",
-  "description": "One product format of GET /message-templates/catalog: the shop templates of that format, or the library starter when it has none.",
+  "description": "One product format of GET /message-templates/catalog: the shop templates of that format and the library starter to create another from.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -30,7 +30,7 @@
       }
     },
     "starter": {
-      "description": "Null when the shop has a template of this format, or the library has no starter of it in the language or en_US.",
+      "description": "Null when the library has no starter of this format in the language or en_US.",
       "anyOf": [
         {
           "$ref": "library-template.json"

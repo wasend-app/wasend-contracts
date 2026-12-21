@@ -15,7 +15,7 @@
     "title": { "type": "string" },
     "kind": { "$ref": "catalog-collection-kind.json" },
     "rule": {
-      "description": "Display text of the smart collection rules, for example \"Product tag tagged with sale\". Null for a manual collection.",
+      "description": "Display text of the smart collection rules, for example \"tag: sale\". Null for a manual collection.",
       "type": ["string", "null"]
     },
     "products_count": { "type": "integer", "minimum": 0 },
