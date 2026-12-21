@@ -1,0 +1,223 @@
+{
+  "installed and approved": {
+    "id": "0198f3a0-0000-7000-8000-00000000a101",
+    "name": "order_confirmation",
+    "is_feature": true,
+    "parameter_format": "POSITIONAL",
+    "format": "standard",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "language": "en_US",
+    "category": "UTILITY",
+    "metadata": {
+      "media": {
+        "file": "sample.png",
+        "file_name": "sample.png"
+      },
+      "buttons": {
+        "0": {
+          "url_type": "REDIRECT"
+        }
+      }
+    },
+    "suggestions": {
+      "workflow": {
+        "order": {
+          "body.1": {
+            "type": "text",
+            "value": "{{first_name | there}}"
+          },
+          "body.2": {
+            "type": "text",
+            "value": "#{{order_number}}"
+          }
+        },
+        "customer": {
+          "button.0": {
+            "type": "integration",
+            "integration": "product_review",
+            "provider": "judgeme",
+            "fallback": "https://shop.example.com"
+          },
+          "button.1": {
+            "type": "quick_reply",
+            "action_handle": "unsubscribe"
+          }
+        }
+      },
+      "broadcast": {
+        "customer": {
+          "header.1": {
+            "type": "text",
+            "value": "https://cdn.example.com/a.png",
+            "param": "image"
+          }
+        }
+      }
+    },
+    "installed": {
+      "id": "0198f3a0-0000-7000-8000-000000000101",
+      "status": "APPROVED"
+    }
+  },
+  "not installed": {
+    "id": "0198f3a0-0000-7000-8000-00000000a101",
+    "name": "order_confirmation",
+    "is_feature": true,
+    "parameter_format": "POSITIONAL",
+    "format": "standard",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "language": "en_US",
+    "category": "UTILITY",
+    "metadata": {
+      "media": {
+        "file": "sample.png",
+        "file_name": "sample.png"
+      },
+      "buttons": {
+        "0": {
+          "url_type": "REDIRECT"
+        }
+      }
+    },
+    "suggestions": {
+      "workflow": {
+        "order": {
+          "body.1": {
+            "type": "text",
+            "value": "{{first_name | there}}"
+          },
+          "body.2": {
+            "type": "text",
+            "value": "#{{order_number}}"
+          }
+        },
+        "customer": {
+          "button.0": {
+            "type": "integration",
+            "integration": "product_review",
+            "provider": "judgeme",
+            "fallback": "https://shop.example.com"
+          },
+          "button.1": {
+            "type": "quick_reply",
+            "action_handle": "unsubscribe"
+          }
+        }
+      },
+      "broadcast": {
+        "customer": {
+          "header.1": {
+            "type": "text",
+            "value": "https://cdn.example.com/a.png",
+            "param": "image"
+          }
+        }
+      }
+    },
+    "installed": null
+  }
+}

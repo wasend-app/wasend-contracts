@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-page.json",
+  "x-producer": "wasend-api",
+  "title": "TemplatePage",
+  "description": "Body of GET /message-templates: one offset page of templates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "pagination"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "template-list-item.json"
+      }
+    },
+    "pagination": {
+      "$ref": "../common/page.json#/$defs/offset_pagination"
+    }
+  }
+}

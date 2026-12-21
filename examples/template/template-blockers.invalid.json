@@ -1,0 +1,18 @@
+{
+  "unknown type": [
+    {
+      "id": "x",
+      "name": "x",
+      "type": "automation",
+      "status": "active"
+    }
+  ],
+  "numeric id": [
+    {
+      "id": 12,
+      "name": "x",
+      "type": "workflow",
+      "status": "active"
+    }
+  ]
+}

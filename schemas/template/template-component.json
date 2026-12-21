@@ -1,0 +1,490 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-component.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateComponent",
+  "description": "One component of a template as stored: the Meta component verbatim for a template synced from Meta, the ComponentNormalizer output for one saved from WaSend. Discriminated by type, always uppercase.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/header"
+    },
+    {
+      "$ref": "#/$defs/body"
+    },
+    {
+      "$ref": "#/$defs/footer"
+    },
+    {
+      "$ref": "#/$defs/buttons"
+    },
+    {
+      "$ref": "#/$defs/carousel"
+    },
+    {
+      "$ref": "#/$defs/limitedTimeOffer"
+    }
+  ],
+  "$defs": {
+    "header": {
+      "title": "HeaderComponent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "format"
+      ],
+      "properties": {
+        "type": {
+          "const": "HEADER"
+        },
+        "format": {
+          "title": "HeaderFormat",
+          "type": "string",
+          "x-drift": "T1",
+          "enum": [
+            "TEXT",
+            "IMAGE",
+            "VIDEO",
+            "DOCUMENT",
+            "LOCATION",
+            "PRODUCT"
+          ]
+        },
+        "text": {
+          "description": "Only on a TEXT header.",
+          "type": "string"
+        },
+        "example": {
+          "title": "HeaderExample",
+          "description": "Absent when the header has no variable and no sample media.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "header_text": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "header_handle": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "header_text_named_params": {
+              "$ref": "#/$defs/namedParams"
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "title": "BodyComponent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "BODY"
+        },
+        "text": {
+          "type": "string"
+        },
+        "example": {
+          "title": "BodyExample",
+          "description": "Absent when the body has no variable.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "body_text": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "body_text_named_params": {
+              "$ref": "#/$defs/namedParams"
+            }
+          }
+        },
+        "add_security_recommendation": {
+          "description": "Only on an AUTHENTICATION template synced from Meta.",
+          "type": "boolean"
+        }
+      }
+    },
+    "footer": {
+      "title": "FooterComponent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "FOOTER"
+        },
+        "text": {
+          "type": "string"
+        },
+        "code_expiration_minutes": {
+          "description": "Only on an AUTHENTICATION template synced from Meta.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "buttons": {
+      "title": "ButtonsComponent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "buttons"
+      ],
+      "properties": {
+        "type": {
+          "const": "BUTTONS"
+        },
+        "buttons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/button"
+          }
+        }
+      }
+    },
+    "carousel": {
+      "title": "CarouselComponent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "cards"
+      ],
+      "properties": {
+        "type": {
+          "const": "CAROUSEL"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/card"
+          }
+        }
+      }
+    },
+    "card": {
+      "title": "CarouselCard",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "components"
+      ],
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "title": "CardComponent",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/header"
+              },
+              {
+                "$ref": "#/$defs/body"
+              },
+              {
+                "$ref": "#/$defs/buttons"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "limitedTimeOffer": {
+      "title": "LimitedTimeOfferComponent",
+      "description": "Synced from Meta verbatim; WaSend neither authors nor renders it.",
+      "type": "object",
+      "x-passthrough": "meta",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "LIMITED_TIME_OFFER"
+        }
+      }
+    },
+    "button": {
+      "title": "TemplateButton",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/quickReplyButton"
+        },
+        {
+          "$ref": "#/$defs/urlButton"
+        },
+        {
+          "$ref": "#/$defs/phoneNumberButton"
+        },
+        {
+          "$ref": "#/$defs/copyCodeButton"
+        },
+        {
+          "$ref": "#/$defs/catalogButton"
+        },
+        {
+          "$ref": "#/$defs/multiProductButton"
+        },
+        {
+          "$ref": "#/$defs/singleProductButton"
+        },
+        {
+          "$ref": "#/$defs/flowButton"
+        },
+        {
+          "$ref": "#/$defs/otpButton"
+        },
+        {
+          "$ref": "#/$defs/voiceCallButton"
+        }
+      ]
+    },
+    "quickReplyButton": {
+      "title": "QuickReplyButton",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "QUICK_REPLY"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "urlButton": {
+      "title": "UrlButton",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "URL"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "description": "Absent on a draft whose URL is not filled in yet.",
+          "type": "string"
+        },
+        "example": {
+          "description": "Sample of the URL variable; absent on a static URL.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "phoneNumberButton": {
+      "title": "PhoneNumberButton",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text",
+        "phone_number"
+      ],
+      "properties": {
+        "type": {
+          "const": "PHONE_NUMBER"
+        },
+        "text": {
+          "type": "string"
+        },
+        "phone_number": {
+          "type": "string"
+        }
+      }
+    },
+    "copyCodeButton": {
+      "title": "CopyCodeButton",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "COPY_CODE"
+        },
+        "text": {
+          "description": "Meta fixes the label; absent on a template saved from WaSend.",
+          "type": "string"
+        },
+        "example": {
+          "description": "Sample code: a string as WaSend saves it, a one-item list as Meta returns some templates. Absent on a draft without a sample.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "catalogButton": {
+      "title": "CatalogButton",
+      "description": "Opens the WhatsApp catalog; makes the template a catalog template.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "CATALOG"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "multiProductButton": {
+      "title": "MultiProductButton",
+      "description": "Opens the products sent with the message; makes the template multi_product.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "MPM"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "singleProductButton": {
+      "title": "SingleProductButton",
+      "description": "Opens the product sent with the message; a single_product template or a product carousel card.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "SPM"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "flowButton": {
+      "title": "FlowButton",
+      "description": "Synced from Meta verbatim; WaSend does not author Flows.",
+      "type": "object",
+      "x-passthrough": "meta",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "FLOW"
+        }
+      }
+    },
+    "otpButton": {
+      "title": "OtpButton",
+      "description": "Synced from Meta verbatim on an AUTHENTICATION template.",
+      "type": "object",
+      "x-passthrough": "meta",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "OTP"
+        }
+      }
+    },
+    "voiceCallButton": {
+      "title": "VoiceCallButton",
+      "description": "Synced from Meta verbatim.",
+      "type": "object",
+      "x-passthrough": "meta",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "VOICE_CALL"
+        }
+      }
+    },
+    "namedParams": {
+      "title": "NamedParamExamples",
+      "type": "array",
+      "items": {
+        "title": "NamedParamExample",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "param_name",
+          "example"
+        ],
+        "properties": {
+          "param_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

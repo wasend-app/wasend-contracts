@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/library-templates.json",
+  "x-producer": "wasend-api",
+  "title": "LibraryTemplates",
+  "description": "Body of GET /message-templates/library.",
+  "type": "array",
+  "items": {
+    "$ref": "library-template.json"
+  }
+}

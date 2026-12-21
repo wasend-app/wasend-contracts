@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/catalog-template-slot.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogTemplateSlot",
+  "description": "One product format of GET /message-templates/catalog: the shop templates of that format, or the library starter when it has none.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "templates",
+    "starter"
+  ],
+  "properties": {
+    "format": {
+      "title": "CatalogTemplateFormat",
+      "type": "string",
+      "enum": [
+        "catalog",
+        "multi_product",
+        "single_product",
+        "product_carousel"
+      ]
+    },
+    "templates": {
+      "description": "Approved first, then most recently edited.",
+      "type": "array",
+      "items": {
+        "$ref": "template-list-item.json"
+      }
+    },
+    "starter": {
+      "description": "Null when the shop has a template of this format, or the library has no starter of it in the language or en_US.",
+      "anyOf": [
+        {
+          "$ref": "library-template.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

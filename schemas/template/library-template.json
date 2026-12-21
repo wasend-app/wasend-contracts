@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/library-template.json",
+  "x-producer": "wasend-api",
+  "title": "LibraryTemplate",
+  "description": "A library template as TemplateLibrary::present gives it (GET /message-templates/library items and catalog starters), shop placeholders already replaced.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "#/$defs/fields"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "fields": {
+      "title": "LibraryTemplateFields",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "is_feature",
+        "parameter_format",
+        "format",
+        "components",
+        "language",
+        "category",
+        "metadata",
+        "suggestions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "name": {
+          "description": "Library handle, the name the template gets when installed.",
+          "type": "string",
+          "minLength": 1
+        },
+        "is_feature": {
+          "type": "boolean"
+        },
+        "parameter_format": {
+          "$ref": "template.json#/$defs/parameterFormat"
+        },
+        "format": {
+          "$ref": "template-format.json"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "template-component.json"
+          }
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "template-category.json"
+        },
+        "metadata": {
+          "description": "Null when the merchant saved no media or button state.",
+          "anyOf": [
+            {
+              "$ref": "template-metadata.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suggestions": {
+          "$ref": "template-suggestions.json"
+        }
+      }
+    }
+  }
+}

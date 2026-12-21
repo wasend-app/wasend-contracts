@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-projection.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateProjection",
+  "description": "A template in GET /message-templates/all?fields=id,name,components,language,status,category,meta_template_id,suggestions, the projection wasend-fe requests. The API adds format (components requested) and waba_id, library_template_id (suggestions requested). Other fields values give other keys and are not covered.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "language",
+    "status",
+    "category",
+    "meta_template_id",
+    "components",
+    "format",
+    "waba_id",
+    "library_template_id",
+    "suggestions"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "template-status.json"
+    },
+    "category": {
+      "$ref": "template-category.json"
+    },
+    "meta_template_id": {
+      "description": "Null until Meta accepted the template (draft, submitting, failed).",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "template-component.json"
+      }
+    },
+    "format": {
+      "$ref": "template-format.json"
+    },
+    "waba_id": {
+      "description": "Null when the template is not tied to a WhatsApp Business Account (legacy rows).",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "library_template_id": {
+      "description": "Null when the template was not installed from the library.",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "suggestions": {
+      "description": "Null when the template was not installed from the library or the library has no translation in its language.",
+      "anyOf": [
+        {
+          "$ref": "template-suggestions.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

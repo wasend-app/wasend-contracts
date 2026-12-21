@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/catalog-templates.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogTemplates",
+  "description": "Body of GET /message-templates/catalog: one slot per product format, in TemplateFormat order.",
+  "type": "array",
+  "minItems": 4,
+  "maxItems": 4,
+  "items": {
+    "$ref": "catalog-template-slot.json"
+  }
+}

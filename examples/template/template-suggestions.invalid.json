@@ -1,0 +1,35 @@
+{
+  "suggestion with an unknown scope": {
+    "email": {}
+  },
+  "suggestion with a bad slot name": {
+    "workflow": {
+      "order": {
+        "body1": {
+          "type": "text",
+          "value": "x"
+        }
+      }
+    }
+  },
+  "media binding without source and param": {
+    "workflow": {
+      "order": {
+        "header.1": {
+          "type": "media",
+          "value": "x"
+        }
+      }
+    }
+  },
+  "suggestion of unknown binding type": {
+    "workflow": {
+      "order": {
+        "body.1": {
+          "type": "image",
+          "value": "x"
+        }
+      }
+    }
+  }
+}

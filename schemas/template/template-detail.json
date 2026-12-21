@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-detail.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateDetail",
+  "description": "Body of GET /message-templates/{name}: the columns findByNameOrFail selects plus used_in and suggestions. 404 when no template has the name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "components",
+    "metadata",
+    "language",
+    "status",
+    "name",
+    "format",
+    "last_response",
+    "waba_id",
+    "category",
+    "parameter_format",
+    "meta_template_id",
+    "edited_at",
+    "library_template_id",
+    "used_in",
+    "suggestions"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "template-component.json"
+      }
+    },
+    "metadata": {
+      "description": "Null when the merchant saved no media or button state.",
+      "anyOf": [
+        {
+          "$ref": "template-metadata.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "template-status.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "$ref": "template-format.json"
+    },
+    "last_response": {
+      "description": "Last Meta response to a submit, verbatim. Null before the first submit.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "x-passthrough": "meta"
+    },
+    "waba_id": {
+      "description": "Null when the template is not tied to a WhatsApp Business Account (legacy rows).",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "category": {
+      "$ref": "template-category.json"
+    },
+    "parameter_format": {
+      "$ref": "template.json#/$defs/parameterFormat"
+    },
+    "meta_template_id": {
+      "description": "Null until Meta accepted the template (draft, submitting, failed).",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "edited_at": {
+      "description": "Null until the merchant edits the template after creating it.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "library_template_id": {
+      "description": "Null when the template was not installed from the library.",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "used_in": {
+      "description": "Broadcasts and workflows of the shop that send this template.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "suggestions": {
+      "description": "Null when the template was not installed from the library or the library has no translation in its language.",
+      "anyOf": [
+        {
+          "$ref": "template-suggestions.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

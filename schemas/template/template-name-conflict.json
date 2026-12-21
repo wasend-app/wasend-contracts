@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-name-conflict.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateNameConflict",
+  "description": "details of the 409 WS132 body ({error, code, details}): Meta already has a template with this name and language.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "existing",
+    "identical",
+    "differences",
+    "suggested_name"
+  ],
+  "properties": {
+    "existing": {
+      "title": "TemplateOnMeta",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "meta_template_id",
+        "name",
+        "language",
+        "category",
+        "status",
+        "format",
+        "components"
+      ],
+      "properties": {
+        "id": {
+          "description": "Null when no WaSend row holds the Meta template yet.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "meta_template_id": {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "template-category.json"
+        },
+        "status": {
+          "$ref": "template-status.json"
+        },
+        "format": {
+          "$ref": "template-format.json"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "template-component.json"
+          }
+        }
+      }
+    },
+    "identical": {
+      "description": "True when differences is empty.",
+      "type": "boolean"
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "title": "ConflictDifference",
+        "type": "string",
+        "enum": [
+          "category",
+          "header",
+          "body",
+          "footer",
+          "buttons"
+        ]
+      }
+    },
+    "suggested_name": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

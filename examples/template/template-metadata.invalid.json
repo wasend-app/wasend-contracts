@@ -1,0 +1,35 @@
+{
+  "empty": {},
+  "library suggestions": {
+    "workflow": {}
+  },
+  "buttons as a list": {
+    "buttons": [
+      {
+        "url_type": "DYNAMIC"
+      }
+    ]
+  },
+  "null button state": {
+    "buttons": {
+      "1": null
+    }
+  },
+  "media url from a browser File": {
+    "media": {
+      "url": {}
+    }
+  },
+  "lowercase url type": {
+    "buttons": {
+      "0": {
+        "url_type": "redirect"
+      }
+    }
+  },
+  "media with unknown key": {
+    "media": {
+      "draft_file": {}
+    }
+  }
+}

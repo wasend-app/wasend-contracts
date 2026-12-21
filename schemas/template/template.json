@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template.json",
+  "x-producer": "wasend-api",
+  "title": "Template",
+  "description": "A template as GET /message-templates/id/{id}, POST draft, submit, import and {id}/duplicate return it: every column the API sends plus the library suggestions.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "#/$defs/fields"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "fields": {
+      "title": "TemplateFields",
+      "description": "Keys of a whole template row; composed by template, template-list-item and created-template.",
+      "type": "object",
+      "required": [
+        "id",
+        "waba_id",
+        "name",
+        "language",
+        "status",
+        "components",
+        "format",
+        "category",
+        "parameter_format",
+        "meta_template_id",
+        "library_template_id",
+        "last_response",
+        "is_external",
+        "reason",
+        "created_at",
+        "updated_at",
+        "metadata",
+        "content_hash",
+        "edited_at",
+        "rejection_info",
+        "message_send_ttl_seconds",
+        "quality_score",
+        "suggestions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "waba_id": {
+          "description": "Null when the template is not tied to a WhatsApp Business Account (legacy rows).",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "template-status.json"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "template-component.json"
+          }
+        },
+        "format": {
+          "$ref": "template-format.json"
+        },
+        "category": {
+          "$ref": "template-category.json"
+        },
+        "parameter_format": {
+          "$ref": "template.json#/$defs/parameterFormat"
+        },
+        "meta_template_id": {
+          "description": "Null until Meta accepted the template (draft, submitting, failed).",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "library_template_id": {
+          "description": "Null when the template was not installed from the library.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_response": {
+          "description": "Last Meta response to a submit, verbatim. Null before the first submit.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "x-passthrough": "meta"
+        },
+        "is_external": {
+          "type": "boolean",
+          "description": "Created outside WaSend and imported from Meta."
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null unless Meta rejected, paused or disabled the template."
+        },
+        "created_at": {
+          "$ref": "../common/timestamp.json"
+        },
+        "updated_at": {
+          "$ref": "../common/timestamp.json"
+        },
+        "metadata": {
+          "description": "Null when the merchant saved no media or button state.",
+          "anyOf": [
+            {
+              "$ref": "template-metadata.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null until the content was fingerprinted (rows saved before fingerprints)."
+        },
+        "edited_at": {
+          "description": "Null until the merchant edits the template after creating it.",
+          "anyOf": [
+            {
+              "$ref": "../common/timestamp.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rejection_info": {
+          "description": "Null unless Meta rejected the template.",
+          "anyOf": [
+            {
+              "title": "TemplateRejection",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Null or absent when Meta gave no reason."
+                },
+                "recommendation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Null or absent when Meta gave no recommendation."
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message_send_ttl_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-drift": "T2",
+          "description": "Null when the template keeps Meta's default time to live."
+        },
+        "quality_score": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "x-passthrough": "meta",
+          "description": "Meta quality score ({score, date} with date in unix seconds) verbatim. Null until Meta rated the template."
+        },
+        "suggestions": {
+          "description": "Null when the template was not installed from the library or the library has no translation in its language.",
+          "anyOf": [
+            {
+              "$ref": "template-suggestions.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "parameterFormat": {
+      "title": "ParameterFormat",
+      "type": "string",
+      "x-drift": "T1",
+      "enum": [
+        "POSITIONAL",
+        "NAMED"
+      ]
+    }
+  }
+}
