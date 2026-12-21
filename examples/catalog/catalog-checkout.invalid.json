@@ -1,5 +1,6 @@
 {
-  "without discount_code": { "auto_reply": true, "body": "Hi", "button_label": "Checkout" },
-  "auto_reply as a string": { "auto_reply": "true", "body": "Hi", "button_label": "Checkout", "discount_code": null },
-  "camelCase key": { "autoReply": true, "body": "Hi", "button_label": "Checkout", "discount_code": null }
+  "without button_label": { "auto_reply": true, "body": "Hi" },
+  "auto_reply as a string": { "auto_reply": "true", "body": "Hi", "button_label": "Checkout" },
+  "camelCase key": { "autoReply": true, "body": "Hi", "button_label": "Checkout" },
+  "retired discount_code": { "auto_reply": true, "body": "Hi", "button_label": "Checkout", "discount_code": null }
 }
