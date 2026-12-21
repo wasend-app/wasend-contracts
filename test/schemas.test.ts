@@ -102,7 +102,9 @@ describe('schemas', () => {
       'https://contracts.wasend.io/inbox/message.json#/$defs/envelope',
       'https://contracts.wasend.io/catalog/catalog.json#/$defs/fields',
       'https://contracts.wasend.io/common/envelope.json#/$defs/event',
-      'https://contracts.wasend.io/common/envelope.json#/$defs/frame'
+      'https://contracts.wasend.io/common/envelope.json#/$defs/frame',
+      'https://contracts.wasend.io/template/template.json#/$defs/fields',
+      'https://contracts.wasend.io/template/library-template.json#/$defs/fields'
     ]
 
     for (const { schema } of schemas)
@@ -201,10 +203,11 @@ describe('schemas', () => {
     const banned = ['display_name', 'display_phone_number', 'content', 'last_error_message', 'reference', 'performance_url', 'link', 'kind']
     const unionsByKind = ['message', 'activity', 'catalog-collection']
 
-    for (const { base, schema } of contracts)
+    for (const { domain, base, schema } of contracts)
       walk(schema, (node, path) => {
         for (const key of Object.keys((node.properties ?? {}) as Node)) {
           if (key === 'kind' && unionsByKind.includes(base)) continue
+          if (key === 'link' && domain === 'interactive') continue
           if (((node.properties as Record<string, Node>)[key] as Node)['x-drift']) continue
           expect(banned, `${base}${path}/${key}`).not.toContain(key)
         }

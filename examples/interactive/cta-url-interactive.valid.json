@@ -1,0 +1,37 @@
+{
+  "checkout reply": {
+    "type": "cta_url",
+    "body": {
+      "text": "Hi Asha, your cart (2 items, Rs. 1,998) is ready."
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1"
+      }
+    }
+  },
+  "with image header and footer": {
+    "type": "cta_url",
+    "header": {
+      "type": "image",
+      "image": {
+        "link": "https://cdn.example.com/b.png"
+      }
+    },
+    "body": {
+      "text": "See dates"
+    },
+    "footer": {
+      "text": "Dates may change"
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1"
+      }
+    }
+  }
+}

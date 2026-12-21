@@ -1,0 +1,253 @@
+{
+  "no header": {
+    "type": "product_list",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "a",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "image header": {
+    "type": "product_list",
+    "header": {
+      "type": "image",
+      "image": {
+        "id": "1"
+      }
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "a",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "no catalog id": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "sections": [
+        {
+          "title": "a",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "second section without title": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "a",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        },
+        {
+          "product_items": [
+            {
+              "product_retailer_id": "b"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "thirty-one products": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "a",
+          "product_items": [
+            {
+              "product_retailer_id": "p0"
+            },
+            {
+              "product_retailer_id": "p1"
+            },
+            {
+              "product_retailer_id": "p2"
+            },
+            {
+              "product_retailer_id": "p3"
+            },
+            {
+              "product_retailer_id": "p4"
+            },
+            {
+              "product_retailer_id": "p5"
+            },
+            {
+              "product_retailer_id": "p6"
+            },
+            {
+              "product_retailer_id": "p7"
+            },
+            {
+              "product_retailer_id": "p8"
+            },
+            {
+              "product_retailer_id": "p9"
+            },
+            {
+              "product_retailer_id": "p10"
+            },
+            {
+              "product_retailer_id": "p11"
+            },
+            {
+              "product_retailer_id": "p12"
+            },
+            {
+              "product_retailer_id": "p13"
+            },
+            {
+              "product_retailer_id": "p14"
+            },
+            {
+              "product_retailer_id": "p15"
+            },
+            {
+              "product_retailer_id": "p16"
+            },
+            {
+              "product_retailer_id": "p17"
+            },
+            {
+              "product_retailer_id": "p18"
+            },
+            {
+              "product_retailer_id": "p19"
+            },
+            {
+              "product_retailer_id": "p20"
+            },
+            {
+              "product_retailer_id": "p21"
+            },
+            {
+              "product_retailer_id": "p22"
+            },
+            {
+              "product_retailer_id": "p23"
+            },
+            {
+              "product_retailer_id": "p24"
+            },
+            {
+              "product_retailer_id": "p25"
+            },
+            {
+              "product_retailer_id": "p26"
+            },
+            {
+              "product_retailer_id": "p27"
+            },
+            {
+              "product_retailer_id": "p28"
+            },
+            {
+              "product_retailer_id": "p29"
+            },
+            {
+              "product_retailer_id": "p30"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "section title over 24": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "aaaaaaaaaaaaaaaaaaaaaaaaa",
+          "product_items": [
+            {
+              "product_retailer_id": "a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "empty section": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "sections": [
+        {
+          "title": "a",
+          "product_items": []
+        }
+      ]
+    }
+  }
+}

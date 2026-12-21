@@ -1,0 +1,30 @@
+{
+  "text": {
+    "type": "text",
+    "text": "Order update"
+  },
+  "image by id": {
+    "type": "image",
+    "image": {
+      "id": "2762702990552401"
+    }
+  },
+  "image by link": {
+    "type": "image",
+    "image": {
+      "link": "https://cdn.example.com/banner.png"
+    }
+  },
+  "video by link": {
+    "type": "video",
+    "video": {
+      "link": "https://cdn.example.com/a.mp4"
+    }
+  },
+  "document by id": {
+    "type": "document",
+    "document": {
+      "id": "2762702990552401"
+    }
+  }
+}

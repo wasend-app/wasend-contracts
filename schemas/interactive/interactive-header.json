@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/interactive-header.json",
+  "x-producer": "wasend-api",
+  "title": "InteractiveHeader",
+  "description": "Header of an interactive message in Meta request shape: text, or image, video or document by uploaded id or link. List and product list accept only the text header (`$defs/text`).",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/text"
+    },
+    {
+      "$ref": "#/$defs/image"
+    },
+    {
+      "$ref": "#/$defs/video"
+    },
+    {
+      "$ref": "#/$defs/document"
+    }
+  ],
+  "$defs": {
+    "text": {
+      "title": "TextHeader",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      }
+    },
+    "image": {
+      "title": "ImageHeader",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "image"
+      ],
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "image": {
+          "title": "HeaderImage",
+          "description": "Meta media object: an uploaded media id, or a public link.",
+          "oneOf": [
+            {
+              "title": "HeaderImageById",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "../common/id.json#/$defs/numeric"
+                }
+              }
+            },
+            {
+              "title": "HeaderImageByLink",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "link"
+              ],
+              "properties": {
+                "link": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "video": {
+      "title": "VideoHeader",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "video"
+      ],
+      "properties": {
+        "type": {
+          "const": "video"
+        },
+        "video": {
+          "title": "HeaderVideo",
+          "description": "Meta media object: an uploaded media id, or a public link.",
+          "oneOf": [
+            {
+              "title": "HeaderVideoById",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "../common/id.json#/$defs/numeric"
+                }
+              }
+            },
+            {
+              "title": "HeaderVideoByLink",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "link"
+              ],
+              "properties": {
+                "link": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "document": {
+      "title": "DocumentHeader",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "document"
+      ],
+      "properties": {
+        "type": {
+          "const": "document"
+        },
+        "document": {
+          "title": "HeaderDocument",
+          "description": "Meta media object: an uploaded media id, or a public link.",
+          "oneOf": [
+            {
+              "title": "HeaderDocumentById",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "../common/id.json#/$defs/numeric"
+                }
+              }
+            },
+            {
+              "title": "HeaderDocumentByLink",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "link"
+              ],
+              "properties": {
+                "link": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

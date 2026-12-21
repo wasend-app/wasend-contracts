@@ -1,0 +1,37 @@
+{
+  "unknown type": {
+    "type": "poll",
+    "body": {
+      "text": "x"
+    }
+  },
+  "type of one schema with the shape of another": {
+    "type": "list",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "1",
+            "title": "a"
+          }
+        }
+      ]
+    }
+  },
+  "reply is not outbound": {
+    "type": "button_reply",
+    "button_reply": {
+      "id": "a",
+      "title": "A"
+    }
+  },
+  "no type": {
+    "body": {
+      "text": "x"
+    }
+  }
+}

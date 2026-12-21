@@ -1,0 +1,77 @@
+{
+  "no action name": {
+    "type": "cta_url",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1"
+      }
+    }
+  },
+  "label over 20": {
+    "type": "cta_url",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "aaaaaaaaaaaaaaaaaaaaa",
+        "url": "https://a.co"
+      }
+    }
+  },
+  "url not a url": {
+    "type": "cta_url",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Go",
+        "url": "not a url"
+      }
+    }
+  },
+  "body over 1024": {
+    "type": "cta_url",
+    "body": {
+      "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1"
+      }
+    }
+  },
+  "no body": {
+    "type": "cta_url",
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1"
+      }
+    }
+  },
+  "extra parameter": {
+    "type": "cta_url",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "Check out",
+        "url": "https://shop.example.com/cart/c/abc?key=1",
+        "target": "blank"
+      }
+    }
+  }
+}

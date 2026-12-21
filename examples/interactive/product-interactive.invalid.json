@@ -1,0 +1,32 @@
+{
+  "no catalog id": {
+    "type": "product",
+    "action": {
+      "product_retailer_id": "2lc20305pt"
+    }
+  },
+  "header is not allowed": {
+    "type": "product",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "action": {
+      "catalog_id": "1",
+      "product_retailer_id": "a"
+    }
+  },
+  "catalog id as number": {
+    "type": "product",
+    "action": {
+      "catalog_id": 1537566713439863,
+      "product_retailer_id": "a"
+    }
+  },
+  "no product": {
+    "type": "product",
+    "action": {
+      "catalog_id": "1"
+    }
+  }
+}
