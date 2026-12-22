@@ -111,6 +111,30 @@
       "per_page": 20,
       "total": 2,
       "last_page": 1
+    },
+    "sort": "-created_at",
+    "filter": {}
+  },
+  "page without the sort and filter echo": {
+    "items": [],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 20,
+      "total": 0,
+      "last_page": 1
+    }
+  },
+  "filter echo with an unknown key": {
+    "items": [],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 20,
+      "total": 0,
+      "last_page": 1
+    },
+    "sort": "-created_at",
+    "filter": {
+      "format": "catalog"
     }
   }
 }
