@@ -3,12 +3,14 @@
   "$id": "https://contracts.wasend.io/template/template-page.json",
   "x-producer": "wasend-api",
   "title": "TemplatePage",
-  "description": "Body of GET /message-templates: one offset page of templates.",
+  "description": "Body of GET /message-templates: one offset page of templates with the applied sort and filter echoed back.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "items",
-    "pagination"
+    "pagination",
+    "sort",
+    "filter"
   ],
   "properties": {
     "items": {
@@ -19,6 +21,40 @@
     },
     "pagination": {
       "$ref": "../common/page.json#/$defs/offset_pagination"
+    },
+    "sort": {
+      "description": "Applied sort column, prefixed with - when descending.",
+      "type": "string"
+    },
+    "filter": {
+      "description": "Echo of the applied filters; only the keys the request sent with a non-empty value. Values are the raw query strings.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "status": {
+          "description": "Comma separated statuses as sent.",
+          "type": "string"
+        },
+        "category": {
+          "description": "Comma separated categories as sent.",
+          "type": "string"
+        },
+        "language": {
+          "description": "Comma separated language codes as sent.",
+          "type": "string"
+        },
+        "edited_from": {
+          "description": "Date as sent.",
+          "type": "string"
+        },
+        "edited_to": {
+          "description": "Date as sent.",
+          "type": "string"
+        }
+      }
     }
   }
 }
