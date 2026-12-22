@@ -3,10 +3,10 @@
   "$id": "https://contracts.wasend.io/catalog/catalog-collection.json",
   "x-producer": "wasend-api",
   "title": "CatalogCollection",
-  "description": "One Shopify collection and whether it is set in the Meta catalog. Body of PATCH /catalog/collections/{collectionId}.",
+  "description": "One Shopify collection and whether it is set in the Meta catalog. Response of PATCH /catalog/collections/{collectionId}, whose body takes enabled (boolean) and/or description (string up to 200 characters; null or empty clears the override).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "kind", "rule", "products_count", "status", "enabled", "error", "synced_at"],
+  "required": ["id", "title", "kind", "rule", "description", "description_override", "effective_description", "description_truncated", "products_count", "status", "enabled", "error", "synced_at"],
   "properties": {
     "id": {
       "description": "Shopify collection id.",
@@ -17,6 +17,24 @@
     "rule": {
       "description": "Display text of the smart collection rules, for example \"tag: sale\". Null for a manual collection.",
       "type": ["string", "null"]
+    },
+    "description": {
+      "description": "Shopify collection description as plain text, uncut. Empty when the collection has none.",
+      "type": "string"
+    },
+    "description_override": {
+      "description": "Description the merchant wrote for the Meta product set. Null when Shopify's is used.",
+      "type": ["string", "null"],
+      "maxLength": 200
+    },
+    "effective_description": {
+      "description": "Description sent to Meta: the override, else Shopify's cut to 200 characters. Null when both are empty.",
+      "type": ["string", "null"],
+      "maxLength": 200
+    },
+    "description_truncated": {
+      "description": "True when no override is set and Shopify's description is longer than the 200 characters Meta accepts.",
+      "type": "boolean"
     },
     "products_count": { "type": "integer", "minimum": 0 },
     "status": { "$ref": "catalog-collection-status.json" },
