@@ -8,7 +8,7 @@ import addFormats from 'ajv-formats'
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const SCHEMAS = join(ROOT, 'schemas')
 export const BASE_ID = 'https://contracts.wasend.io/'
-export const PRODUCERS = ['wasend-api', 'wasend-webhook']
+export const PRODUCERS = ['wasend-api', 'wasend-webhook', 'wasend-fe']
 
 export const loadSchemas = () =>
   readdirSync(SCHEMAS, { recursive: true })
