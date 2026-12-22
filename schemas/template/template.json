@@ -46,7 +46,7 @@
           "$ref": "../common/id.json"
         },
         "waba_id": {
-          "description": "Null when the template is not tied to a WhatsApp Business Account (legacy rows).",
+          "description": "Null when the template is not tied to a WhatsApp Business Account (templates created before WABA linking was recorded).",
           "anyOf": [
             {
               "$ref": "../common/id.json#/$defs/numeric"

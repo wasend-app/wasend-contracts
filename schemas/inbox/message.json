@@ -676,7 +676,7 @@
             "ai",
             null
           ],
-          "description": "Null for legacy rows stored before the sender was recorded."
+          "description": "Null for messages stored before the sender was recorded."
         },
         "id": {
           "description": "Null unless a staff member or AI agent sent it.",
