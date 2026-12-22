@@ -1,0 +1,16 @@
+{
+  "empty body": {},
+  "both changes at once": {
+    "enabled": true,
+    "description": "Light layers"
+  },
+  "description over 200 characters": {
+    "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "enabled as a string": {
+    "enabled": "true"
+  },
+  "unknown field": {
+    "description_override": "Light layers"
+  }
+}

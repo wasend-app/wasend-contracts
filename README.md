@@ -20,7 +20,7 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 
 ## Add or change a schema
 
-1. Add `schemas/<domain>/<name>.json` with `$schema`, `$id` = `https://contracts.wasend.io/<domain>/<name>.json`, `title` (the TS type name) and `x-producer` (`wasend-api` or `wasend-webhook`).
+1. Add `schemas/<domain>/<name>.json` with `$schema`, `$id` = `https://contracts.wasend.io/<domain>/<name>.json`, `title` (the TS type name) and `x-producer`: who sends the value (`wasend-api` or `wasend-webhook` for responses and events, `wasend-fe` for a request body; see `docs/adr/0003-request-bodies.md`).
 2. List every key in `required` unless it is genuinely absent sometimes; close objects with `additionalProperties: false`.
 3. Nullable: `type: ["string", "null"]` for a primitive, `anyOf: [{ "$ref": ... }, { "type": "null" }]` for a ref, always with a `description` saying why it can be null.
 4. Shared pieces live in `schemas/common/` (id, timestamp, phone, money, envelope, page fields); reference them with a relative `$ref`.
