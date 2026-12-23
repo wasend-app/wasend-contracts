@@ -3,10 +3,10 @@
   "$id": "https://contracts.wasend.io/catalog/catalog-collection.json",
   "x-producer": "wasend-api",
   "title": "CatalogCollection",
-  "description": "One Shopify collection and whether it is set in the Meta catalog. Response of PATCH /catalog/collections/{collectionId}, whose body takes enabled (boolean) and/or description (string up to 200 characters; null or empty clears the override).",
+  "description": "One Shopify collection and whether it is set in the Meta catalog. Response of PATCH /catalog/collections/{collectionId}, whose body is catalog-collection-update.json.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "kind", "rule", "description", "description_override", "effective_description", "description_truncated", "products_count", "status", "enabled", "error", "synced_at"],
+  "required": ["id", "title", "kind", "rule", "description", "description_override", "effective_description", "description_truncated", "products_count", "catalog_products_count", "status", "enabled", "error", "synced_at"],
   "properties": {
     "id": {
       "description": "Shopify collection id.",
@@ -36,7 +36,16 @@
       "description": "True when no override is set and Shopify's description is longer than the 200 characters Meta accepts.",
       "type": "boolean"
     },
-    "products_count": { "type": "integer", "minimum": 0 },
+    "products_count": {
+      "description": "Products in the Shopify collection.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "catalog_products_count": {
+      "description": "Products of the collection that are in the WhatsApp catalog, which is what the Meta product set shows. Zero for a synced collection means the set is empty on WhatsApp. Zero until the collection synced once.",
+      "type": "integer",
+      "minimum": 0
+    },
     "status": { "$ref": "catalog-collection-status.json" },
     "enabled": {
       "description": "True when the merchant selected the collection for the catalog.",

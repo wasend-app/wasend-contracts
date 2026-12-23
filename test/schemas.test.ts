@@ -201,7 +201,7 @@ describe('schemas', () => {
 
   it('keep derived presentation fields off the wire', () => {
     const banned = ['display_name', 'display_phone_number', 'content', 'last_error_message', 'reference', 'performance_url', 'link', 'kind']
-    const unionsByKind = ['message', 'activity', 'catalog-collection']
+    const unionsByKind = ['message', 'activity', 'catalog-collection', 'inbox-catalog-content']
 
     for (const { domain, base, schema } of contracts)
       walk(schema, (node, path) => {
