@@ -2,7 +2,7 @@
 
 Where wasend-api, wasend-webhook and wasend-fe disagree on the inbox wire, as of the pilot. The schema takes the stricter producer-side
 shape; the migration step fixes the side that differs. Sources: api = presenters, `InboxEvents`, `contracts/*/spec.md`; webhook =
-`chatInbox.ts` `SocketEvent`, `inboxEventService.ts`, `messageWire.ts`, session and pair controllers; fe = `services/inbox/contract.ts`,
+`chatInbox.ts` `JournalEvent`, `inboxEventService.ts`, `messageWire.ts`, session and pair controllers; fe = `services/inbox/contract.ts`,
 `types.ts`, `services/session/contract.ts`.
 
 | # | field | api | webhook | fe | proposed truth |

@@ -1,0 +1,8 @@
+{
+  "camelCase data keys": {"web_push":8030,"notification":{"title":"Jane","body":"Is the blue one in stock?","navigate":"https://inbox.wasend.io/inbox/0198f3a0-0000-7000-8000-0000000000c1","tag":"0198f3a0-0000-7000-8000-000000000001","data":{"conversationId":"c-1","messageId":"m-1","shopId":"42"}}},
+  "missing tag": {"web_push":8030,"notification":{"title":"Jane","body":"Is the blue one in stock?","navigate":"https://inbox.wasend.io/inbox/0198f3a0-0000-7000-8000-0000000000c1","data":{"conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","message_id":"0198f3a0-0000-7000-8000-000000000001","shop_id":"42"}}},
+  "empty title": {"web_push":8030,"notification":{"title":"","body":"Is the blue one in stock?","navigate":"https://inbox.wasend.io/inbox/0198f3a0-0000-7000-8000-0000000000c1","tag":"0198f3a0-0000-7000-8000-000000000001","data":{"conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","message_id":"0198f3a0-0000-7000-8000-000000000001","shop_id":"42"}}},
+  "relative navigate": {"web_push":8030,"notification":{"title":"Jane","body":"Is the blue one in stock?","navigate":"/inbox/c-1","tag":"0198f3a0-0000-7000-8000-000000000001","data":{"conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","message_id":"0198f3a0-0000-7000-8000-000000000001","shop_id":"42"}}},
+  "pre-declarative body": {"conversationId":"c-1","title":"Jane","body":"Hi"},
+  "shop id that is not numeric": {"web_push":8030,"notification":{"title":"Jane","body":"Is the blue one in stock?","navigate":"https://inbox.wasend.io/inbox/0198f3a0-0000-7000-8000-0000000000c1","tag":"0198f3a0-0000-7000-8000-000000000001","data":{"conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","message_id":"0198f3a0-0000-7000-8000-000000000001","shop_id":"shop-42"}}}
+}

@@ -61,6 +61,15 @@ const TIMESTAMP = 'common/timestamp.json'
 const isIdKey = (key: string) => /(^id$|_id$|wamid$|^bsuid$)/.test(key)
 const isTimeKey = (key: string) => /_at$/.test(key)
 
+const RESUME_FRAMES = ['resume-synced-frame', 'resume-reset-frame']
+
+const envelopeDefinition = (base: string): 'event' | 'frame' | 'journalFrame' => {
+  if (base.endsWith('-event')) return 'event'
+  if (RESUME_FRAMES.includes(base)) return 'frame'
+
+  return 'journalFrame'
+}
+
 describe('schemas', () => {
   it('points every x-drift at a row of its domain drift doc', () => {
     const orphans: string[] = []
@@ -103,6 +112,7 @@ describe('schemas', () => {
       'https://contracts.wasend.io/catalog/catalog.json#/$defs/fields',
       'https://contracts.wasend.io/common/envelope.json#/$defs/event',
       'https://contracts.wasend.io/common/envelope.json#/$defs/frame',
+      'https://contracts.wasend.io/common/envelope.json#/$defs/journalFrame/allOf/1',
       'https://contracts.wasend.io/template/template.json#/$defs/fields',
       'https://contracts.wasend.io/template/library-template.json#/$defs/fields'
     ]
@@ -149,15 +159,15 @@ describe('schemas', () => {
     }
   })
 
-  it('build every event and frame from the shared envelope', () => {
+  it('build every event and frame from the shared envelope, journal frames from the one that says how they were delivered', () => {
     const parts = contracts.filter(({ base }) => /-(event|frame)$/.test(base) && !['inbox-event', 'socket-frame'].includes(base))
     expect(parts.length).toBe(14)
 
     for (const { base, schema } of parts) {
-      const kind = base.endsWith('-event') ? 'event' : 'frame'
+      const definition = envelopeDefinition(base)
       const properties = schema.properties as Record<string, Node>
 
-      expect(schema.allOf, base).toEqual([{ $ref: `../common/envelope.json#/$defs/${kind}` }])
+      expect(schema.allOf, base).toEqual([{ $ref: `../common/envelope.json#/$defs/${definition}` }])
       expect(schema.unevaluatedProperties, base).toBe(false)
       expect(typeof properties.type.const, base).toBe('string')
       expect(schema.required, base).toContain('type')
