@@ -44,6 +44,24 @@
           "$ref": "timestamp.json"
         }
       }
+    },
+    "journalFrame": {
+      "title": "JournalFrameEnvelope",
+      "description": "Gateway to client: a frame that carries a journal entry, so it also says how it reached the client. Resume frames compose frame instead.",
+      "allOf": [
+        { "$ref": "#/$defs/frame" },
+        {
+          "type": "object",
+          "properties": {
+            "delivery": { "$ref": "#/$defs/delivery" }
+          }
+        }
+      ]
+    },
+    "delivery": {
+      "title": "FrameDelivery",
+      "description": "live: fanned out as the entry was appended. replay: resent by a resume because the client missed it; apply it to state, never alert on it. Optional until every gateway sends it, then required (ADR 0004).",
+      "enum": ["live", "replay"]
     }
   }
 }

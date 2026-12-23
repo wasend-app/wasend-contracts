@@ -1,0 +1,4 @@
+{
+  "inbound text message": {"web_push":8030,"notification":{"title":"Jane","body":"Is the blue one in stock?","navigate":"https://inbox.wasend.io/inbox/0198f3a0-0000-7000-8000-0000000000c1","tag":"0198f3a0-0000-7000-8000-000000000001","data":{"conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","message_id":"0198f3a0-0000-7000-8000-000000000001","shop_id":"42"}}},
+  "preview cut to fit the payload budget": {"web_push":8030,"notification":{"title":"Jane","body":"","navigate":"https://inbox.wasend.io/inbox/0198f3a0-0000-7000-8000-0000000000c1","tag":"0198f3a0-0000-7000-8000-000000000001","data":{"conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","message_id":"0198f3a0-0000-7000-8000-000000000001","shop_id":"42"}}}
+}

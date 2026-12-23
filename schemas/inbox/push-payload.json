@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/push-payload.json",
+  "x-producer": "wasend-webhook",
+  "title": "PushPayload",
+  "description": "Web Push body the inbox gateway sends to each registered device for an inbound message, in the declarative Web Push format so Safari can show it without running the service worker.",
+  "type": "object",
+  "required": ["web_push", "notification"],
+  "properties": {
+    "web_push": {
+      "const": 8030,
+      "description": "Marks the body as declarative Web Push."
+    },
+    "notification": {
+      "title": "PushNotification",
+      "type": "object",
+      "required": ["title", "body", "navigate", "tag", "data"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who wrote: the Shopify customer name, else the WhatsApp profile name, else the phone. Truncated to fit the payload budget."
+        },
+        "body": {
+          "type": "string",
+          "description": "Preview of the message. Empty when the preview had to be cut to fit the payload budget."
+        },
+        "navigate": {
+          "type": "string",
+          "format": "uri",
+          "description": "Absolute URL of the conversation in the inbox app, opened when the notification is clicked."
+        },
+        "tag": {
+          "$ref": "../common/id.json",
+          "description": "The message id, so a retried push replaces its notification instead of stacking a second one."
+        },
+        "data": {
+          "title": "PushNotificationData",
+          "type": "object",
+          "required": ["conversation_id", "message_id", "shop_id"],
+          "properties": {
+            "conversation_id": { "$ref": "../common/id.json" },
+            "message_id": { "$ref": "../common/id.json" },
+            "shop_id": { "$ref": "../common/id.json#/$defs/numeric" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
