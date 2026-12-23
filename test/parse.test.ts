@@ -39,6 +39,7 @@ const message = {
   idempotency_key: null,
   wamid: 'wamid.IN1',
   reply_to_wamid: null,
+  context: null,
   batch_id: null,
   origin: null,
   sender: { type: 'customer', id: null, phone: '84900000001', bsuid: null },

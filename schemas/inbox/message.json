@@ -414,6 +414,7 @@
         "idempotency_key",
         "wamid",
         "reply_to_wamid",
+        "context",
         "batch_id",
         "origin",
         "sender",
@@ -505,6 +506,17 @@
             }
           ]
         },
+        "context": {
+          "description": "Null for outbound messages and for inbound messages whose Meta context carries nothing but the reply.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/context"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "batch_id": {
           "description": "Null unless the message was sent in a batch.",
           "anyOf": [
@@ -554,6 +566,36 @@
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "context": {
+      "title": "MessageContext",
+      "description": "What Meta's context says about an inbound message besides the reply, which is reply_to_wamid. At least one key is not null; when Meta sends neither, context is null.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forwarded", "referred_product"],
+      "properties": {
+        "forwarded": {
+          "description": "forwarded when Meta marks the message forwarded, frequently_forwarded when it was forwarded more than five times. Null when it was not forwarded.",
+          "enum": ["forwarded", "frequently_forwarded", null]
+        },
+        "referred_product": {
+          "description": "The catalog product the customer asked about from the product page (Message business). Null unless the message is a product inquiry.",
+          "anyOf": [{ "$ref": "#/$defs/referred_product" }, { "type": "null" }]
+        }
+      }
+    },
+    "referred_product": {
+      "title": "ReferredProduct",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_id", "product_retailer_id"],
+      "properties": {
+        "catalog_id": { "$ref": "../common/id.json#/$defs/numeric" },
+        "product_retailer_id": {
+          "description": "Retailer id of the catalog item; WaSend catalogs use the Shopify variant id.",
+          "$ref": "../common/id.json"
         }
       }
     },
