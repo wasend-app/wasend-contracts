@@ -1,5 +1,6 @@
 {
-  "carries phone_number_id": {"type":"conversation.read","seq":1,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1","phone_number_id":"1"},
-  "seq as a string": {"type":"conversation.read","seq":"1","occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
+  "carries phone_number_id": {"type":"conversation.read","seq":1,"delivery":"live","occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1","phone_number_id":"1"},
+  "seq as a string": {"type":"conversation.read","seq":"1","delivery":"live","occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
+  "missing delivery": {"type":"conversation.read","seq":1,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1"},
   "unknown delivery": {"type":"conversation.read","seq":1,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"c-1","delivery":"late"}
 }
