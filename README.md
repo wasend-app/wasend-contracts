@@ -40,4 +40,4 @@ Consumers pin one immutable tarball: `"@wasend/contracts": "https://github.com/w
 
 The repo is public, so installing needs no token or `.npmrc`: a fresh clone, CI and Cloudflare Pages all install with a plain `yarn`/`npm install`. The publish job only uses the workflow's own `GITHUB_TOKEN`.
 
-Expand/contract: add a field as optional first, deploy the producer, then the consumers; tighten or remove it in a later release. Never rename or retype a field in one step.
+Field changes follow ADR 0001: objects are closed, so an added, renamed or retyped field ships consumer-first (this repo, then wasend-fe and wasend-chat-fe, then the producer); a request body ships wasend-api first (ADR 0003). Never rename or retype a field in one step.
