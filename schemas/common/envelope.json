@@ -52,6 +52,7 @@
         { "$ref": "#/$defs/frame" },
         {
           "type": "object",
+          "required": ["delivery"],
           "properties": {
             "delivery": { "$ref": "#/$defs/delivery" }
           }
@@ -60,7 +61,7 @@
     },
     "delivery": {
       "title": "FrameDelivery",
-      "description": "live: fanned out as the entry was appended. replay: resent by a resume because the client missed it; apply it to state, never alert on it. Optional until every gateway sends it, then required (ADR 0004).",
+      "description": "live: fanned out as the entry was appended. replay: resent by a resume because the client missed it; apply it to state, never alert on it.",
       "enum": ["live", "replay"]
     }
   }

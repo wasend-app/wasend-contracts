@@ -1,5 +1,4 @@
 {
-  "conversation read": {"type":"conversation.read","seq":40,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"0198f3a0-0000-7000-8000-0000000000c1"},
   "fanned out live": {"type":"conversation.read","seq":40,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","delivery":"live"},
   "replayed by a resume": {"type":"conversation.read","seq":40,"occurred_at":"2026-01-15T10:00:00Z","conversation_id":"0198f3a0-0000-7000-8000-0000000000c1","delivery":"replay"}
 }
