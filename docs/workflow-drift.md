@@ -44,8 +44,6 @@ The response schemas validate `data` unless the table identifies a full body. Th
 | GET `/library/workflows` | `WorkflowLibrary` | |
 | GET `/library/workflows/{blueprint}` | `WorkflowLibraryPreview` | |
 
-The trigger picker reads GET `/api/v1/config/trigger-events`, whose data is `WorkflowTriggerEvents`.
-
 The business-error response uses `WorkflowRefusal` as its full body. `WS60` carries a malformed graph path, `WS61` carries violations, and `WS139` carries the installed template, library template and node ID arrays. `WS05`, `WS62`, `WS63`, `WS66`, `WS105` and `WS129` have no details. FormRequest errors on workflow writes use `WorkflowSaveValidationError`. Generic auth, query validation and infrastructure errors go through the shared HTTP error handling. The editor's `WS132` / `details.suggested_name` comes from submitting a template via the template API before saving the workflow. The existing `TemplateNameConflict` schema owns that payload.
 
 ## Consumer adoption
@@ -54,7 +52,7 @@ The business-error response uses `WorkflowRefusal` as its full body. `WS60` carr
 - The FE maps unknown template status strings to its local fallback. The API reads a backed enum and the schema uses shared `TemplateStatus`. New codes ship consumer-first per ADR 0001.
 - Run pages include applied sort and filters. The FE currently uses items and pagination. The API declares versions as a page, although the current FE service has a query key and no versions reader.
 - The library preview reader also checks that message nodes use `library_template_id`. Its outer shape is checked here. The per-node check remains in the graph contract.
-- Trigger types, trigger groups, entities and node types are closed enums in `workflow-definition.json`, and condition fields must start with an entity. wasend-api's `WorkflowVocabularyContractTest` holds them equal to `TriggerEvents` and `NodeTypeRegistry`, so a new trigger, entity or node type is a contract change: contracts, then FE, then API.
+- Trigger types, trigger groups, entities and node types are closed enums in `workflow-definition.json`, and condition fields must start with an entity. The definition is the only trigger catalog: copy, group, entities and condition fields per trigger (ADR 0005).
 - Ship in this order for the initial workflow rollout: contracts → API → FE. The current hand-written FE readers ignore fields they do not read, so the API can emit `template_readiness` first. The FE can then switch directly to the strict generated parsers.
 
 Examples come from `wasend-api/contracts/workflows/cases.json` as exercised by `WorkflowReadApiTest`, `WorkflowRunsApiTest`, `WorkflowWriteApiTest` and `WorkflowLibraryBlueprintTest`. The template reference, refusal and field-validation examples also use assertions from `WorkflowReadModelTest`, `WorkflowLibraryTemplateSaveTest` and `WorkflowActivationTest`, with generated IDs normalized. List and detail examples add the newly decided readiness field.
