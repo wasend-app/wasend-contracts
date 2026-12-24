@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-bulk-delete.json",
+  "title": "BroadcastBulkDelete",
+  "x-producer": "wasend-fe",
+  "description": "DELETE /v1/broadcasts/bulk-delete body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "broadcast_ids"
+  ],
+  "properties": {
+    "broadcast_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../common/id.json"
+      }
+    }
+  }
+}

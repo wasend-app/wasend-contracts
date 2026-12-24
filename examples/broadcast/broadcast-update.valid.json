@@ -1,0 +1,91 @@
+{
+  "setup": {
+    "step": 1,
+    "name": "Spring sale",
+    "tags": [
+      "vip"
+    ],
+    "description": null
+  },
+  "audience of everyone": {
+    "step": 2,
+    "filters": null
+  },
+  "filtered audience": {
+    "step": 2,
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        {
+          "type": "rule",
+          "field": "customer.orders_count",
+          "operator": "gte",
+          "value": 5,
+          "labels": {
+            "field": "Orders count",
+            "operator": "greater than or equal",
+            "value": "5"
+          }
+        }
+      ]
+    }
+  },
+  "content": {
+    "step": 3,
+    "meta_template_id": "1234567890123456",
+    "binding": {
+      "context": "customer",
+      "slots": {
+        "header.1": {
+          "type": "media",
+          "param": "image",
+          "source": "static",
+          "value": "https://cdn.wasend.io/x.png"
+        },
+        "body.1": {
+          "type": "text",
+          "value": "{{first_name}}"
+        },
+        "body.2": {
+          "type": "text",
+          "value": "#1001"
+        },
+        "button.0": {
+          "type": "text",
+          "value": "abc"
+        },
+        "button.3": {
+          "type": "text",
+          "value": "SAVE10"
+        }
+      }
+    }
+  },
+  "content without slots": {
+    "step": 3,
+    "meta_template_id": "1234567890123456",
+    "binding": {
+      "context": "customer",
+      "slots": {}
+    }
+  },
+  "schedule picked": {
+    "step": 4,
+    "is_scheduled": true,
+    "scheduled_at": "2026-02-01T13:30:00Z",
+    "timezone": "America/New_York"
+  },
+  "schedule not picked yet": {
+    "step": 4,
+    "is_scheduled": true,
+    "scheduled_at": null,
+    "timezone": null
+  },
+  "no schedule": {
+    "step": 4,
+    "is_scheduled": false,
+    "scheduled_at": null,
+    "timezone": null
+  }
+}

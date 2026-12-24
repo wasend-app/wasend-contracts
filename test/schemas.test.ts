@@ -114,7 +114,10 @@ describe('schemas', () => {
       'https://contracts.wasend.io/common/envelope.json#/$defs/frame',
       'https://contracts.wasend.io/common/envelope.json#/$defs/journalFrame/allOf/1',
       'https://contracts.wasend.io/template/template.json#/$defs/fields',
-      'https://contracts.wasend.io/template/library-template.json#/$defs/fields'
+      'https://contracts.wasend.io/template/library-template.json#/$defs/fields',
+      'https://contracts.wasend.io/condition/condition-group.json#/$defs/ruleFields',
+      'https://contracts.wasend.io/broadcast/broadcast-list-item.json#/$defs/record',
+      'https://contracts.wasend.io/broadcast/broadcast-list-item.json#/$defs/stats'
     ]
 
     for (const { schema } of schemas)

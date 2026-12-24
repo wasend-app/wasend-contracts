@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-status.json",
+  "title": "BroadcastStatus",
+  "x-producer": "wasend-api",
+  "description": "State of a broadcast on the wire. A deleted broadcast is archived in the database and never sent.",
+  "type": "string",
+  "enum": [
+    "draft",
+    "scheduled",
+    "sending",
+    "waiting",
+    "paused",
+    "sent",
+    "part_sent",
+    "failed",
+    "cancelled"
+  ]
+}

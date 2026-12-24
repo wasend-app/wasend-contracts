@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-waiting-reason.json",
+  "title": "BroadcastWaitingReason",
+  "x-producer": "wasend-api",
+  "description": "Why a broadcast holds back the rest of its audience.",
+  "type": "string",
+  "enum": [
+    "meta_messaging_limit"
+  ]
+}

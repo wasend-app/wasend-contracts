@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-list-item.json",
+  "title": "BroadcastListItem",
+  "x-producer": "wasend-api",
+  "description": "A broadcast in GET /v1/broadcasts: the record and its counts.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "#/$defs/record"
+    },
+    {
+      "$ref": "#/$defs/stats"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "record": {
+      "title": "BroadcastRecord",
+      "description": "Keys of every broadcast; composed by the list item, the detail and the saved broadcast.",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "status",
+        "tags",
+        "is_scheduled",
+        "scheduled_at",
+        "start_at",
+        "timezone",
+        "meta_template_id",
+        "filters",
+        "binding",
+        "current_step",
+        "eligible_count",
+        "admitted_count",
+        "waiting_reason",
+        "resumes_at",
+        "ws_code",
+        "ws_message",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Null when the merchant wrote none."
+        },
+        "status": {
+          "$ref": "broadcast-status.json"
+        },
+        "tags": {
+          "description": "Empty when the broadcast has no tag.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "is_scheduled": {
+          "type": "boolean",
+          "description": "Whether the merchant chose a send time instead of sending now."
+        },
+        "scheduled_at": {
+          "description": "Null until a send time is chosen, and when the broadcast was sent right away.",
+          "anyOf": [
+            {
+              "$ref": "../common/timestamp.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start_at": {
+          "description": "Null until sending begins.",
+          "anyOf": [
+            {
+              "$ref": "../common/timestamp.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "IANA time zone the send time was picked in. Null until a send time is chosen."
+        },
+        "meta_template_id": {
+          "description": "Null until a template is chosen.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filters": {
+          "description": "Null when the broadcast goes to every customer.",
+          "anyOf": [
+            {
+              "$ref": "../condition/condition-group.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "binding": {
+          "$ref": "../template/template-binding.json"
+        },
+        "current_step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Furthest step of the wizard the draft reached: 1 setup, 2 audience, 3 content, 4 schedule."
+        },
+        "eligible_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Contacts that matched when the audience was taken. Null until then."
+        },
+        "admitted_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Contacts admitted within the plan's contact limit. Null until the audience was taken."
+        },
+        "waiting_reason": {
+          "description": "Null unless the broadcast is held back.",
+          "anyOf": [
+            {
+              "$ref": "broadcast-waiting-reason.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resumes_at": {
+          "description": "Null unless the broadcast is held back until a known time.",
+          "anyOf": [
+            {
+              "$ref": "../common/timestamp.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ws_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^WS[0-9]+$",
+          "description": "WSCode of the reason the broadcast stopped or failed. Null when there is none."
+        },
+        "ws_message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Server copy of ws_code. Null when there is no code.",
+          "x-drift": "B9"
+        },
+        "created_at": {
+          "$ref": "../common/timestamp.json"
+        },
+        "updated_at": {
+          "$ref": "../common/timestamp.json"
+        }
+      }
+    },
+    "stats": {
+      "title": "BroadcastStats",
+      "description": "Recipient counts, counted when the broadcast is read; composed by the list item and the detail.",
+      "type": "object",
+      "required": [
+        "total_recipients",
+        "sent_count",
+        "delivered_count",
+        "read_count",
+        "failed_count"
+      ],
+      "properties": {
+        "total_recipients": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sent_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "delivered_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "read_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

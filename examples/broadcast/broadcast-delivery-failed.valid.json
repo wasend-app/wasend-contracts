@@ -1,0 +1,10 @@
+{
+  "paused the broadcast": {
+    "status": true,
+    "halted": true
+  },
+  "one customer failed": {
+    "status": true,
+    "halted": false
+  }
+}

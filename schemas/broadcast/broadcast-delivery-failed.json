@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-delivery-failed.json",
+  "title": "BroadcastDeliveryFailed",
+  "x-producer": "wasend-api",
+  "description": "Full body of POST /internal/broadcasts/{id}/delivery-failed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "halted"
+  ],
+  "properties": {
+    "status": {
+      "const": true
+    },
+    "halted": {
+      "type": "boolean",
+      "description": "Whether the failure paused the broadcast."
+    }
+  }
+}

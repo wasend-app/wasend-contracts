@@ -1,6 +1,6 @@
 # @wasend/contracts
 
-Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Inbox drift is in [docs/inbox-drift.md](docs/inbox-drift.md).
+Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Broadcast drift, its endpoint coverage and the shared binding and condition schemas are in [docs/broadcast-drift.md](docs/broadcast-drift.md). Inbox drift is in [docs/inbox-drift.md](docs/inbox-drift.md).
 
 ```ts
 import { parseConversationPage, type Conversation } from '@wasend/contracts'

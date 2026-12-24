@@ -1,0 +1,227 @@
+{
+  "a rule and a segment": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      },
+      {
+        "type": "segment_condition",
+        "segment_id": "0198f3a0-0000-7000-8000-0000000000e1",
+        "segment_name": "VIP"
+      }
+    ]
+  },
+  "text": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.email",
+        "operator": "is",
+        "value": "a@b.com",
+        "labels": {
+          "field": "Email",
+          "operator": "Is",
+          "value": "a@b.com"
+        }
+      }
+    ]
+  },
+  "text compared with a yes or no value": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.has_phone",
+        "operator": "eq",
+        "value": false,
+        "labels": {
+          "field": "Has phone number",
+          "operator": "equals",
+          "value": "No"
+        }
+      }
+    ]
+  },
+  "a number written as text": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gt",
+        "value": "12.5",
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than",
+          "value": "12.5"
+        }
+      }
+    ]
+  },
+  "a range": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.total_spent",
+        "operator": "between",
+        "value": [
+          10,
+          20
+        ],
+        "labels": {
+          "field": "Total spent",
+          "operator": "between",
+          "value": "10 - 20"
+        }
+      }
+    ]
+  },
+  "a list": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.default_address.city",
+        "operator": "in",
+        "value": [
+          "Hanoi",
+          "Pune"
+        ],
+        "labels": {
+          "field": "City",
+          "operator": "is one of",
+          "value": "Hanoi, Pune"
+        }
+      }
+    ]
+  },
+  "a quantified list": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "order.line_items.vendor",
+        "operator": "any_in",
+        "value": [
+          "Nike"
+        ],
+        "labels": {
+          "field": "Vendor",
+          "operator": "has any one of",
+          "value": "Nike"
+        }
+      }
+    ]
+  },
+  "an operator that takes no value": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.email",
+        "operator": "is_empty",
+        "value": true,
+        "labels": {
+          "field": "Email",
+          "operator": "is empty",
+          "value": "Yes"
+        }
+      }
+    ]
+  },
+  "a calendar date": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.last_order_at",
+        "operator": "on",
+        "value": "2026-10-01",
+        "labels": {
+          "field": "Last order date",
+          "operator": "is on",
+          "value": "2026-10-01"
+        }
+      }
+    ]
+  },
+  "a relative date": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.last_order_at",
+        "operator": "older_than",
+        "value": {
+          "amount": 30,
+          "unit": "days"
+        },
+        "labels": {
+          "field": "Last order date",
+          "operator": "is older than",
+          "value": "30 days"
+        }
+      }
+    ]
+  },
+  "a nested group": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      },
+      {
+        "type": "group",
+        "operator": "or",
+        "rules": [
+          {
+            "type": "rule",
+            "field": "customer.email",
+            "operator": "ends_with",
+            "value": "@shop.example",
+            "labels": {
+              "field": "Email",
+              "operator": "ends with",
+              "value": "@shop.example"
+            }
+          },
+          {
+            "type": "segment_condition",
+            "segment_id": "0198f3a0-0000-7000-8000-0000000000e1",
+            "segment_name": "VIP"
+          }
+        ]
+      }
+    ]
+  }
+}

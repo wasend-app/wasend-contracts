@@ -1,0 +1,36 @@
+{
+  "without a name": {
+    "tags": [
+      "vip"
+    ],
+    "description": null
+  },
+  "blank name": {
+    "name": "   ",
+    "tags": [
+      "vip"
+    ],
+    "description": null
+  },
+  "name too long": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tags": [
+      "vip"
+    ],
+    "description": null
+  },
+  "tags as text": {
+    "name": "Spring sale",
+    "tags": "vip",
+    "description": null
+  },
+  "tags with an object": {
+    "name": "Spring sale",
+    "tags": [
+      {
+        "name": "vip"
+      }
+    ],
+    "description": null
+  }
+}

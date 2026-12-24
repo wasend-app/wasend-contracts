@@ -1,0 +1,291 @@
+{
+  "empty map": {},
+  "a list": [],
+  "group with no rule": {
+    "type": "group",
+    "operator": "and",
+    "rules": []
+  },
+  "group without a type": {
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  "group operator outside and, or": {
+    "type": "group",
+    "operator": "xor",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  "rules keyed instead of listed": {
+    "type": "group",
+    "operator": "and",
+    "rules": {
+      "a": {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      }
+    }
+  },
+  "rule without a type": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  "rule without labels": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5
+      }
+    ]
+  },
+  "rule with an unknown key": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        },
+        "id": "r1"
+      }
+    ]
+  },
+  "unknown operator": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "around",
+        "value": 5,
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  "number operator with a word": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.orders_count",
+        "operator": "gte",
+        "value": "three",
+        "labels": {
+          "field": "Orders count",
+          "operator": "greater than or equal",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  "text that is only spaces": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.email",
+        "operator": "is",
+        "value": "   ",
+        "labels": {
+          "field": "Email",
+          "operator": "Is",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "range with an open end": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.total_spent",
+        "operator": "between",
+        "value": [
+          10,
+          null
+        ],
+        "labels": {
+          "field": "Total spent",
+          "operator": "between",
+          "value": "10"
+        }
+      }
+    ]
+  },
+  "range of booleans": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.total_spent",
+        "operator": "between",
+        "value": [
+          true,
+          false
+        ],
+        "labels": {
+          "field": "Total spent",
+          "operator": "between",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "empty list": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.default_address.city",
+        "operator": "in",
+        "value": [],
+        "labels": {
+          "field": "City",
+          "operator": "is one of",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "relative date with the amount as text": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.last_order_at",
+        "operator": "within_last",
+        "value": {
+          "amount": "30",
+          "unit": "days"
+        },
+        "labels": {
+          "field": "Last order date",
+          "operator": "is within",
+          "value": "30 days"
+        }
+      }
+    ]
+  },
+  "relative date in hours": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.last_order_at",
+        "operator": "within_last",
+        "value": {
+          "amount": 3,
+          "unit": "hours"
+        },
+        "labels": {
+          "field": "Last order date",
+          "operator": "is within",
+          "value": "3 hours"
+        }
+      }
+    ]
+  },
+  "date that is not YYYY-MM-DD": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "rule",
+        "field": "customer.last_order_at",
+        "operator": "on",
+        "value": "01/10/2026",
+        "labels": {
+          "field": "Last order date",
+          "operator": "is on",
+          "value": "01/10/2026"
+        }
+      }
+    ]
+  },
+  "segment id as a number": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "segment_condition",
+        "segment_id": 5,
+        "segment_name": "VIP"
+      }
+    ]
+  },
+  "segment without its name": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      {
+        "type": "segment_condition",
+        "segment_id": "0198f3a0-0000-7000-8000-0000000000e1"
+      }
+    ]
+  }
+}

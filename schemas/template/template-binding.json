@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-binding.json",
+  "title": "TemplateBinding",
+  "x-producer": "wasend-api",
+  "description": "What fills the slots of a template: one stored binding of a broadcast, workflow message or inbox send. Which slots a binding needs, which slot type each accepts and how many products it takes depend on the template and stay with the BindingValidator of wasend-api.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slots"
+  ],
+  "properties": {
+    "context": {
+      "description": "Entity whose suggestions prefilled the binding (customer, order, checkout). Absent on a binding saved before the editor recorded it.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "slots": {
+      "$ref": "#/$defs/slots"
+    }
+  },
+  "$defs": {
+    "slots": {
+      "title": "BoundSlots",
+      "description": "Keyed by section and index: header.1 and body.1 count from 1, button.0 and carousel.0 from 0. Empty when nothing is bound.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^((header|body)\\.[1-9][0-9]*|button\\.(0|[1-9][0-9]*)|carousel\\.0)$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/slot"
+      }
+    },
+    "slot": {
+      "title": "BoundSlot",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/media"
+        },
+        {
+          "$ref": "#/$defs/integration"
+        },
+        {
+          "$ref": "template-suggestions.json#/$defs/quickReply"
+        },
+        {
+          "$ref": "#/$defs/products"
+        }
+      ]
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "value": {
+          "description": "Literal text, variables such as {{first_name}}, or both.",
+          "type": "string",
+          "minLength": 1
+        },
+        "param": {
+          "title": "BoundTextParam",
+          "description": "Meta parameter type the value is sent as; absent means text. A button takes only text.",
+          "type": "string",
+          "enum": [
+            "text",
+            "currency",
+            "date_time"
+          ]
+        }
+      },
+      "title": "BoundText"
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "source",
+        "value",
+        "param"
+      ],
+      "properties": {
+        "type": {
+          "const": "media"
+        },
+        "source": {
+          "title": "BoundMediaSource",
+          "description": "static: an uploaded file, the same for everyone. variable: resolved for each recipient.",
+          "type": "string",
+          "enum": [
+            "static",
+            "variable"
+          ]
+        },
+        "value": {
+          "description": "Hosted link when static, never a blob:, data: or file: URL. Variable when variable.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!(blob|data|file):)"
+        },
+        "param": {
+          "title": "BoundMediaParam",
+          "description": "Format of the media header.",
+          "type": "string",
+          "enum": [
+            "image",
+            "video",
+            "document",
+            "location"
+          ]
+        },
+        "fallback": {
+          "description": "Absent when there is no fallback for a variable without a value.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "title": "BoundMedia"
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "integration",
+        "provider"
+      ],
+      "properties": {
+        "type": {
+          "const": "integration"
+        },
+        "integration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "description": "Absent when the integration has no fallback text.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "title": "BoundIntegration"
+    },
+    "products": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "sections"
+      ],
+      "properties": {
+        "type": {
+          "const": "products"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/productSection"
+          }
+        }
+      },
+      "title": "BoundProducts",
+      "description": "Catalog products of a product header (header.1), a catalog or multi-product button (button.N) or a product carousel (carousel.0)."
+    },
+    "productSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "variant_ids"
+      ],
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Null where Meta shows no section title: product header, catalog thumbnail and carousel. A multi-product button needs one of at most 24 characters."
+        },
+        "variant_ids": {
+          "description": "Shopify variant ids.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/id.json#/$defs/numeric"
+          }
+        }
+      },
+      "title": "BoundProductSection"
+    }
+  }
+}

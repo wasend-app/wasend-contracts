@@ -1,0 +1,15 @@
+{
+  "without halted": {
+    "status": true
+  },
+  "halted as text": {
+    "status": true,
+    "halted": "true"
+  },
+  "wrapped in data": {
+    "status": true,
+    "data": {
+      "halted": true
+    }
+  }
+}

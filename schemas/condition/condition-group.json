@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/condition/condition-group.json",
+  "title": "ConditionGroup",
+  "x-producer": "wasend-api",
+  "description": "Rules joined by one operator, as stored in the filters of a broadcast or a segment. A group holds rules, segment conditions and nested groups. The limits on nesting and on the number of rules are data of the condition schema endpoint, not of this contract. The app sends the same shape back when it saves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "operator",
+    "rules"
+  ],
+  "properties": {
+    "type": {
+      "const": "group"
+    },
+    "operator": {
+      "title": "ConditionGroupOperator",
+      "type": "string",
+      "enum": [
+        "and",
+        "or"
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "title": "ConditionItem",
+      "oneOf": [
+        {
+          "$ref": "condition-group.json"
+        },
+        {
+          "$ref": "#/$defs/rule"
+        },
+        {
+          "$ref": "#/$defs/segmentCondition"
+        }
+      ]
+    },
+    "segmentCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "segment_id",
+        "segment_name"
+      ],
+      "properties": {
+        "type": {
+          "const": "segment_condition"
+        },
+        "segment_id": {
+          "$ref": "../common/id.json"
+        },
+        "segment_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the segment when the filter was saved."
+        }
+      },
+      "title": "SegmentCondition",
+      "description": "Customers of a saved segment."
+    },
+    "rule": {
+      "title": "ConditionRule",
+      "description": "One field compared with a value. The type of the value follows the operator. any_ and all_ quantify over the items of a list field.",
+      "oneOf": [
+        {
+          "title": "ConditionTextRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "eq",
+                "neq",
+                "is",
+                "is_not",
+                "contains",
+                "not_contains",
+                "starts_with",
+                "not_starts_with",
+                "ends_with",
+                "not_ends_with",
+                "any_is",
+                "any_is_not",
+                "any_contains",
+                "any_not_contains",
+                "any_starts_with",
+                "all_is",
+                "all_is_not",
+                "all_contains",
+                "all_not_contains",
+                "all_starts_with"
+              ]
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "pattern": "\\S"
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "title": "ConditionNumberRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "gt",
+                "gte",
+                "lt",
+                "lte"
+              ]
+            },
+            "value": {
+              "type": [
+                "number",
+                "string"
+              ],
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "title": "ConditionRangeRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "between"
+              ]
+            },
+            "value": {
+              "description": "Lower and upper bound: numbers, or YYYY-MM-DD dates for a date field.",
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": [
+                  "string",
+                  "number"
+                ],
+                "pattern": "\\S"
+              }
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "title": "ConditionListRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "includes",
+                "not_includes",
+                "in",
+                "not_in",
+                "any_in",
+                "any_not_in",
+                "all_in",
+                "all_not_in"
+              ]
+            },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "title": "ConditionPresenceRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "is_empty",
+                "is_not_empty"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "title": "ConditionDateRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "on",
+                "before",
+                "after"
+              ]
+            },
+            "value": {
+              "description": "Calendar date, YYYY-MM-DD.",
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "title": "ConditionRelativeDateRule",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleFields"
+            }
+          ],
+          "required": [
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string",
+              "enum": [
+                "older_than",
+                "within_last"
+              ]
+            },
+            "value": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "amount",
+                "unit"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "days",
+                    "weeks",
+                    "months",
+                    "years"
+                  ]
+                }
+              },
+              "title": "ConditionRelativeDate"
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "ruleFields": {
+      "title": "ConditionRuleFields",
+      "description": "Keys of every rule, whatever its operator.",
+      "type": "object",
+      "required": [
+        "type",
+        "field",
+        "labels"
+      ],
+      "properties": {
+        "type": {
+          "const": "rule"
+        },
+        "field": {
+          "type": "string",
+          "description": "Field key of the condition schema, such as customer.orders_count.",
+          "pattern": "^[a-z_]+(\\.[a-z0-9_]+)+$"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "operator": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "title": "ConditionLabels",
+          "description": "Display text written when the filter was saved."
+        }
+      }
+    }
+  }
+}
