@@ -43,7 +43,7 @@
     {
       "handle": "order_fulfilled",
       "version": 1,
-      "name": "Order Shipped",
+      "name": "Order Fulfilled",
       "trigger": "order_fulfilled",
       "description": "Notify customers when their order is on the way, with tracking link and estimated delivery date.",
       "group": "popular",

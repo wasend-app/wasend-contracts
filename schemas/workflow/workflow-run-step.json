@@ -27,7 +27,7 @@
       "$ref": "../common/id.json"
     },
     "node_type": {
-      "type": "string"
+      "$ref": "workflow-definition.json#/$defs/node_type_id"
     },
     "status": {
       "$ref": "workflow-run.json#/$defs/step_status"

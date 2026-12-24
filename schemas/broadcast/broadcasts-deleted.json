@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcasts-deleted.json",
+  "title": "BroadcastsDeleted",
+  "x-producer": "wasend-api",
+  "description": "Data of DELETE /v1/broadcasts/bulk-delete.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deleted_count"
+  ],
+  "properties": {
+    "deleted_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Broadcasts deleted; ids of another shop are skipped."
+    }
+  }
+}

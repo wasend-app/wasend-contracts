@@ -1,0 +1,11 @@
+{
+  "code as a number": {
+    "error_code": 131048
+  },
+  "code too long": {
+    "error_code": "111111111111111111111111111111111"
+  },
+  "null code": {
+    "error_code": null
+  }
+}

@@ -114,7 +114,10 @@ describe('schemas', () => {
       'https://contracts.wasend.io/common/envelope.json#/$defs/frame',
       'https://contracts.wasend.io/common/envelope.json#/$defs/journalFrame/allOf/1',
       'https://contracts.wasend.io/template/template.json#/$defs/fields',
-      'https://contracts.wasend.io/template/library-template.json#/$defs/fields'
+      'https://contracts.wasend.io/template/library-template.json#/$defs/fields',
+      'https://contracts.wasend.io/condition/condition-group.json#/$defs/ruleFields',
+      'https://contracts.wasend.io/broadcast/broadcast-list-item.json#/$defs/record',
+      'https://contracts.wasend.io/broadcast/broadcast-list-item.json#/$defs/stats'
     ]
 
     for (const { schema } of schemas)
@@ -222,5 +225,12 @@ describe('schemas', () => {
           expect(banned, `${base}${path}/${key}`).not.toContain(key)
         }
       })
+  })
+
+  it('start every workflow condition field with a trigger entity', () => {
+    const definitions = (schemas.find(({ base }) => base === 'workflow-definition')?.schema as { $defs: Record<string, Node> }).$defs
+    const prefixes = /^\^\(([^)]+)\)/.exec(definitions.condition_field.pattern as string)?.[1].split('|')
+
+    expect(prefixes).toEqual(definitions.entity.enum)
   })
 })

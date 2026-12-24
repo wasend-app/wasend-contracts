@@ -1,0 +1,11 @@
+{
+  "draft": "draft",
+  "scheduled": "scheduled",
+  "sending": "sending",
+  "waiting": "waiting",
+  "paused": "paused",
+  "sent": "sent",
+  "part_sent": "part_sent",
+  "failed": "failed",
+  "cancelled": "cancelled"
+}

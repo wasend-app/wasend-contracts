@@ -1,0 +1,340 @@
+{
+  "draft": {
+    "id": "0198f3a0-0000-7000-8000-000000000001",
+    "name": "Spring sale",
+    "description": null,
+    "status": "draft",
+    "tags": [],
+    "is_scheduled": false,
+    "scheduled_at": null,
+    "start_at": null,
+    "timezone": null,
+    "meta_template_id": null,
+    "filters": null,
+    "binding": {
+      "slots": {}
+    },
+    "current_step": 1,
+    "eligible_count": null,
+    "admitted_count": null,
+    "waiting_reason": null,
+    "resumes_at": null,
+    "ws_code": null,
+    "ws_message": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-15T10:00:00.000000Z",
+    "total_recipients": 0,
+    "sent_count": 0,
+    "delivered_count": 0,
+    "read_count": 0,
+    "failed_count": 0
+  },
+  "sent": {
+    "id": "0198f3a0-0000-7000-8000-000000000001",
+    "name": "Spring sale",
+    "description": null,
+    "status": "sent",
+    "tags": [
+      "vip"
+    ],
+    "is_scheduled": false,
+    "scheduled_at": null,
+    "start_at": "2026-01-16T09:00:00.000000Z",
+    "timezone": null,
+    "meta_template_id": "1234567890123456",
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        {
+          "type": "rule",
+          "field": "customer.orders_count",
+          "operator": "gte",
+          "value": 5,
+          "labels": {
+            "field": "Orders count",
+            "operator": "greater than or equal",
+            "value": "5"
+          }
+        },
+        {
+          "type": "segment_condition",
+          "segment_id": "0198f3a0-0000-7000-8000-0000000000e1",
+          "segment_name": "VIP"
+        }
+      ]
+    },
+    "binding": {
+      "context": "customer",
+      "slots": {
+        "header.1": {
+          "type": "media",
+          "param": "image",
+          "source": "static",
+          "value": "https://cdn.wasend.io/x.png"
+        },
+        "body.1": {
+          "type": "text",
+          "value": "{{first_name}}"
+        },
+        "body.2": {
+          "type": "text",
+          "value": "#1001"
+        },
+        "button.0": {
+          "type": "text",
+          "value": "abc"
+        },
+        "button.3": {
+          "type": "text",
+          "value": "SAVE10"
+        }
+      }
+    },
+    "current_step": 4,
+    "eligible_count": 10,
+    "admitted_count": 10,
+    "waiting_reason": null,
+    "resumes_at": null,
+    "ws_code": null,
+    "ws_message": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T09:12:00.000000Z",
+    "total_recipients": 10,
+    "sent_count": 9,
+    "delivered_count": 8,
+    "read_count": 4,
+    "failed_count": 1
+  },
+  "scheduled": {
+    "id": "0198f3a0-0000-7000-8000-000000000001",
+    "name": "Spring sale",
+    "description": null,
+    "status": "scheduled",
+    "tags": [
+      "vip"
+    ],
+    "is_scheduled": true,
+    "scheduled_at": "2026-02-01T08:30:00.000000Z",
+    "start_at": null,
+    "timezone": "Africa/Cairo",
+    "meta_template_id": "1234567890123456",
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        {
+          "type": "rule",
+          "field": "customer.orders_count",
+          "operator": "gte",
+          "value": 5,
+          "labels": {
+            "field": "Orders count",
+            "operator": "greater than or equal",
+            "value": "5"
+          }
+        },
+        {
+          "type": "segment_condition",
+          "segment_id": "0198f3a0-0000-7000-8000-0000000000e1",
+          "segment_name": "VIP"
+        }
+      ]
+    },
+    "binding": {
+      "context": "customer",
+      "slots": {
+        "header.1": {
+          "type": "media",
+          "param": "image",
+          "source": "static",
+          "value": "https://cdn.wasend.io/x.png"
+        },
+        "body.1": {
+          "type": "text",
+          "value": "{{first_name}}"
+        },
+        "body.2": {
+          "type": "text",
+          "value": "#1001"
+        },
+        "button.0": {
+          "type": "text",
+          "value": "abc"
+        },
+        "button.3": {
+          "type": "text",
+          "value": "SAVE10"
+        }
+      }
+    },
+    "current_step": 4,
+    "eligible_count": null,
+    "admitted_count": null,
+    "waiting_reason": null,
+    "resumes_at": null,
+    "ws_code": null,
+    "ws_message": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T09:12:00.000000Z",
+    "total_recipients": 0,
+    "sent_count": 0,
+    "delivered_count": 0,
+    "read_count": 0,
+    "failed_count": 0
+  },
+  "waiting on the Meta messaging limit": {
+    "id": "0198f3a0-0000-7000-8000-000000000001",
+    "name": "Spring sale",
+    "description": null,
+    "status": "waiting",
+    "tags": [
+      "vip"
+    ],
+    "is_scheduled": false,
+    "scheduled_at": null,
+    "start_at": "2026-01-16T09:00:00.000000Z",
+    "timezone": null,
+    "meta_template_id": "1234567890123456",
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        {
+          "type": "rule",
+          "field": "customer.orders_count",
+          "operator": "gte",
+          "value": 5,
+          "labels": {
+            "field": "Orders count",
+            "operator": "greater than or equal",
+            "value": "5"
+          }
+        },
+        {
+          "type": "segment_condition",
+          "segment_id": "0198f3a0-0000-7000-8000-0000000000e1",
+          "segment_name": "VIP"
+        }
+      ]
+    },
+    "binding": {
+      "context": "customer",
+      "slots": {
+        "header.1": {
+          "type": "media",
+          "param": "image",
+          "source": "static",
+          "value": "https://cdn.wasend.io/x.png"
+        },
+        "body.1": {
+          "type": "text",
+          "value": "{{first_name}}"
+        },
+        "body.2": {
+          "type": "text",
+          "value": "#1001"
+        },
+        "button.0": {
+          "type": "text",
+          "value": "abc"
+        },
+        "button.3": {
+          "type": "text",
+          "value": "SAVE10"
+        }
+      }
+    },
+    "current_step": 4,
+    "eligible_count": 120,
+    "admitted_count": 80,
+    "waiting_reason": "meta_messaging_limit",
+    "resumes_at": "2026-01-17T10:00:00.000000Z",
+    "ws_code": null,
+    "ws_message": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T09:12:00.000000Z",
+    "total_recipients": 80,
+    "sent_count": 60,
+    "delivered_count": 0,
+    "read_count": 0,
+    "failed_count": 0
+  },
+  "paused by a code": {
+    "id": "0198f3a0-0000-7000-8000-000000000001",
+    "name": "Spring sale",
+    "description": null,
+    "status": "paused",
+    "tags": [
+      "vip"
+    ],
+    "is_scheduled": false,
+    "scheduled_at": null,
+    "start_at": "2026-01-16T09:00:00.000000Z",
+    "timezone": null,
+    "meta_template_id": "1234567890123456",
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        {
+          "type": "rule",
+          "field": "customer.orders_count",
+          "operator": "gte",
+          "value": 5,
+          "labels": {
+            "field": "Orders count",
+            "operator": "greater than or equal",
+            "value": "5"
+          }
+        },
+        {
+          "type": "segment_condition",
+          "segment_id": "0198f3a0-0000-7000-8000-0000000000e1",
+          "segment_name": "VIP"
+        }
+      ]
+    },
+    "binding": {
+      "context": "customer",
+      "slots": {
+        "header.1": {
+          "type": "media",
+          "param": "image",
+          "source": "static",
+          "value": "https://cdn.wasend.io/x.png"
+        },
+        "body.1": {
+          "type": "text",
+          "value": "{{first_name}}"
+        },
+        "body.2": {
+          "type": "text",
+          "value": "#1001"
+        },
+        "button.0": {
+          "type": "text",
+          "value": "abc"
+        },
+        "button.3": {
+          "type": "text",
+          "value": "SAVE10"
+        }
+      }
+    },
+    "current_step": 4,
+    "eligible_count": 10,
+    "admitted_count": 10,
+    "waiting_reason": null,
+    "resumes_at": null,
+    "ws_code": "WS01",
+    "ws_message": "Your credit balance is too low. Top up your wallet and try again",
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T09:12:00.000000Z",
+    "total_recipients": 0,
+    "sent_count": 0,
+    "delivered_count": 0,
+    "read_count": 0,
+    "failed_count": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-saved.json",
+  "title": "BroadcastSaved",
+  "x-producer": "wasend-api",
+  "description": "Data of create, update, duplicate, cancel, pause and resume: the record and its template, without the counts.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "broadcast-list-item.json#/$defs/record"
+    }
+  ],
+  "required": [
+    "message_template"
+  ],
+  "properties": {
+    "message_template": {
+      "description": "Null when no template is chosen or the shop no longer owns it.",
+      "anyOf": [
+        {
+          "$ref": "../template/template.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "unevaluatedProperties": false
+}

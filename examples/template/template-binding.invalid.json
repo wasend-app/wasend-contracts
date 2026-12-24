@@ -1,0 +1,201 @@
+{
+  "empty object": {},
+  "a list": [],
+  "slots as a list": {
+    "slots": []
+  },
+  "version key": {
+    "version": 1,
+    "slots": {}
+  },
+  "context as a number": {
+    "context": 5,
+    "slots": {}
+  },
+  "slot key without an index": {
+    "slots": {
+      "body": {
+        "type": "text",
+        "value": "x"
+      }
+    }
+  },
+  "slot key with a leading zero": {
+    "slots": {
+      "body.01": {
+        "type": "text",
+        "value": "x"
+      }
+    }
+  },
+  "body counted from zero": {
+    "slots": {
+      "body.0": {
+        "type": "text",
+        "value": "x"
+      }
+    }
+  },
+  "second carousel slot": {
+    "slots": {
+      "carousel.1": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": [
+              "1",
+              "2"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "unknown slot type": {
+    "slots": {
+      "button.0": {
+        "type": "copy_code",
+        "value": "SAVE10"
+      }
+    }
+  },
+  "text without a value": {
+    "slots": {
+      "body.1": {
+        "type": "text"
+      }
+    }
+  },
+  "empty text": {
+    "slots": {
+      "body.1": {
+        "type": "text",
+        "value": ""
+      }
+    }
+  },
+  "text with a null param": {
+    "slots": {
+      "body.1": {
+        "type": "text",
+        "value": "x",
+        "param": null
+      }
+    }
+  },
+  "text that carries a media param": {
+    "slots": {
+      "header.1": {
+        "type": "text",
+        "param": "image",
+        "value": "https://cdn.wasend.io/x.png"
+      }
+    }
+  },
+  "media still in the browser": {
+    "slots": {
+      "header.1": {
+        "type": "media",
+        "param": "image",
+        "source": "static",
+        "value": "blob:https://app.wasend.io/1"
+      }
+    }
+  },
+  "media without a source": {
+    "slots": {
+      "header.1": {
+        "type": "media",
+        "param": "image",
+        "value": "https://cdn.wasend.io/x.png"
+      }
+    }
+  },
+  "integration with a param": {
+    "slots": {
+      "button.1": {
+        "type": "integration",
+        "integration": "product_review",
+        "provider": "judgeme",
+        "param": "text"
+      }
+    }
+  },
+  "integration with a null fallback": {
+    "slots": {
+      "button.1": {
+        "type": "integration",
+        "integration": "product_review",
+        "provider": "judgeme",
+        "fallback": null
+      }
+    }
+  },
+  "section without variants": {
+    "slots": {
+      "header.1": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": []
+          }
+        ]
+      }
+    }
+  },
+  "section without its title key": {
+    "slots": {
+      "header.1": {
+        "type": "products",
+        "sections": [
+          {
+            "variant_ids": [
+              "5"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "variant id as a number": {
+    "slots": {
+      "header.1": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": [
+              5
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "variant twice": {
+    "slots": {
+      "carousel.0": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": [
+              "1",
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "no section": {
+    "slots": {
+      "button.0": {
+        "type": "products",
+        "sections": []
+      }
+    }
+  }
+}

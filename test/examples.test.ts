@@ -109,6 +109,48 @@ describe('examples', () => {
     expect(page.invalid.map(({ index, error }) => [index, error.path])).toEqual([[1, '/template_readiness']])
   })
 
+  it('cover every condition operator family and node type', () => {
+    interface Node {
+      type: string
+      operator?: string
+      rules?: Node[]
+    }
+    const variants = (exampledSchemas.find(({ base }) => base === 'condition-group')?.schema as {
+      $defs: { rule: { oneOf: { title: string; properties: { operator: { enum: string[] } } }[] } }
+    }).$defs.rule.oneOf
+    const nodesOf = (node: Node): Node[] => [node, ...(node.rules ?? []).flatMap(nodesOf)]
+    const nodes = (Object.values(casesOf('condition', 'condition-group', 'valid')) as Node[]).flatMap(nodesOf)
+    const operators = nodes.filter(({ type }) => type === 'rule').map(({ operator }) => operator)
+    const uncovered = variants.filter(({ properties }) => !properties.operator.enum.some((operator) => operators.includes(operator)))
+
+    expect(uncovered.map(({ title }) => title)).toEqual([])
+    expect(new Set(nodes.map(({ type }) => type))).toEqual(new Set(['group', 'rule', 'segment_condition']))
+  })
+
+  it('cover every slot type a template binding stores', () => {
+    const bindings = Object.values(casesOf('template', 'template-binding', 'valid')) as { slots: Record<string, { type: string }> }[]
+    const types = bindings.flatMap(({ slots }) => Object.values(slots).map(({ type }) => type))
+
+    expect([...new Set(types)].sort()).toEqual(['integration', 'media', 'products', 'quick_reply', 'text'])
+  })
+
+  it('cover every broadcast status and every step of the update', () => {
+    const statuses = (exampledSchemas.find(({ base }) => base === 'broadcast-status')?.schema as { enum: string[] }).enum
+    const steps = (Object.values(casesOf('broadcast', 'broadcast-update', 'valid')) as { step: number }[]).map(({ step }) => step)
+
+    expect(Object.values(casesOf('broadcast', 'broadcast-status', 'valid')).sort()).toEqual([...statuses].sort())
+    expect([...new Set(steps)].sort()).toEqual([1, 2, 3, 4])
+  })
+
+  it('reports a broken broadcast row alone and keeps the rest of the page', () => {
+    const page = contracts.parseBroadcastPage(casesOf('broadcast', 'broadcast-page', 'valid').unfiltered)
+    const [first] = page.items
+    const parsed = contracts.parseBroadcastPageItems({ ...page, items: [first, { ...first, tags: null }] })
+
+    expect(parsed.items).toEqual([first])
+    expect(parsed.invalid.map(({ index, error }) => [index, error.path])).toEqual([[1, '/tags']])
+  })
+
   it('cover every socket frame and inbox event type', () => {
     const typesIn = (base: string) => new Set(valuesOf(base).map((value) => value.type))
     const wanted = (union: string) =>

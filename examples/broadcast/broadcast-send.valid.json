@@ -1,0 +1,10 @@
+{
+  "now": {
+    "scheduled_at": null,
+    "timezone": null
+  },
+  "later": {
+    "scheduled_at": "2126-02-01T13:30:00Z",
+    "timezone": "America/New_York"
+  }
+}

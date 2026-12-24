@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-detail.json",
+  "title": "BroadcastDetail",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v1/broadcasts/{id}: the list item and its template.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "broadcast-list-item.json#/$defs/record"
+    },
+    {
+      "$ref": "broadcast-list-item.json#/$defs/stats"
+    }
+  ],
+  "required": [
+    "message_template"
+  ],
+  "properties": {
+    "message_template": {
+      "description": "Null when no template is chosen or the shop no longer owns it.",
+      "anyOf": [
+        {
+          "$ref": "../template/template.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-launch.json",
+  "title": "BroadcastLaunch",
+  "x-producer": "wasend-api",
+  "description": "Data of POST /v1/broadcasts/{id}/send.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scheduled_at",
+    "eligible_count",
+    "will_send_count"
+  ],
+  "properties": {
+    "scheduled_at": {
+      "description": "Null when sending starts now.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eligible_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Contacts in the audience now. An empty audience is refused."
+    },
+    "will_send_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Contacts the plan's contact limit lets through now."
+    }
+  }
+}

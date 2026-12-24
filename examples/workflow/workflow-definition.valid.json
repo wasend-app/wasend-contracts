@@ -189,9 +189,26 @@
         }
       }
     ],
+    "trigger_groups": [
+      {
+        "group": "order_related",
+        "label": "Order Related"
+      },
+      {
+        "group": "shipping",
+        "label": "Shipping & Delivery"
+      },
+      {
+        "group": "customer_behavior",
+        "label": "Customer Behavior"
+      }
+    ],
     "triggers": [
       {
         "trigger_type": "order_created",
+        "label": "Order Created",
+        "description": "Trigger when a new order is placed",
+        "group": "order_related",
         "entities": [
           "customer",
           "order"
@@ -219,6 +236,9 @@
       },
       {
         "trigger_type": "order_paid",
+        "label": "Order Paid",
+        "description": "Trigger when an order is paid",
+        "group": "order_related",
         "entities": [
           "customer",
           "order"
@@ -246,6 +266,9 @@
       },
       {
         "trigger_type": "order_fulfilled",
+        "label": "Order Fulfilled",
+        "description": "Trigger when an order is fulfilled",
+        "group": "shipping",
         "entities": [
           "customer",
           "order",
@@ -275,6 +298,9 @@
       },
       {
         "trigger_type": "order_delivered",
+        "label": "Order Delivered",
+        "description": "Trigger when an order is delivered",
+        "group": "shipping",
         "entities": [
           "customer",
           "order",
@@ -303,6 +329,9 @@
       },
       {
         "trigger_type": "order_cancelled",
+        "label": "Order Cancelled",
+        "description": "Trigger when an order is cancelled",
+        "group": "order_related",
         "entities": [
           "customer",
           "order"
@@ -331,6 +360,9 @@
       },
       {
         "trigger_type": "refund_created",
+        "label": "Refund Created",
+        "description": "Trigger when a refund is issued",
+        "group": "order_related",
         "entities": [
           "customer",
           "order",
@@ -361,6 +393,9 @@
       },
       {
         "trigger_type": "customer_created",
+        "label": "Customer Created",
+        "description": "Trigger when a new customer signs up",
+        "group": "customer_behavior",
         "entities": [
           "customer"
         ],
@@ -378,6 +413,9 @@
       },
       {
         "trigger_type": "checkout_abandoned",
+        "label": "Checkout Abandoned",
+        "description": "Trigger when a checkout is started but not completed",
+        "group": "customer_behavior",
         "entities": [
           "customer",
           "checkout"

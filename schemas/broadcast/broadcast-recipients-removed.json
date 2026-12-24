@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-recipients-removed.json",
+  "title": "BroadcastRecipientsRemoved",
+  "x-producer": "wasend-api",
+  "description": "Data of DELETE /v1/broadcasts/{id}/recipients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deleted_count"
+  ],
+  "properties": {
+    "deleted_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Recipients cancelled; one that was already sent is skipped."
+    }
+  }
+}

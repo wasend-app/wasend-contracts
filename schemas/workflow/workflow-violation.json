@@ -172,7 +172,7 @@
               "type": "string"
             },
             "trigger_type": {
-              "type": "string"
+              "$ref": "workflow-definition.json#/$defs/trigger_type"
             }
           }
         }

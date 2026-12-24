@@ -1,0 +1,44 @@
+{
+  "without a step": {
+    "name": "Spring sale",
+    "tags": [
+      "vip"
+    ],
+    "description": null
+  },
+  "step beyond the wizard": {
+    "step": 5
+  },
+  "filters with no rule": {
+    "step": 2,
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": []
+    }
+  },
+  "content without a binding": {
+    "step": 3,
+    "meta_template_id": "1234567890123456"
+  },
+  "binding with a version": {
+    "step": 3,
+    "meta_template_id": "1234567890123456",
+    "binding": {
+      "version": 1,
+      "slots": {}
+    }
+  },
+  "time without a zone": {
+    "step": 4,
+    "is_scheduled": true,
+    "scheduled_at": "2026-02-01 08:30:00",
+    "timezone": "America/New_York"
+  },
+  "is_scheduled as text": {
+    "step": 4,
+    "is_scheduled": "yes",
+    "scheduled_at": null,
+    "timezone": null
+  }
+}
