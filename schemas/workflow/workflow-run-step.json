@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-run-step.json",
+  "title": "WorkflowRunStep",
+  "x-producer": "wasend-api",
+  "description": "Step attempt in a workflow run detail.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "node_id",
+    "node_type",
+    "status",
+    "attempt",
+    "scheduled_at",
+    "started_at",
+    "finished_at",
+    "provider_code",
+    "failure",
+    "message"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "node_id": {
+      "$ref": "../common/id.json"
+    },
+    "node_type": {
+      "type": "string"
+    },
+    "status": {
+      "$ref": "workflow-run.json#/$defs/step_status"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scheduled_at": {
+      "description": "Null when no execution time was scheduled.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "started_at": {
+      "description": "Null until the step starts.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finished_at": {
+      "description": "Null until the step finishes.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provider_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the sending provider did not report a code."
+    },
+    "failure": {
+      "description": "Null when the producer has no recorded failure, skip, or provider reason for this record.",
+      "anyOf": [
+        {
+          "$ref": "../inbox/delivery-failure.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-drift": "W6"
+    },
+    "message": {
+      "description": "Null when no message record was created or matched to the step.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/message"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "sending",
+            "sent",
+            "delivered",
+            "read",
+            "clicked",
+            "failed",
+            "rejected",
+            "cancelled",
+            "skipped"
+          ],
+          "title": "WorkflowStepMessageStatus"
+        }
+      },
+      "title": "WorkflowRunStepMessage"
+    }
+  }
+}

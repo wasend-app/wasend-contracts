@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-list-item.json",
+  "title": "WorkflowListItem",
+  "x-producer": "wasend-api",
+  "description": "Workflow list row. The published graph takes precedence over the draft for its trigger, templates and template readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "status",
+    "list_status",
+    "trigger_type",
+    "message_node_count",
+    "message_node_without_template_count",
+    "templates",
+    "template_readiness",
+    "last_sent_at",
+    "message_stats"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "workflow-list-item.json#/$defs/status"
+    },
+    "list_status": {
+      "$ref": "#/$defs/list_status"
+    },
+    "trigger_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null until a trigger has been chosen on a draft.",
+      "x-drift": "W9"
+    },
+    "message_node_count": {
+      "type": "integer",
+      "minimum": 0,
+      "x-drift": "W3"
+    },
+    "message_node_without_template_count": {
+      "type": "integer",
+      "minimum": 0,
+      "x-drift": "W3"
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "$ref": "workflow-template-ref.json"
+      }
+    },
+    "template_readiness": {
+      "$ref": "workflow-template-readiness.json"
+    },
+    "last_sent_at": {
+      "description": "Null until a message has been sent by this workflow.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "message_stats": {
+      "$ref": "workflow-list-message-stats.json"
+    }
+  },
+  "$defs": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "draft"
+      ],
+      "title": "WorkflowStatus"
+    },
+    "list_status": {
+      "type": "string",
+      "enum": [
+        "live",
+        "off",
+        "draft"
+      ],
+      "title": "WorkflowListStatus",
+      "x-drift": "W1"
+    }
+  }
+}

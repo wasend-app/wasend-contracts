@@ -13,6 +13,7 @@ const EXAMPLES = join(import.meta.dirname, '..', 'examples')
 
 const inboxSchemas = loadSchemas().filter(({ domain }) => domain === 'inbox')
 const exampledSchemas = loadSchemas().filter(({ domain }) => domain !== 'common')
+const workflowSchemas = exampledSchemas.filter(({ domain }) => domain === 'workflow')
 
 const casesOf = (domain: string, base: string, kind: 'valid' | 'invalid'): Cases => {
   const path = join(EXAMPLES, domain, `${base}.${kind}.json`)
@@ -80,6 +81,32 @@ describe('examples', () => {
 
     expect([...declared].sort()).toEqual([...listed].sort())
     expect([...new Set(shown)].sort()).toEqual([...listed].sort())
+  })
+
+  it('cover every workflow template readiness state', () => {
+    const readiness = workflowSchemas.find(({ base }) => base === 'workflow-template-readiness')?.schema as { enum: string[] }
+    const shown = Object.values(casesOf('workflow', 'workflow-template-readiness', 'valid'))
+
+    expect([...new Set(shown)].sort()).toEqual([...readiness.enum].sort())
+  })
+
+  it.each(['workflow-violation', 'workflow-refusal'])('cover every code in %s', (base) => {
+    const schema = workflowSchemas.find((contract) => contract.base === base)?.schema as {
+      oneOf: { properties: { code: { const?: string; enum?: string[] } } }[]
+    }
+    const declared = schema.oneOf.flatMap(({ properties }) => properties.code.enum ?? [properties.code.const])
+    const shown = (Object.values(casesOf('workflow', base, 'valid')) as { code: string }[]).map(({ code }) => code)
+
+    expect([...new Set(shown)].sort()).toEqual(declared.sort())
+  })
+
+  it('validates the workflow list shell and reports invalid rows individually', () => {
+    const list = contracts.parseWorkflowList(casesOf('workflow', 'workflow-list', 'valid').unfiltered)
+    const invalid = { ...list.data.items[0], template_readiness: 'unknown' }
+    const page = contracts.parseWorkflowListPageItems({ ...list.data, items: [list.data.items[0], invalid] })
+
+    expect(page.items).toEqual(list.data.items)
+    expect(page.invalid.map(({ index, error }) => [index, error.path])).toEqual([[1, '/template_readiness']])
   })
 
   it('cover every socket frame and inbox event type', () => {

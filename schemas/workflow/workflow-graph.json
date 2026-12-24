@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-graph.json",
+  "title": "WorkflowGraph",
+  "x-producer": "wasend-api",
+  "description": "Graph returned in workflow details, library previews and run history. Semantic checks are owned by the workflow graph contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trigger_type",
+    "entry_rule",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "trigger_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null until a trigger has been chosen on a draft.",
+      "x-drift": "W9"
+    },
+    "entry_rule": {
+      "$ref": "#/$defs/graph_entry_rule",
+      "x-drift": "W9"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    }
+  },
+  "$defs": {
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "minutes",
+            "hours",
+            "days",
+            "weeks"
+          ]
+        }
+      },
+      "title": "WorkflowDuration",
+      "x-drift": "W4"
+    },
+    "entry_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "period"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "no_reentry",
+            "allow_reentry",
+            "after_time"
+          ]
+        },
+        "period": {
+          "description": "Null when the mode has no cooldown or a draft has no configured period yet.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/duration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "WorkflowEntryRule"
+    },
+    "graph_entry_rule": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/draft_entry_rule"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null until a rule has been set on a draft. An empty object or a rule with no period key can occur on a draft."
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "type_version",
+        "data",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "type": {
+          "type": "string"
+        },
+        "type_version": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Node data is a JSON object, including {} when empty. wasend-api/contracts/workflows/spec.md and cases.json govern its fields for each node type and type_version.",
+          "x-drift": "W10"
+        },
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "title": "WorkflowNodePosition"
+        }
+      },
+      "title": "WorkflowNode"
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "target",
+        "branch"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "source": {
+          "$ref": "../common/id.json"
+        },
+        "target": {
+          "$ref": "../common/id.json"
+        },
+        "branch": {
+          "type": "string",
+          "description": "Output port key of the source node. The single output port is default."
+        }
+      },
+      "title": "WorkflowEdge"
+    },
+    "draft_entry_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "no_reentry",
+            "allow_reentry",
+            "after_time"
+          ]
+        },
+        "period": {
+          "description": "Null when the mode has no cooldown or a draft has no configured period yet.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/duration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "WorkflowDraftEntryRule",
+      "description": "The mode and period can be absent in an incomplete draft.",
+      "x-drift": "W9"
+    }
+  }
+}

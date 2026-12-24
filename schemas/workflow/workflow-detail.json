@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-detail.json",
+  "title": "WorkflowDetail",
+  "x-producer": "wasend-api",
+  "description": "Data returned by show, create, update, publish, activate and deactivate. An existing draft takes precedence for the working graph and template readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "status",
+    "list_status",
+    "trigger_type",
+    "message_node_count",
+    "message_node_without_template_count",
+    "templates",
+    "template_readiness",
+    "last_sent_at",
+    "published_version",
+    "updated_at",
+    "entry_rule",
+    "has_unpublished_draft",
+    "message_stats",
+    "marketing",
+    "orders",
+    "graph",
+    "violations"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "workflow-list-item.json#/$defs/status"
+    },
+    "list_status": {
+      "$ref": "workflow-list-item.json#/$defs/list_status"
+    },
+    "trigger_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null until a trigger has been chosen on a draft.",
+      "x-drift": "W9"
+    },
+    "message_node_count": {
+      "type": "integer",
+      "minimum": 0,
+      "x-drift": "W3"
+    },
+    "message_node_without_template_count": {
+      "type": "integer",
+      "minimum": 0,
+      "x-drift": "W3"
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "$ref": "workflow-template-ref.json"
+      }
+    },
+    "template_readiness": {
+      "$ref": "workflow-template-readiness.json"
+    },
+    "last_sent_at": {
+      "description": "Null until a message has been sent by this workflow.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "published_version": {
+      "description": "Null until this workflow is first published.",
+      "anyOf": [
+        {
+          "$ref": "workflow-published-version.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "updated_at": {
+      "description": "Null when the stored workflow has no update timestamp.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-drift": "W8"
+    },
+    "entry_rule": {
+      "anyOf": [
+        {
+          "$ref": "workflow-graph.json#/$defs/graph_entry_rule"
+        },
+        {
+          "type": "array",
+          "items": false,
+          "maxItems": 0
+        }
+      ],
+      "description": "Copy of the working graph entry rule. An absent rule is null. An empty PHP array is emitted as [] in this field.",
+      "x-drift": "W7"
+    },
+    "has_unpublished_draft": {
+      "type": "boolean"
+    },
+    "message_stats": {
+      "$ref": "workflow-message-stats.json"
+    },
+    "marketing": {
+      "type": "boolean"
+    },
+    "orders": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Null when the workflow has no marketing template.",
+      "x-drift": "W2"
+    },
+    "graph": {
+      "$ref": "workflow-graph.json"
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "$ref": "workflow-violation.json"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "marketing": {
+        "const": true
+      }
+    },
+    "required": [
+      "marketing"
+    ]
+  },
+  "then": {
+    "properties": {
+      "orders": {
+        "type": "integer"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "orders": {
+        "type": "null"
+      }
+    }
+  }
+}

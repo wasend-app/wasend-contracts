@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-create.json",
+  "title": "WorkflowCreate",
+  "x-producer": "wasend-fe",
+  "description": "POST /v2/workflows request. An included library_handle must exist in the library.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "graph"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "\\S",
+      "description": "Workflow name. The API also checks uniqueness for the shop."
+    },
+    "graph": {
+      "$ref": "#/$defs/draft_graph"
+    },
+    "library_handle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null or omitted when creating without recording a library blueprint.",
+      "x-drift": "W11"
+    }
+  },
+  "$defs": {
+    "draft_graph": {
+      "title": "WorkflowGraphDraft",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trigger_type",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "trigger_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null until a trigger has been chosen on a draft.",
+          "x-drift": "W9"
+        },
+        "entry_rule": {
+          "$ref": "workflow-graph.json#/$defs/graph_entry_rule",
+          "x-drift": "W9",
+          "description": "The current editor may omit the entry rule on a draft."
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "workflow-graph.json#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "workflow-graph.json#/$defs/edge"
+          }
+        }
+      }
+    }
+  }
+}

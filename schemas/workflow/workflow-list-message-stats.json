@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-list-message-stats.json",
+  "title": "WorkflowListMessageStats",
+  "x-producer": "wasend-api",
+  "description": "Message counts for the last 30 days in the workflow list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sent",
+    "failed"
+  ],
+  "properties": {
+    "sent": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

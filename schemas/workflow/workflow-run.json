@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-run.json",
+  "title": "WorkflowRun",
+  "x-producer": "wasend-api",
+  "description": "One workflow run as shown in run history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "version",
+    "contact",
+    "trigger",
+    "created_at",
+    "started_at",
+    "finished_at",
+    "last_step",
+    "failure"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "status": {
+      "$ref": "workflow-run.json#/$defs/run_status"
+    },
+    "version": {
+      "description": "Null for older runs with no linked version.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/version"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "contact": {
+      "description": "Null when no contact is linked or the contact is gone.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/contact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trigger": {
+      "$ref": "#/$defs/trigger"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "started_at": {
+      "description": "Null until the run starts or if start time was never recorded.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finished_at": {
+      "description": "Null until a completion, failure or cancellation time is recorded.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_step": {
+      "description": "Null before the run records any step.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/last_step"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failure": {
+      "description": "Null when the producer has no recorded failure, skip, or provider reason for this record.",
+      "anyOf": [
+        {
+          "$ref": "../inbox/delivery-failure.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-drift": "W6"
+    }
+  },
+  "$defs": {
+    "run_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "paused",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "WorkflowRunStatus"
+    },
+    "step_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "scheduled",
+        "paused",
+        "completed",
+        "skipped",
+        "failed",
+        "cancelled"
+      ],
+      "title": "WorkflowStepStatus"
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "title": "WorkflowRunVersion"
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "display_name",
+        "phone_number"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "../common/id.json"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the contact has no recorded name."
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when there is no linked customer name.",
+          "x-drift": "W6"
+        },
+        "phone_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the contact has no phone number. Simulated data may be masked.",
+          "x-drift": "W12"
+        }
+      },
+      "title": "WorkflowRunContact"
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "entity",
+        "entity_id",
+        "entity_name"
+      ],
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null if there is no recorded trigger type. Older runs can carry a legacy event name."
+        },
+        "entity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when no trigger entity can be resolved from the event."
+        },
+        "entity_id": {
+          "description": "Null when the event has no resolved trigger entity identifier.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "x-drift": "W13"
+        },
+        "entity_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when the event has no recorded trigger entity name.",
+          "x-drift": "W6"
+        }
+      },
+      "title": "WorkflowRunTrigger"
+    },
+    "last_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "node_type",
+        "status"
+      ],
+      "properties": {
+        "node_id": {
+          "$ref": "../common/id.json"
+        },
+        "node_type": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "workflow-run.json#/$defs/step_status"
+        }
+      },
+      "title": "WorkflowRunLastStep"
+    }
+  }
+}

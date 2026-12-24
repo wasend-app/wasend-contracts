@@ -1,0 +1,693 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-definition.json",
+  "title": "WorkflowDefinition",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v2/workflows/definition. The workflow graph spec owns the catalog, constraint semantics and actual node definitions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_types",
+    "triggers",
+    "limits",
+    "entry_rule"
+  ],
+  "properties": {
+    "node_types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node_type"
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trigger"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_nodes_per_workflow",
+        "max_parallel_branches",
+        "max_steps_per_run",
+        "max_concurrent_runs"
+      ],
+      "properties": {
+        "max_nodes_per_workflow": {
+          "$ref": "#/$defs/limit"
+        },
+        "max_parallel_branches": {
+          "$ref": "#/$defs/limit"
+        },
+        "max_steps_per_run": {
+          "$ref": "#/$defs/limit"
+        },
+        "max_concurrent_runs": {
+          "$ref": "#/$defs/limit"
+        }
+      }
+    },
+    "entry_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modes",
+        "period"
+      ],
+      "properties": {
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "no_reentry",
+              "allow_reentry",
+              "after_time"
+            ]
+          }
+        },
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "duration",
+              "x-drift": "W17"
+            },
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            },
+            "max_total": {
+              "$ref": "workflow-graph.json#/$defs/duration"
+            }
+          },
+          "title": "WorkflowEntryPeriodDefinition",
+          "x-drift": "W18"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "title": "WorkflowFieldDefinition",
+      "type": "object",
+      "discriminator": {
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "string",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "reserved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unique": {
+              "type": "boolean"
+            }
+          },
+          "title": "WorkflowStringFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "integer",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            }
+          },
+          "title": "WorkflowIntegerFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "number",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "precision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "title": "WorkflowNumberFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "boolean",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "title": "WorkflowBooleanFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required",
+            "options"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "enum",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "default": {
+              "type": "string"
+            }
+          },
+          "title": "WorkflowEnumFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "duration",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            },
+            "max_total": {
+              "$ref": "workflow-graph.json#/$defs/duration"
+            }
+          },
+          "title": "WorkflowDurationFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required",
+            "items"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "list",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "min_items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sum": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "of",
+                "equals"
+              ],
+              "properties": {
+                "of": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "equals": {
+                  "type": "number"
+                }
+              }
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/field"
+              }
+            }
+          },
+          "title": "WorkflowListFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required",
+            "discriminator",
+            "variants"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "variant",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "discriminator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/variant"
+              }
+            }
+          },
+          "title": "WorkflowVariantFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "template_ref",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "title": "WorkflowTemplateRefFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "binding",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "default": {
+              "type": "object",
+              "additionalProperties": false,
+              "maxProperties": 0
+            }
+          },
+          "title": "WorkflowBindingFieldDefinition",
+          "x-drift": "W18"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "kind",
+            "required"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "condition_group",
+              "x-drift": "W17"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "min_items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "value_source": {
+              "const": "trigger_fields"
+            }
+          },
+          "title": "WorkflowConditionGroupFieldDefinition",
+          "x-drift": "W18"
+        }
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "fields"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class": {
+          "type": "string",
+          "enum": [
+            "template",
+            "non_template"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      },
+      "title": "WorkflowVariantDefinition",
+      "x-drift": "W18"
+    },
+    "node_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "type_version",
+        "category",
+        "icon",
+        "fields",
+        "outputs",
+        "ports"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "trigger",
+            "action",
+            "logic",
+            "delay",
+            "exit"
+          ]
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "x-drift": "W15"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "kind"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "string",
+                  "integer",
+                  "number",
+                  "boolean",
+                  "enum",
+                  "duration",
+                  "list",
+                  "variant",
+                  "template_ref",
+                  "binding",
+                  "condition_group"
+                ],
+                "x-drift": "W17"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "title": "WorkflowOutputDefinition",
+            "x-drift": "W18"
+          }
+        },
+        "ports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "in",
+            "out"
+          ],
+          "properties": {
+            "in": {
+              "type": "boolean"
+            },
+            "out": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "from"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "field",
+                        "key"
+                      ],
+                      "properties": {
+                        "field": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "key": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "title": "WorkflowNodeTypeDefinition"
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trigger_type",
+        "entities",
+        "condition_fields",
+        "default_entry_rule",
+        "default_period"
+      ],
+      "properties": {
+        "trigger_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "condition_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "default_entry_rule": {
+          "$ref": "workflow-graph.json#/$defs/entry_rule"
+        },
+        "default_period": {
+          "$ref": "workflow-graph.json#/$defs/duration"
+        }
+      },
+      "title": "WorkflowTriggerDefinition"
+    },
+    "limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "runtime_only"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runtime_only": {
+          "type": "boolean"
+        }
+      },
+      "title": "WorkflowLimitDefinition"
+    }
+  }
+}

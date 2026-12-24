@@ -1,0 +1,164 @@
+{
+  "catalog": [
+    {
+      "handle": "checkout_abandoned",
+      "version": 1,
+      "name": "Checkout Abandoned",
+      "trigger": "checkout_abandoned",
+      "description": "Recover lost sales by reminding customers about items left in their cart.",
+      "group": "popular",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "checkout_abandoned"
+      ]
+    },
+    {
+      "handle": "order_paid",
+      "version": 1,
+      "name": "Order Paid",
+      "trigger": "order_paid",
+      "description": "Confirm successful payment and share order details with customers right away.",
+      "group": "popular",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "order_paid"
+      ]
+    },
+    {
+      "handle": "order_fulfilled",
+      "version": 1,
+      "name": "Order Shipped",
+      "trigger": "order_fulfilled",
+      "description": "Notify customers when their order is on the way, with tracking link and estimated delivery date.",
+      "group": "popular",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "order_fulfilled"
+      ]
+    },
+    {
+      "handle": "order_confirm_cod",
+      "version": 1,
+      "name": "Order COD Confirmation",
+      "trigger": "order_created",
+      "description": "Verify cash-on-delivery orders with a quick reply button to reduce fake orders and failed deliveries.",
+      "group": "other",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "order_confirm_cod"
+      ]
+    },
+    {
+      "handle": "refund_created",
+      "version": 1,
+      "name": "Order Refund",
+      "trigger": "refund_created",
+      "description": "Keep customers informed when their refund is processed and rebuild trust after a bad experience.",
+      "group": "other",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "refund_created"
+      ]
+    },
+    {
+      "handle": "order_cancelled",
+      "version": 1,
+      "name": "Order Cancelled",
+      "trigger": "order_cancelled",
+      "description": "Inform customers when an order is cancelled and offer alternatives to win them back.",
+      "group": "other",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "order_cancelled"
+      ]
+    },
+    {
+      "handle": "review_request_after_purchase",
+      "version": 1,
+      "name": "Review Request After Purchase",
+      "trigger": "order_fulfilled",
+      "description": "Automatically ask customers to leave a review after their order has been shipped.",
+      "group": "other",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "review_request_after_purchase"
+      ]
+    },
+    {
+      "handle": "welcome_new_customer",
+      "version": 1,
+      "name": "Welcome New Customer",
+      "trigger": "customer_created",
+      "description": "Greet a customer the moment they join and point them at the storefront.",
+      "group": "other",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "welcome_new_customer"
+      ]
+    }
+  ]
+}

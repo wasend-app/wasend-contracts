@@ -1,0 +1,12 @@
+{
+  "numeric_id": {
+    "id": 123,
+    "name": "draft_tpl",
+    "status": "APPROVED"
+  },
+  "unknown_status": {
+    "id": "template-id",
+    "name": "draft_tpl",
+    "status": "new_status"
+  }
+}

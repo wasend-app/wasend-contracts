@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-published-version.json",
+  "title": "WorkflowPublishedVersion",
+  "x-producer": "wasend-api",
+  "description": "Current published version summary on a workflow detail.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "number",
+    "published_at"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "published_at": {
+      "description": "Null when the stored version has no publication time.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-drift": "W8"
+    }
+  }
+}

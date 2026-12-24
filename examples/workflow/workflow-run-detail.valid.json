@@ -1,0 +1,149 @@
+{
+  "failed": {
+    "id": "run-id",
+    "status": "failed",
+    "version": {
+      "id": "published-version-id",
+      "number": 1
+    },
+    "contact": {
+      "id": "contact-id",
+      "name": "Ann",
+      "display_name": "Ann Nguyen",
+      "phone_number": "84900000002"
+    },
+    "trigger": {
+      "type": "order_created",
+      "entity": "order",
+      "entity_id": "1001",
+      "entity_name": "#1001"
+    },
+    "created_at": "2026-01-02T10:00:00.000000Z",
+    "started_at": "2026-01-02T10:00:01.000000Z",
+    "finished_at": "2026-01-02T10:00:05.000000Z",
+    "last_step": {
+      "node_id": "send",
+      "node_type": "send",
+      "status": "failed"
+    },
+    "failure": {
+      "code": "WS53",
+      "reason": "Step timed out",
+      "message": "This step did not finish in time and was stopped",
+      "detail": null
+    },
+    "steps": [
+      {
+        "id": "step-id-1",
+        "node_id": "trigger",
+        "node_type": "trigger",
+        "status": "completed",
+        "attempt": 1,
+        "scheduled_at": null,
+        "started_at": "2026-01-02T10:00:01.000000Z",
+        "finished_at": "2026-01-02T10:00:02.000000Z",
+        "provider_code": null,
+        "failure": null,
+        "message": null
+      },
+      {
+        "id": "step-id-2",
+        "node_id": "send",
+        "node_type": "send",
+        "status": "failed",
+        "attempt": 2,
+        "scheduled_at": "2026-01-02T10:00:03.000000Z",
+        "started_at": "2026-01-02T10:00:04.000000Z",
+        "finished_at": "2026-01-02T10:00:05.000000Z",
+        "provider_code": "WS34",
+        "failure": {
+          "code": "WS34",
+          "reason": "WhatsApp account unavailable",
+          "message": "The WhatsApp account cannot send messages right now. Reconnect it or check it in WhatsApp Manager",
+          "detail": null
+        },
+        "message": {
+          "id": "message-id",
+          "status": "failed"
+        }
+      }
+    ],
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    }
+  },
+  "legacy": {
+    "id": "run-id",
+    "status": "cancelled",
+    "version": null,
+    "contact": null,
+    "trigger": {
+      "type": "order_created",
+      "entity": "order",
+      "entity_id": "1001",
+      "entity_name": "#1001"
+    },
+    "created_at": "2026-01-02T10:00:00.000000Z",
+    "started_at": null,
+    "finished_at": null,
+    "last_step": null,
+    "failure": null,
+    "steps": [],
+    "graph": null
+  }
+}

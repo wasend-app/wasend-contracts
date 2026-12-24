@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-blueprint.json",
+  "title": "WorkflowBlueprint",
+  "x-producer": "wasend-api",
+  "description": "Library blueprint metadata from the list or preview.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handle",
+    "version",
+    "name",
+    "trigger",
+    "description",
+    "group",
+    "languages",
+    "template_keys"
+  ],
+  "properties": {
+    "handle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "x-drift": "W15"
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "x-drift": "W15"
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "popular",
+        "other"
+      ],
+      "description": "Library grouping. Other is the general group for blueprints outside popular."
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "template_keys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

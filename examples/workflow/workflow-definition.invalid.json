@@ -1,0 +1,265 @@
+{
+  "missing_ports": {
+    "node_types": [
+      {
+        "type": "trigger",
+        "type_version": 1,
+        "category": "trigger",
+        "icon": "bolt",
+        "fields": [
+          {
+            "key": "filter",
+            "kind": "condition_group",
+            "required": false,
+            "value_source": "trigger_fields"
+          }
+        ],
+        "outputs": []
+      }
+    ],
+    "triggers": [
+      {
+        "trigger_type": "order_created",
+        "entities": [
+          "customer",
+          "order"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "order.cod_order",
+          "order.discount_applied",
+          "order.total_price",
+          "order.total_discounts",
+          "order.items_count",
+          "order.payment_gateway_names",
+          "order.tags",
+          "order.line_items.*",
+          "order.shipping_address.*"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "order_paid",
+        "entities": [
+          "customer",
+          "order"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "order.cod_order",
+          "order.discount_applied",
+          "order.total_price",
+          "order.total_discounts",
+          "order.items_count",
+          "order.payment_gateway_names",
+          "order.tags",
+          "order.line_items.*",
+          "order.shipping_address.*"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "order_fulfilled",
+        "entities": [
+          "customer",
+          "order",
+          "fulfillment"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "order.cod_order",
+          "order.discount_applied",
+          "order.total_price",
+          "order.total_discounts",
+          "order.items_count",
+          "order.payment_gateway_names",
+          "order.tags",
+          "order.line_items.*",
+          "order.shipping_address.*",
+          "fulfillment.*"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "order_delivered",
+        "entities": [
+          "customer",
+          "order",
+          "fulfillment_event"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "order.cod_order",
+          "order.discount_applied",
+          "order.total_price",
+          "order.total_discounts",
+          "order.items_count",
+          "order.payment_gateway_names",
+          "order.tags",
+          "order.line_items.*",
+          "order.shipping_address.*"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "order_cancelled",
+        "entities": [
+          "customer",
+          "order"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "order.cod_order",
+          "order.discount_applied",
+          "order.total_price",
+          "order.total_discounts",
+          "order.items_count",
+          "order.payment_gateway_names",
+          "order.tags",
+          "order.line_items.*",
+          "order.shipping_address.*",
+          "order.cancel_reason"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "refund_created",
+        "entities": [
+          "customer",
+          "order",
+          "refund"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "order.cod_order",
+          "order.discount_applied",
+          "order.total_price",
+          "order.total_discounts",
+          "order.items_count",
+          "order.payment_gateway_names",
+          "order.tags",
+          "order.line_items.*",
+          "order.shipping_address.*",
+          "refund.*",
+          "refund.refund_line_items.*"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "customer_created",
+        "entities": [
+          "customer"
+        ],
+        "condition_fields": [
+          "customer.*"
+        ],
+        "default_entry_rule": {
+          "mode": "allow_reentry",
+          "period": null
+        },
+        "default_period": {
+          "value": 7,
+          "unit": "days"
+        }
+      },
+      {
+        "trigger_type": "checkout_abandoned",
+        "entities": [
+          "customer",
+          "checkout"
+        ],
+        "condition_fields": [
+          "customer.*",
+          "checkout.*",
+          "checkout.line_items.*"
+        ],
+        "default_entry_rule": {
+          "mode": "after_time",
+          "period": {
+            "value": 30,
+            "unit": "days"
+          }
+        },
+        "default_period": {
+          "value": 30,
+          "unit": "days"
+        }
+      }
+    ],
+    "limits": {
+      "max_nodes_per_workflow": {
+        "value": 50,
+        "runtime_only": false
+      },
+      "max_parallel_branches": {
+        "value": 10,
+        "runtime_only": true
+      },
+      "max_steps_per_run": {
+        "value": 200,
+        "runtime_only": true
+      },
+      "max_concurrent_runs": {
+        "value": 100,
+        "runtime_only": true
+      }
+    },
+    "entry_rule": {
+      "modes": [
+        "no_reentry",
+        "allow_reentry",
+        "after_time"
+      ],
+      "period": {
+        "kind": "duration",
+        "min": 1,
+        "max_total": {
+          "value": 365,
+          "unit": "days"
+        }
+      }
+    }
+  }
+}

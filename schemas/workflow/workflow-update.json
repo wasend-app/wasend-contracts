@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-update.json",
+  "title": "WorkflowUpdate",
+  "x-producer": "wasend-fe",
+  "description": "PUT /v2/workflows/{id} request to replace the workflow name and working graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "graph"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "\\S",
+      "description": "Workflow name. The API also checks uniqueness for the shop."
+    },
+    "graph": {
+      "$ref": "workflow-create.json#/$defs/draft_graph"
+    }
+  }
+}

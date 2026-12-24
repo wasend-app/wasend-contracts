@@ -1,0 +1,11 @@
+{
+  "duplicate_name": {
+    "message": "The name has already been taken.",
+    "errors": {
+      "name": [
+        "The name has already been taken."
+      ]
+    },
+    "trace_id": "trace-id"
+  }
+}

@@ -1,0 +1,1228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-violation.json",
+  "title": "Violation",
+  "x-producer": "wasend-api",
+  "description": "Semantic graph diagnostic. Codes select the exact keys in params, which is {} when there are no parameters.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "code"
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^(graph|trigger_type|entry_rule(\\..+)?|nodes\\..+|edges\\..+)$"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "binding_unfilled"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "slots"
+          ],
+          "properties": {
+            "slots": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowBindingUnfilledViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "branch_duplicate"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch"
+          ],
+          "properties": {
+            "branch": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowBranchDuplicateViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "branch_missing"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch"
+          ],
+          "properties": {
+            "branch": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowBranchMissingViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "branch_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch",
+            "options"
+          ],
+          "properties": {
+            "branch": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowBranchUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "condition_field_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "trigger_type"
+          ],
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "trigger_type": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowConditionFieldUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "condition_rule_invalid"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "index"
+          ],
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowConditionRuleInvalidViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "edge_endpoint_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "endpoint",
+            "id"
+          ],
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "enum": [
+                "source",
+                "target"
+              ]
+            },
+            "id": {
+              "$ref": "../common/id.json"
+            }
+          }
+        }
+      },
+      "title": "WorkflowEdgeEndpointUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "edge_id_duplicate"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowEdgeIdDuplicateViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "edge_into_trigger"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowEdgeIntoTriggerViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "exit_missing"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowExitMissingViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "exit_multiple"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowExitMultipleViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_above_max"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max",
+            "actual"
+          ],
+          "properties": {
+            "max": {
+              "type": "number"
+            },
+            "actual": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldAboveMaxViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_above_max_total"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max",
+            "unit",
+            "actual"
+          ],
+          "properties": {
+            "max": {
+              "type": "number"
+            },
+            "unit": {
+              "const": "minutes",
+              "x-drift": "W4"
+            },
+            "actual": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldAboveMaxTotalViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_below_min"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "actual"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "actual": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldBelowMinViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_invalid_precision"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "precision",
+            "actual"
+          ],
+          "properties": {
+            "precision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "actual": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldInvalidPrecisionViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_invalid_type"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "expected",
+            "actual"
+          ],
+          "properties": {
+            "expected": {
+              "type": "string"
+            },
+            "actual": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldInvalidTypeViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_option_invalid"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actual",
+            "options"
+          ],
+          "properties": {
+            "actual": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldOptionInvalidViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_required"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowFieldRequiredViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowFieldUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_value_duplicate"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldValueDuplicateViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "field_value_reserved"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actual",
+            "reserved"
+          ],
+          "properties": {
+            "actual": {
+              "type": "string"
+            },
+            "reserved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowFieldValueReservedViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "graph_cycle"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.json"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowGraphCycleViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "list_sum_mismatch"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "of",
+            "equals",
+            "actual"
+          ],
+          "properties": {
+            "of": {
+              "type": "string"
+            },
+            "equals": {
+              "type": "number"
+            },
+            "actual": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "title": "WorkflowListSumMismatchViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "list_too_long"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max",
+            "actual"
+          ],
+          "properties": {
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "actual": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowListTooLongViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "list_too_short"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "actual"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "actual": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowListTooShortViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "no_action"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowNoActionViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "node_fan_out"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowNodeFanOutViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "node_id_duplicate"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowNodeIdDuplicateViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "node_limit_exceeded"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "limit",
+            "actual"
+          ],
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "actual": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowNodeLimitExceededViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "node_type_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actual"
+          ],
+          "properties": {
+            "actual": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowNodeTypeUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "node_type_version_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "actual"
+          ],
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "actual": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "title": "WorkflowNodeTypeVersionUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "node_unreachable"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowNodeUnreachableViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "template_not_found"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actual"
+          ],
+          "properties": {
+            "actual": {
+              "$ref": "../common/id.json"
+            }
+          }
+        }
+      },
+      "title": "WorkflowTemplateNotFoundViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "template_ref_invalid"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowTemplateRefInvalidViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "trigger_missing"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "maxProperties": 0
+        }
+      },
+      "title": "WorkflowTriggerMissingViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "trigger_multiple"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "title": "WorkflowTriggerMultipleViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "trigger_type_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actual"
+          ],
+          "properties": {
+            "actual": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "WorkflowTriggerTypeUnknownViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "variant_type_missing"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "options"
+          ],
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowVariantTypeMissingViolation"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "code",
+        "params"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "code": {
+          "const": "variant_type_unknown"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actual",
+            "options"
+          ],
+          "properties": {
+            "actual": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowVariantTypeUnknownViolation"
+    }
+  ]
+}
