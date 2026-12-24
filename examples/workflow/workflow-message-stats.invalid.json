@@ -1,0 +1,9 @@
+{
+  "percentage_string": {
+    "sent": 0,
+    "delivered": 0,
+    "read": 0,
+    "failed": 0,
+    "delivery_rate": "0%"
+  }
+}

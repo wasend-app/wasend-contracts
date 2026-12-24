@@ -1,6 +1,6 @@
 # @wasend/contracts
 
-Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known drift: `docs/inbox-drift.md`.
+Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Inbox drift is in [docs/inbox-drift.md](docs/inbox-drift.md).
 
 ```ts
 import { parseConversationPage, type Conversation } from '@wasend/contracts'
@@ -16,7 +16,7 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 - Envelopes: `common/envelope.json` holds `event` (`type, shop_id, phone_number_id, occurred_at`), `frame` (`type, seq, occurred_at`) and `journalFrame` (`frame` plus `delivery`, for every frame that carries a journal entry; see `docs/adr/0004-frame-delivery-and-push-payload.md`). A variant composes it with `allOf`, narrows `type` to a const and closes with `unevaluatedProperties: false`. Events, frames and `message` are discriminated by `type`; `kind` only names a timeline entity.
 - Times: `common/timestamp.json`, UTC ending in `Z`.
 - Pages: `parse<Page>Items(value)` (`parseConversationPageItems`, `parseTimelinePageItems`) checks the page shell, validates each item alone and returns `{ ...page, items, invalid: [{ index, error }] }`; report `invalid` to telemetry. `parse<Page>` stays the strict whole-page check for producers and tests.
-- Examples: `examples/inbox/<schema>.valid.json` and `.invalid.json` map a case name to a value. They are shipped (`@wasend/contracts/examples/inbox/<schema>.valid.json`); consumers and producers run them through their own code in contract tests. `test/examples.test.ts` checks them against the schemas and that every message type, activity type, frame and event is covered.
+- Examples: `examples/<domain>/<schema>.valid.json` and `.invalid.json` map a case name to a value. They are shipped (`@wasend/contracts/examples/inbox/<schema>.valid.json`); consumers and producers run them through their own code in contract tests. `test/examples.test.ts` checks them against the schemas and that every message type, activity type, frame and event is covered.
 
 ## Add or change a schema
 

@@ -1,0 +1,94 @@
+{
+  "missing_steps": {
+    "id": "run-id",
+    "status": "failed",
+    "version": {
+      "id": "published-version-id",
+      "number": 1
+    },
+    "contact": {
+      "id": "contact-id",
+      "name": "Ann",
+      "display_name": "Ann Nguyen",
+      "phone_number": "84900000002"
+    },
+    "trigger": {
+      "type": "order_created",
+      "entity": "order",
+      "entity_id": "1001",
+      "entity_name": "#1001"
+    },
+    "created_at": "2026-01-02T10:00:00.000000Z",
+    "started_at": "2026-01-02T10:00:01.000000Z",
+    "finished_at": "2026-01-02T10:00:05.000000Z",
+    "last_step": {
+      "node_id": "send",
+      "node_type": "send",
+      "status": "failed"
+    },
+    "failure": {
+      "code": "WS53",
+      "reason": "Step timed out",
+      "message": "This step did not finish in time and was stopped",
+      "detail": null
+    },
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    }
+  }
+}

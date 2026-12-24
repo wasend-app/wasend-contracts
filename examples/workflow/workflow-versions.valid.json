@@ -1,0 +1,26 @@
+{
+  "with_draft": {
+    "items": [
+      {
+        "id": "draft-version-id",
+        "number": 2,
+        "published_at": null,
+        "is_current": false,
+        "created_at": "2026-01-10T12:00:00.000000Z"
+      },
+      {
+        "id": "published-version-id",
+        "number": 1,
+        "published_at": "2026-01-10T12:00:00.000000Z",
+        "is_current": true,
+        "created_at": "2026-01-10T12:00:00.000000Z"
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 20,
+      "total": 2,
+      "last_page": 1
+    }
+  }
+}

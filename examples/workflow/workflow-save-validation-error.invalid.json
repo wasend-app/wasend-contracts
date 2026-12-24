@@ -1,0 +1,7 @@
+{
+  "no_field_error": {
+    "message": "The name has already been taken.",
+    "errors": {},
+    "trace_id": "trace-id"
+  }
+}

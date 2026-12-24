@@ -1,0 +1,60 @@
+{
+  "unfiltered": {
+    "sort": "status",
+    "filter": {},
+    "items": [
+      {
+        "id": "workflow-id",
+        "name": "Order follow-up",
+        "status": "active",
+        "list_status": "live",
+        "trigger_type": "order_created",
+        "message_node_count": 0,
+        "message_node_without_template_count": 0,
+        "templates": [],
+        "message_stats": {
+          "sent": 0,
+          "failed": 0
+        },
+        "last_sent_at": null,
+        "template_readiness": "no_template"
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 20,
+      "total": 1,
+      "last_page": 1
+    }
+  },
+  "filtered": {
+    "sort": "status",
+    "filter": {
+      "status": "live"
+    },
+    "items": [
+      {
+        "id": "workflow-id",
+        "name": "Order follow-up",
+        "status": "active",
+        "list_status": "live",
+        "trigger_type": "order_created",
+        "message_node_count": 0,
+        "message_node_without_template_count": 0,
+        "templates": [],
+        "message_stats": {
+          "sent": 0,
+          "failed": 0
+        },
+        "last_sent_at": null,
+        "template_readiness": "no_template"
+      }
+    ],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 20,
+      "total": 1,
+      "last_page": 1
+    }
+  }
+}

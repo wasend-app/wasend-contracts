@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-library.json",
+  "title": "WorkflowLibrary",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v2/library/workflows, an unpaginated list of blueprints.",
+  "type": "array",
+  "items": {
+    "$ref": "workflow-blueprint.json"
+  }
+}
