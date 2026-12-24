@@ -512,8 +512,7 @@
       ],
       "properties": {
         "type": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/node_type_id"
         },
         "type_version": {
           "type": "integer",
@@ -647,19 +646,18 @@
       ],
       "properties": {
         "trigger_type": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/trigger_type"
         },
         "entities": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/entity"
           }
         },
         "condition_fields": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/condition_field"
           }
         },
         "default_entry_rule": {
@@ -688,6 +686,61 @@
         }
       },
       "title": "WorkflowLimitDefinition"
+    },
+    "trigger_type": {
+      "title": "WorkflowTriggerType",
+      "type": "string",
+      "enum": [
+        "order_created",
+        "order_paid",
+        "order_fulfilled",
+        "order_delivered",
+        "fulfillment_event_created",
+        "order_cancelled",
+        "refund_created",
+        "customer_created",
+        "checkout_abandoned"
+      ]
+    },
+    "trigger_group": {
+      "title": "WorkflowTriggerGroup",
+      "type": "string",
+      "enum": [
+        "order_related",
+        "customer_behavior",
+        "inventory_product",
+        "time_based"
+      ]
+    },
+    "entity": {
+      "title": "WorkflowEntity",
+      "type": "string",
+      "enum": [
+        "customer",
+        "order",
+        "checkout",
+        "fulfillment",
+        "fulfillment_event",
+        "refund"
+      ]
+    },
+    "node_type_id": {
+      "title": "WorkflowNodeType",
+      "type": "string",
+      "enum": [
+        "trigger",
+        "condition",
+        "send_whatsapp",
+        "delay",
+        "random_cohort",
+        "exit"
+      ]
+    },
+    "condition_field": {
+      "title": "WorkflowConditionField",
+      "type": "string",
+      "pattern": "^(customer|order|checkout|fulfillment|fulfillment_event|refund)(\\.[a-z_]+)*\\.(\\*|[a-z_]+)$",
+      "description": "An entity of the trigger followed by a field path, or `*` for every field under that path."
     }
   }
 }

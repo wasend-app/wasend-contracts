@@ -201,11 +201,15 @@
           "description": "Null if there is no recorded trigger type. Older runs can carry a legacy event name."
         },
         "entity": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Null when no trigger entity can be resolved from the event."
+          "description": "Null when no trigger entity can be resolved from the event.",
+          "anyOf": [
+            {
+              "$ref": "workflow-definition.json#/$defs/entity"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "entity_id": {
           "description": "Null when the event has no resolved trigger entity identifier.",
@@ -243,7 +247,7 @@
           "$ref": "../common/id.json"
         },
         "node_type": {
-          "type": "string"
+          "$ref": "workflow-definition.json#/$defs/node_type_id"
         },
         "status": {
           "$ref": "workflow-run.json#/$defs/step_status"

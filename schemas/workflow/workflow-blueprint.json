@@ -31,8 +31,7 @@
       "x-drift": "W15"
     },
     "trigger": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "workflow-definition.json#/$defs/trigger_type"
     },
     "description": {
       "type": "string",

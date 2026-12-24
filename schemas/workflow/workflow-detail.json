@@ -42,11 +42,15 @@
       "$ref": "workflow-list-item.json#/$defs/list_status"
     },
     "trigger_type": {
-      "type": [
-        "string",
-        "null"
-      ],
       "description": "Null until a trigger has been chosen on a draft.",
+      "anyOf": [
+        {
+          "$ref": "workflow-definition.json#/$defs/trigger_type"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-drift": "W9"
     },
     "message_node_count": {

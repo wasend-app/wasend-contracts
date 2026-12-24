@@ -2,7 +2,7 @@
   "numeric_provider_code": {
     "id": "step-id-2",
     "node_id": "send",
-    "node_type": "send",
+    "node_type": "send_whatsapp",
     "status": "failed",
     "attempt": 2,
     "scheduled_at": "2026-01-02T10:00:03.000000Z",

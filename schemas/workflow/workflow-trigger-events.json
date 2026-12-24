@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-trigger-events.json",
+  "title": "WorkflowTriggerEvents",
+  "x-producer": "wasend-api",
+  "description": "The triggers a merchant can pick, by group. Groups without an available trigger are left out.",
+  "type": "object",
+  "propertyNames": {
+    "$ref": "workflow-definition.json#/$defs/trigger_group"
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/group"
+  },
+  "$defs": {
+    "group": {
+      "title": "WorkflowTriggerEventGroup",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "events"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "events": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "workflow-definition.json#/$defs/trigger_type"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      }
+    },
+    "event": {
+      "title": "WorkflowTriggerEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "description",
+        "entities"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "workflow-definition.json#/$defs/entity"
+          }
+        }
+      }
+    }
+  }
+}

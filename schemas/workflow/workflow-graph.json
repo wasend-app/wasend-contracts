@@ -14,11 +14,15 @@
   ],
   "properties": {
     "trigger_type": {
-      "type": [
-        "string",
-        "null"
-      ],
       "description": "Null until a trigger has been chosen on a draft.",
+      "anyOf": [
+        {
+          "$ref": "workflow-definition.json#/$defs/trigger_type"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "x-drift": "W9"
     },
     "entry_rule": {
@@ -119,7 +123,7 @@
           "$ref": "../common/id.json"
         },
         "type": {
-          "type": "string"
+          "$ref": "workflow-definition.json#/$defs/node_type_id"
         },
         "type_version": {
           "type": "integer",

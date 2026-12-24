@@ -226,4 +226,11 @@ describe('schemas', () => {
         }
       })
   })
+
+  it('start every workflow condition field with a trigger entity', () => {
+    const definitions = (schemas.find(({ base }) => base === 'workflow-definition')?.schema as { $defs: Record<string, Node> }).$defs
+    const prefixes = /^\^\(([^)]+)\)/.exec(definitions.condition_field.pattern as string)?.[1].split('|')
+
+    expect(prefixes).toEqual(definitions.entity.enum)
+  })
 })

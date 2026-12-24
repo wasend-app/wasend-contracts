@@ -113,5 +113,121 @@
         "branch": "default"
       }
     ]
+  },
+  "unknown trigger type": {
+    "trigger_type": "order_shipped",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "trigger",
+        "type_version": 1,
+        "data": {},
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "wait",
+        "type": "delay",
+        "type_version": 1,
+        "data": {
+          "delay": {
+            "value": 1,
+            "unit": "hours"
+          }
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "exit",
+        "type": "exit",
+        "type_version": 1,
+        "data": {},
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "wait",
+        "branch": "default"
+      },
+      {
+        "id": "e2",
+        "source": "wait",
+        "target": "exit",
+        "branch": "default"
+      }
+    ]
+  },
+  "unknown node type": {
+    "trigger_type": "order_created",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "webhook",
+        "type_version": 1,
+        "data": {},
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "wait",
+        "type": "delay",
+        "type_version": 1,
+        "data": {
+          "delay": {
+            "value": 1,
+            "unit": "hours"
+          }
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "exit",
+        "type": "exit",
+        "type_version": 1,
+        "data": {},
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "trigger",
+        "target": "wait",
+        "branch": "default"
+      },
+      {
+        "id": "e2",
+        "source": "wait",
+        "target": "exit",
+        "branch": "default"
+      }
+    ]
   }
 }
