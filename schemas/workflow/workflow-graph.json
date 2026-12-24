@@ -122,7 +122,8 @@
           "type": "string"
         },
         "type_version": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 1
         },
         "data": {
           "type": "object",

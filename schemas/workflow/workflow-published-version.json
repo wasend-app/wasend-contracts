@@ -20,16 +20,8 @@
       "minimum": 1
     },
     "published_at": {
-      "description": "Null when the stored version has no publication time.",
-      "anyOf": [
-        {
-          "$ref": "../common/timestamp.json"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "x-drift": "W8"
+      "$ref": "../common/timestamp.json",
+      "description": "A published version always has its publication time."
     }
   }
 }

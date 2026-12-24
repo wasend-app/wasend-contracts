@@ -91,16 +91,7 @@
       ]
     },
     "updated_at": {
-      "description": "Null when the stored workflow has no update timestamp.",
-      "anyOf": [
-        {
-          "$ref": "../common/timestamp.json"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "x-drift": "W8"
+      "$ref": "../common/timestamp.json"
     },
     "entry_rule": {
       "anyOf": [
