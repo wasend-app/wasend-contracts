@@ -3,7 +3,7 @@
   "$id": "https://contracts.wasend.io/workflow/workflow-template-readiness.json",
   "title": "WorkflowTemplateReadiness",
   "x-producer": "wasend-api",
-  "description": "Readiness of templates in the selected graph. Use the first matching state in this order. Use no_template when there is no message step or any message step has no template. Use blocked when any template is REJECTED, FAILED, PAUSED, DISABLED, LOCKED, ARCHIVED, PENDING_DELETION, DELETED, LIMIT_EXCEEDED, IN_APPEAL or UNARCHIVED. Use not_submitted when any is DRAFT. Use in_review when any is PENDING or SUBMITTING. Use ready when every template is APPROVED or FLAGGED.",
+  "description": "Readiness of templates in the selected graph. Use the first matching state in this order. Use no_template when there is no message step or any message step has no template reference. Use blocked when any message step references a template ID that no longer resolves to a template record in the shop, including deleted templates, or when any template is REJECTED, FAILED, PAUSED, DISABLED, LOCKED, ARCHIVED, PENDING_DELETION, DELETED, LIMIT_EXCEEDED, IN_APPEAL or UNARCHIVED. Use not_submitted when any is DRAFT. Use in_review when any is PENDING or SUBMITTING. Use ready when every template is APPROVED or FLAGGED.",
   "type": "string",
   "enum": [
     "no_template",

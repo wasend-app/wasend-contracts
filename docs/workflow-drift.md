@@ -49,9 +49,9 @@ The business-error response uses `WorkflowRefusal` as its full body. `WS60` carr
 ## Consumer adoption
 
 - The API emits `draft`, `active` and `inactive` in the list and detail. The FE also accepts `activating` and `archived`, but the API's `WorkflowListStatus::ofStored` only projects the first three and archived workflows are deleted from the visible set. The schema uses the three projected values.
-- The FE maps unknown template status strings to its local fallback. The API reads a backed enum and the schema uses shared `TemplateStatus`. New codes ship consumer-first per ADR 0001. Deleted or inaccessible template records can disappear from the projection. Confirm which readiness the producer should emit for a retained reference with no resolved record during API adoption.
+- The FE maps unknown template status strings to its local fallback. The API reads a backed enum and the schema uses shared `TemplateStatus`. New codes ship consumer-first per ADR 0001.
 - Run pages include applied sort and filters. The FE currently uses items and pagination. The API declares versions as a page, although the current FE service has a query key and no versions reader.
 - The library preview reader also checks that message nodes use `library_template_id`. Its outer shape is checked here. The per-node check remains in the graph contract.
-- The FE must tolerate the transition from omitted to present `template_readiness` until the API starts sending the field. Then it can use the strict list and detail parsers directly.
+- Ship in this order for the initial workflow rollout: contracts → API → FE. The current hand-written FE readers ignore fields they do not read, so the API can emit `template_readiness` first. The FE can then switch directly to the strict generated parsers.
 
 Examples come from `wasend-api/contracts/workflows/cases.json` as exercised by `WorkflowReadApiTest`, `WorkflowRunsApiTest`, `WorkflowWriteApiTest` and `WorkflowLibraryBlueprintTest`. The template reference, refusal and field-validation examples also use assertions from `WorkflowReadModelTest`, `WorkflowLibraryTemplateSaveTest` and `WorkflowActivationTest`, with generated IDs normalized. List and detail examples add the newly decided readiness field.
