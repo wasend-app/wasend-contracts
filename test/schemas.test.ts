@@ -79,7 +79,7 @@ describe('schemas', () => {
         if (typeof drift !== 'string') return
         const doc = join(import.meta.dirname, '..', 'docs', `${domain}-drift.md`)
         const rows = existsSync(doc) ? readFileSync(doc, 'utf8') : ''
-        if (!rows.includes(`| ${drift} |`)) orphans.push(`${domain}/${base}${path}: ${drift}`)
+        if (!new RegExp(`^\\|\\s*${drift}\\s*\\|`, 'm').test(rows)) orphans.push(`${domain}/${base}${path}: ${drift}`)
       })
     expect(orphans).toEqual([])
   })
