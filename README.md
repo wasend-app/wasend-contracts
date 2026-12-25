@@ -1,6 +1,6 @@
 # @wasend/contracts
 
-Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Broadcast drift, its endpoint coverage and the shared binding and condition schemas are in [docs/broadcast-drift.md](docs/broadcast-drift.md). Inbox drift is in [docs/inbox-drift.md](docs/inbox-drift.md).
+Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Broadcast drift, its endpoint coverage and the shared binding and condition schemas are in [docs/broadcast-drift.md](docs/broadcast-drift.md). Inbox drift is in [docs/inbox-drift.md](docs/inbox-drift.md). Queue producers, consumers and wire drift are in [docs/queue-drift.md](docs/queue-drift.md).
 
 ```ts
 import { parseConversationPage, type Conversation } from '@wasend/contracts'
@@ -20,7 +20,7 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 
 ## Add or change a schema
 
-1. Add `schemas/<domain>/<name>.json` with `$schema`, `$id` = `https://contracts.wasend.io/<domain>/<name>.json`, `title` (the TS type name) and `x-producer`: who sends the value (`wasend-api` or `wasend-webhook` for responses and events, `wasend-fe` for a request body; see `docs/adr/0003-request-bodies.md`).
+1. Add `schemas/<domain>/<name>.json` with `$schema`, `$id` = `https://contracts.wasend.io/<domain>/<name>.json`, `title` (the TS type name) and `x-producer`: who sends the value (`wasend-api` or `wasend-webhook` for responses and events, `wasend-fe` for a request body; see `docs/adr/0003-request-bodies.md`). Use a list for multiple producers of the same shape.
 2. List every key in `required` unless it is genuinely absent sometimes; close objects with `additionalProperties: false`.
 3. Nullable: `type: ["string", "null"]` for a primitive, `anyOf: [{ "$ref": ... }, { "type": "null" }]` for a ref, always with a `description` saying why it can be null.
 4. Shared pieces live in `schemas/common/` (id, timestamp, phone, money, envelope, page fields); reference them with a relative `$ref`.

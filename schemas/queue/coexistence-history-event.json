@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/coexistence-history-event.json",
+  "title": "CoexistenceHistoryEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "wabaId",
+    "phoneNumberId",
+    "phase",
+    "chunkOrder",
+    "progress",
+    "declined",
+    "threads"
+  ],
+  "properties": {
+    "kind": {
+      "const": "coexistence.history"
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "phoneNumberId": {
+      "type": "string",
+      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    },
+    "phase": {
+      "type": "number"
+    },
+    "chunkOrder": {
+      "type": "number"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "declined": {
+      "type": "boolean"
+    },
+    "threads": {
+      "type": "array",
+      "items": {
+        "title": "CoexistenceHistoryThread",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "messages"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common/id.json"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "x-passthrough": "meta",
+              "additionalProperties": true,
+              "description": "A Meta history message carried through with its original fields."
+            }
+          }
+        }
+      }
+    }
+  }
+}

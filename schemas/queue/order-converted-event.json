@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/order-converted-event.json",
+  "title": "OrderConvertedEvent",
+  "x-producer": "wasend-telemetry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "eventId",
+    "shopDomain",
+    "orderId",
+    "wsclid",
+    "occurredAt"
+  ],
+  "properties": {
+    "kind": {
+      "const": "order.converted"
+    },
+    "eventId": {
+      "$ref": "../common/id.json"
+    },
+    "shopDomain": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^[a-z0-9][a-z0-9-]*\\.myshopify\\.com$"
+    },
+    "orderId": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "wsclid": {
+      "$ref": "../common/id.json",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "occurredAt": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9]\\.[0-9]{7,})?Z$"
+        }
+      ],
+      "description": "Storefront UTC time. Telemetry forwards the validated source string, including minute precision or fractions longer than six digits."
+    }
+  }
+}

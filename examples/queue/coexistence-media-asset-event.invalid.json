@@ -1,0 +1,30 @@
+{
+  "missing_required_field": {
+    "kind": "coexistence.mediaAsset",
+    "phoneNumberId": "987654",
+    "messages": [
+      {
+        "id": "wamid.history1",
+        "type": "image",
+        "image": {
+          "id": "802345"
+        }
+      }
+    ]
+  },
+  "unexpected_event_field": {
+    "kind": "coexistence.mediaAsset",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "messages": [
+      {
+        "id": "wamid.history1",
+        "type": "image",
+        "image": {
+          "id": "802345"
+        }
+      }
+    ],
+    "unexpected": true
+  }
+}

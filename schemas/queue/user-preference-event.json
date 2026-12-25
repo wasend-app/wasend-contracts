@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/user-preference-event.json",
+  "title": "UserPreferenceEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "wabaId",
+    "phoneNumberId",
+    "waId",
+    "bsuid",
+    "category",
+    "value",
+    "timestamp"
+  ],
+  "properties": {
+    "kind": {
+      "const": "user.preference"
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "phoneNumberId": {
+      "type": "string",
+      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    },
+    "waId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no WhatsApp id."
+    },
+    "bsuid": {
+      "anyOf": [
+        { "$ref": "../common/id.json" },
+        { "const": "" },
+        { "type": "null" }
+      ],
+      "description": "Null when Meta supplies no business-scoped user id."
+    },
+    "category": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "description": "Preference value forwarded from Meta. Stop and resume are the declared application values."
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Unix seconds on the current wire, carried as a string."
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta omits the preference time. Otherwise the gateway stringifies the upstream value."
+    }
+  }
+}

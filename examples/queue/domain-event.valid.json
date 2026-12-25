@@ -1,0 +1,428 @@
+{
+  "message.status": {
+    "kind": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567",
+      "pricing": {
+        "billable": true,
+        "pricing_model": "PMP",
+        "category": "utility",
+        "subtype": "example"
+      }
+    }
+  },
+  "message.incoming": {
+    "kind": "message.incoming",
+    "messageId": "wamid.message1",
+    "type": "text",
+    "from": "15551234567",
+    "fromBsuid": null,
+    "fromParentBsuid": null,
+    "senderUsername": null,
+    "senderName": "Taylor",
+    "groupId": null,
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "displayPhoneNumber": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "rawValue": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false
+  },
+  "message.admitted": {
+    "kind": "message.admitted",
+    "messageId": "wamid.message1",
+    "type": "text",
+    "from": "15551234567",
+    "fromBsuid": null,
+    "fromParentBsuid": null,
+    "senderUsername": null,
+    "senderName": "Taylor",
+    "groupId": null,
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "displayPhoneNumber": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "rawValue": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false,
+    "shopId": "123456789"
+  },
+  "lead.capture": {
+    "kind": "lead.capture",
+    "messageId": "wamid.message1",
+    "type": "text",
+    "from": "15551234567",
+    "fromBsuid": null,
+    "fromParentBsuid": null,
+    "senderUsername": null,
+    "senderName": "Taylor",
+    "groupId": null,
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "displayPhoneNumber": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "rawValue": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false,
+    "shopId": "123456789",
+    "contactId": "contact_1",
+    "acquisition": {
+      "source": "whatsapp",
+      "adId": null
+    }
+  },
+  "user.preference": {
+    "kind": "user.preference",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "waId": "15551234567",
+    "bsuid": null,
+    "category": "marketing_messages",
+    "value": "stop",
+    "timestamp": null
+  },
+  "template.status": {
+    "kind": "template.status",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "templateName": "",
+    "templateLanguage": "",
+    "templateCategory": "",
+    "event": "APPROVED",
+    "reason": null,
+    "rejectionInfo": null
+  },
+  "template.components": {
+    "kind": "template.components",
+    "wabaId": "123456",
+    "templateId": "712345"
+  },
+  "template.quality": {
+    "kind": "template.quality",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "score": "GREEN",
+    "previousScore": null
+  },
+  "template.category": {
+    "kind": "template.category",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "newCategory": "marketing",
+    "previousCategory": "UTILITY",
+    "correctCategory": null
+  },
+  "account.update": {
+    "kind": "account.update",
+    "wabaId": "123456",
+    "event": "ACCOUNT_RESTRICTION",
+    "eventTime": "2026-10-22T01:44:30.000Z",
+    "banInfo": {
+      "state": null,
+      "date": "1792633470"
+    },
+    "violationType": null,
+    "raw": {
+      "event": "ACCOUNT_RESTRICTION",
+      "ban_info": {
+        "waba_ban_date": "1792633470"
+      }
+    }
+  },
+  "business.capability": {
+    "kind": "business.capability",
+    "wabaId": "123456",
+    "maxDailyConversationsPerBusiness": 1000,
+    "maxPhoneNumbersPerWaba": null
+  },
+  "business.username": {
+    "kind": "business.username",
+    "wabaId": "123456",
+    "displayPhoneNumber": "",
+    "username": null,
+    "status": "deleted"
+  },
+  "phone.quality": {
+    "kind": "phone.quality",
+    "wabaId": "123456",
+    "displayPhoneNumber": "+1 555 123 0000",
+    "event": "",
+    "tier": "TIER_1K"
+  },
+  "phone.nameUpdate": {
+    "kind": "phone.nameUpdate",
+    "wabaId": "123456",
+    "displayPhoneNumber": "+1 555 123 0000",
+    "decision": "APPROVED",
+    "requestedVerifiedName": "Example Store",
+    "rejectionReason": null
+  },
+  "user.idUpdate": {
+    "kind": "user.idUpdate",
+    "wabaId": "123456",
+    "updates": [
+      {
+        "waId": null,
+        "previousBsuid": "previous-user-id",
+        "currentBsuid": "current-user-id"
+      }
+    ]
+  },
+  "bsp.statusChange": {
+    "kind": "bsp.statusChange",
+    "provider": "gupshup",
+    "appId": "gupshup-app-1",
+    "status": "suspended",
+    "reason": "ACCOUNT_RESTRICTION: Account suspended",
+    "resetOnboarding": false
+  },
+  "coexistence.history": {
+    "kind": "coexistence.history",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "phase": 1,
+    "chunkOrder": 0,
+    "progress": 25,
+    "declined": false,
+    "threads": [
+      {
+        "id": "15551234567",
+        "messages": [
+          {
+            "id": "wamid.history1",
+            "timestamp": "1792633470",
+            "type": "text",
+            "from": "15551234567",
+            "text": {
+              "body": "Hello"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "coexistence.mediaAsset": {
+    "kind": "coexistence.mediaAsset",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "messages": [
+      {
+        "id": "wamid.history1",
+        "type": "image",
+        "image": {
+          "id": "802345"
+        }
+      }
+    ]
+  },
+  "coexistence.mediaRetry": {
+    "kind": "coexistence.mediaRetry",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "wamid": "wamid.echo1",
+    "type": "image",
+    "assetId": "802345",
+    "contactId": "15551234567",
+    "media": {
+      "caption": "Example"
+    }
+  },
+  "message.echo": {
+    "kind": "message.echo",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "echoes": [
+      {
+        "id": "wamid.echo1",
+        "timestamp": "1792633470",
+        "type": "image",
+        "from": "15551230000",
+        "to": "15551234567",
+        "image": {
+          "id": "802345",
+          "caption": "Example"
+        }
+      }
+    ]
+  },
+  "ad.status": {
+    "kind": "ad.status",
+    "adObjectId": "602345",
+    "effectiveStatus": "WITH_ISSUES"
+  },
+  "ad.status_changed": {
+    "kind": "ad.status_changed",
+    "objectId": "602345"
+  },
+  "catalog.batch_finished": {
+    "kind": "catalog.batch_finished",
+    "catalogId": "402345"
+  },
+  "message.clicked": {
+    "kind": "message.clicked",
+    "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+    "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+    "occurredAt": "2026-10-22T01:44:30.000Z",
+    "userAgent": "Example Browser",
+    "country": "IN",
+    "source": "go",
+    "button": null,
+    "url": "example.myshopify.com/products/widget"
+  },
+  "order.converted": {
+    "kind": "order.converted",
+    "eventId": "order_converted:example.myshopify.com:5123456789",
+    "shopDomain": "example.myshopify.com",
+    "orderId": "5123456789",
+    "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+    "occurredAt": "2026-10-22T01:44:30.000Z"
+  }
+}

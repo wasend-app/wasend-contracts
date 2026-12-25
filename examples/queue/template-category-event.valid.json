@@ -1,0 +1,10 @@
+{
+  "normal": {
+    "kind": "template.category",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "newCategory": "marketing",
+    "previousCategory": "UTILITY",
+    "correctCategory": null
+  }
+}

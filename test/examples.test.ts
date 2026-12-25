@@ -13,6 +13,7 @@ const EXAMPLES = join(import.meta.dirname, '..', 'examples')
 
 const inboxSchemas = loadSchemas().filter(({ domain }) => domain === 'inbox')
 const exampledSchemas = loadSchemas().filter(({ domain }) => domain !== 'common')
+const queueSchemas = exampledSchemas.filter(({ domain }) => domain === 'queue')
 const workflowSchemas = exampledSchemas.filter(({ domain }) => domain === 'workflow')
 
 const casesOf = (domain: string, base: string, kind: 'valid' | 'invalid'): Cases => {
@@ -60,6 +61,28 @@ describe('examples', () => {
     const wanted = (inboxSchemas.find(({ base }) => base === 'message-type')?.schema as { enum: string[] }).enum
 
     expect([...types].sort()).toEqual([...wanted].sort())
+  })
+
+  it('cover every queue kind in its schema, the union and the envelope', () => {
+    const union = queueSchemas.find(({ base }) => base === 'domain-event')?.schema as {
+      discriminator: { propertyName: string }
+      oneOf: { $ref: string }[]
+    }
+    const variants = queueSchemas.filter(({ base }) => base.endsWith('-event') && base !== 'domain-event')
+    const kinds = variants.map(({ schema }) => schema.properties.kind.const as string)
+    const eventKinds = (values: Cases) => Object.values(values).map((value) => (value as { kind: string }).kind)
+    const envelopeKinds = (values: Cases) => Object.values(values).map((value) => (value as { event?: { kind: string } }).event?.kind)
+
+    expect(union.discriminator).toEqual({ propertyName: 'kind' })
+    expect(union.oneOf.map(({ $ref }) => $ref).sort()).toEqual(variants.map(({ base }) => `${base}.json`).sort())
+    expect(new Set(kinds).size).toBe(25)
+    for (const { base, schema } of variants) {
+      expect(new Set(eventKinds(casesOf('queue', base, 'valid')))).toEqual(new Set([schema.properties.kind.const]))
+    }
+    for (const kind of ['valid', 'invalid'] as const) {
+      expect(eventKinds(casesOf('queue', 'domain-event', kind))).toEqual(expect.arrayContaining(kinds))
+      expect(envelopeKinds(casesOf('queue', 'domain-event-payload', kind))).toEqual(expect.arrayContaining(kinds))
+    }
   })
 
   it('cover every activity type', () => {

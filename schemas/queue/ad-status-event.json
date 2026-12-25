@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/ad-status-event.json",
+  "title": "AdStatusEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "adObjectId",
+    "effectiveStatus"
+  ],
+  "properties": {
+    "kind": {
+      "const": "ad.status"
+    },
+    "adObjectId": {
+      "$ref": "../common/id.json"
+    },
+    "effectiveStatus": {
+      "type": "string"
+    }
+  }
+}

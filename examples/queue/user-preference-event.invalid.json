@@ -1,0 +1,22 @@
+{
+  "missing_required_field": {
+    "kind": "user.preference",
+    "phoneNumberId": "987654",
+    "waId": "15551234567",
+    "bsuid": null,
+    "category": "marketing_messages",
+    "value": "stop",
+    "timestamp": null
+  },
+  "unexpected_event_field": {
+    "kind": "user.preference",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "waId": "15551234567",
+    "bsuid": null,
+    "category": "marketing_messages",
+    "value": "stop",
+    "timestamp": null,
+    "unexpected": true
+  }
+}

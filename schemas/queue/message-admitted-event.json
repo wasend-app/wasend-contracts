@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/message-admitted-event.json",
+  "title": "MessageAdmittedEvent",
+  "x-producer": "wasend-webhook",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "messageId",
+    "type",
+    "from",
+    "fromBsuid",
+    "fromParentBsuid",
+    "senderUsername",
+    "senderName",
+    "groupId",
+    "timestamp",
+    "wabaId",
+    "phoneNumberId",
+    "displayPhoneNumber",
+    "contacts",
+    "message",
+    "rawValue",
+    "standby",
+    "shopId"
+  ],
+  "properties": {
+    "kind": {
+      "const": "message.admitted"
+    },
+    "messageId": {
+      "$ref": "../common/id.json"
+    },
+    "type": {
+      "type": "string",
+      "description": "Inbound Meta message type as received, including newly introduced types."
+    },
+    "from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no sender phone."
+    },
+    "fromBsuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no sender business-scoped user id."
+    },
+    "fromParentBsuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no parent business-scoped user id in the message or contact."
+    },
+    "senderUsername": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the first contact profile has no username."
+    },
+    "senderName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the first contact profile has no name."
+    },
+    "groupId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no group id."
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Unix seconds on the current wire, carried as a string."
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "phoneNumberId": {
+      "type": "string",
+      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    },
+    "displayPhoneNumber": {
+      "type": "string"
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "x-passthrough": "meta",
+        "additionalProperties": true,
+        "description": "A provider contact carried through with its original keys."
+      }
+    },
+    "message": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "The inbound Meta message with its original message-type-specific fields."
+    },
+    "rawValue": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "Webhook message change value. Standby is flattened before normalization."
+    },
+    "standby": {
+      "type": "boolean",
+      "description": "True when another app owns the thread."
+    },
+    "shopId": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    }
+  }
+}

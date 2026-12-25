@@ -1,0 +1,18 @@
+{
+  "normal": {
+    "kind": "order.converted",
+    "eventId": "order_converted:example.myshopify.com:5123456789",
+    "shopDomain": "example.myshopify.com",
+    "orderId": "5123456789",
+    "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+    "occurredAt": "2026-10-22T01:44:30.000Z"
+  },
+  "storefront_minute_precision": {
+    "kind": "order.converted",
+    "eventId": "order_converted:example.myshopify.com:5123456790",
+    "shopDomain": "example.myshopify.com",
+    "orderId": "5123456790",
+    "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+    "occurredAt": "2026-10-22T01:44Z"
+  }
+}

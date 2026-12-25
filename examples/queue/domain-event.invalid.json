@@ -1,0 +1,80 @@
+{
+  "message.status": {
+    "kind": "message.status"
+  },
+  "message.incoming": {
+    "kind": "message.incoming"
+  },
+  "message.admitted": {
+    "kind": "message.admitted"
+  },
+  "lead.capture": {
+    "kind": "lead.capture"
+  },
+  "user.preference": {
+    "kind": "user.preference"
+  },
+  "template.status": {
+    "kind": "template.status"
+  },
+  "template.components": {
+    "kind": "template.components"
+  },
+  "template.quality": {
+    "kind": "template.quality"
+  },
+  "template.category": {
+    "kind": "template.category"
+  },
+  "account.update": {
+    "kind": "account.update"
+  },
+  "business.capability": {
+    "kind": "business.capability"
+  },
+  "business.username": {
+    "kind": "business.username"
+  },
+  "phone.quality": {
+    "kind": "phone.quality"
+  },
+  "phone.nameUpdate": {
+    "kind": "phone.nameUpdate"
+  },
+  "user.idUpdate": {
+    "kind": "user.idUpdate"
+  },
+  "bsp.statusChange": {
+    "kind": "bsp.statusChange"
+  },
+  "coexistence.history": {
+    "kind": "coexistence.history"
+  },
+  "coexistence.mediaAsset": {
+    "kind": "coexistence.mediaAsset"
+  },
+  "coexistence.mediaRetry": {
+    "kind": "coexistence.mediaRetry"
+  },
+  "message.echo": {
+    "kind": "message.echo"
+  },
+  "ad.status": {
+    "kind": "ad.status"
+  },
+  "ad.status_changed": {
+    "kind": "ad.status_changed"
+  },
+  "catalog.batch_finished": {
+    "kind": "catalog.batch_finished"
+  },
+  "message.clicked": {
+    "kind": "message.clicked"
+  },
+  "order.converted": {
+    "kind": "order.converted"
+  },
+  "unknown_kind": {
+    "kind": "message.unknown"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/template-components-event.json",
+  "title": "TemplateComponentsEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "wabaId",
+    "templateId"
+  ],
+  "properties": {
+    "kind": {
+      "const": "template.components"
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "templateId": {
+      "$ref": "../common/id.json"
+    }
+  }
+}

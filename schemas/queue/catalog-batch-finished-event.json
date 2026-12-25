@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/catalog-batch-finished-event.json",
+  "title": "CatalogBatchFinishedEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "catalogId"
+  ],
+  "properties": {
+    "kind": {
+      "const": "catalog.batch_finished"
+    },
+    "catalogId": {
+      "$ref": "../common/id.json"
+    }
+  }
+}

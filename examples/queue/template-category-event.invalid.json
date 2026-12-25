@@ -1,0 +1,18 @@
+{
+  "missing_required_field": {
+    "kind": "template.category",
+    "templateId": "712345",
+    "newCategory": "marketing",
+    "previousCategory": "UTILITY",
+    "correctCategory": null
+  },
+  "unexpected_event_field": {
+    "kind": "template.category",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "newCategory": "marketing",
+    "previousCategory": "UTILITY",
+    "correctCategory": null,
+    "unexpected": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/ad-status-changed-event.json",
+  "title": "AdStatusChangedEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "objectId"
+  ],
+  "properties": {
+    "kind": {
+      "const": "ad.status_changed"
+    },
+    "objectId": {
+      "$ref": "../common/id.json"
+    }
+  }
+}

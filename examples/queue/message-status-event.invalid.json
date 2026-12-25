@@ -1,0 +1,117 @@
+{
+  "missing_required_field": {
+    "kind": "message.status",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    }
+  },
+  "unexpected_event_field": {
+    "kind": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    },
+    "unexpected": true
+  },
+  "missing_pricing": {
+    "kind": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    }
+  },
+  "null_delivery_layer": {
+    "kind": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    },
+    "delivery_layer": null
+  }
+}

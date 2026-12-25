@@ -1,0 +1,10 @@
+{
+  "normal": {
+    "kind": "bsp.statusChange",
+    "provider": "gupshup",
+    "appId": "gupshup-app-1",
+    "status": "suspended",
+    "reason": "ACCOUNT_RESTRICTION: Account suspended",
+    "resetOnboarding": false
+  }
+}

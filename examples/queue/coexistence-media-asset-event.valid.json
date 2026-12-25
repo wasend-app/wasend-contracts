@@ -1,0 +1,16 @@
+{
+  "normal": {
+    "kind": "coexistence.mediaAsset",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "messages": [
+      {
+        "id": "wamid.history1",
+        "type": "image",
+        "image": {
+          "id": "802345"
+        }
+      }
+    ]
+  }
+}

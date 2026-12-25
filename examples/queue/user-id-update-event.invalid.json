@@ -1,0 +1,24 @@
+{
+  "missing_required_field": {
+    "kind": "user.idUpdate",
+    "updates": [
+      {
+        "waId": null,
+        "previousBsuid": "previous-user-id",
+        "currentBsuid": "current-user-id"
+      }
+    ]
+  },
+  "unexpected_event_field": {
+    "kind": "user.idUpdate",
+    "wabaId": "123456",
+    "updates": [
+      {
+        "waId": null,
+        "previousBsuid": "previous-user-id",
+        "currentBsuid": "current-user-id"
+      }
+    ],
+    "unexpected": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "normal": {
+    "kind": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567",
+      "pricing": {
+        "billable": true,
+        "pricing_model": "PMP",
+        "category": "utility",
+        "subtype": "example"
+      }
+    }
+  },
+  "gupshup_v2": {
+    "kind": "message.status",
+    "wamid": "gs-message-1",
+    "status": "failed",
+    "timestamp": "1792633470",
+    "wabaId": "",
+    "phoneNumberId": "",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [],
+    "pricing": null,
+    "raw": {
+      "id": "gs-message-1",
+      "status": "failed",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567",
+      "errors": [
+        {
+          "code": 131047,
+          "title": "Window expired",
+          "message": "Window expired"
+        }
+      ]
+    },
+    "delivery_layer": "meta"
+  },
+  "gupshup_v3": {
+    "kind": "message.status",
+    "wamid": "gs-message-2",
+    "status": "delivered",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567",
+      "gs_id": "gs-message-2",
+      "pricing": {
+        "billable": true,
+        "pricing_model": "PMP",
+        "category": "utility",
+        "subtype": "example"
+      }
+    },
+    "delivery_layer": "gupshup"
+  },
+  "sandbox": {
+    "kind": "message.status",
+    "wamid": "wamid.sandbox1",
+    "status": "read",
+    "timestamp": "1792633470",
+    "wabaId": "",
+    "phoneNumberId": "",
+    "recipientPhone": null,
+    "recipientBsuid": null,
+    "contacts": [],
+    "pricing": {
+      "billable": true,
+      "category": "marketing",
+      "pricing_model": "CBP"
+    },
+    "raw": {}
+  },
+  "future_provider_status": {
+    "kind": "message.status",
+    "wamid": "wamid.status1",
+    "status": "played",
+    "timestamp": "1792633470",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "recipientPhone": "15551234567",
+    "recipientBsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "played",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567",
+      "pricing": {
+        "billable": true,
+        "pricing_model": "PMP",
+        "category": "utility",
+        "subtype": "example"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "normal": {
+    "kind": "phone.nameUpdate",
+    "wabaId": "123456",
+    "displayPhoneNumber": "+1 555 123 0000",
+    "decision": "APPROVED",
+    "requestedVerifiedName": "Example Store",
+    "rejectionReason": null
+  }
+}

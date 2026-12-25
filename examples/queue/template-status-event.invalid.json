@@ -1,0 +1,64 @@
+{
+  "missing_required_field": {
+    "kind": "template.status",
+    "templateId": "712345",
+    "templateName": "",
+    "templateLanguage": "",
+    "templateCategory": "",
+    "event": "APPROVED",
+    "reason": null,
+    "rejectionInfo": null
+  },
+  "unexpected_event_field": {
+    "kind": "template.status",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "templateName": "",
+    "templateLanguage": "",
+    "templateCategory": "",
+    "event": "APPROVED",
+    "reason": null,
+    "rejectionInfo": null,
+    "unexpected": true
+  },
+  "extra_disable_field": {
+    "kind": "template.status",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "templateName": "",
+    "templateLanguage": "",
+    "templateCategory": "",
+    "event": "APPROVED",
+    "reason": null,
+    "rejectionInfo": null,
+    "disableInfo": {
+      "disable_date": 1792637070,
+      "unexpected": true
+    }
+  },
+  "extra_rejection_field": {
+    "kind": "template.status",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "templateName": "",
+    "templateLanguage": "",
+    "templateCategory": "",
+    "event": "APPROVED",
+    "reason": null,
+    "rejectionInfo": {
+      "unexpected": true
+    }
+  },
+  "null_disable_info": {
+    "kind": "template.status",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "templateName": "",
+    "templateLanguage": "",
+    "templateCategory": "",
+    "event": "APPROVED",
+    "reason": null,
+    "rejectionInfo": null,
+    "disableInfo": null
+  }
+}

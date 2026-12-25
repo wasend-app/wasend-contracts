@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/message-clicked-event.json",
+  "title": "MessageClickedEvent",
+  "x-producer": [
+    "wasend-telemetry",
+    "wasend-go"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "eventId",
+    "wsclid",
+    "occurredAt",
+    "userAgent",
+    "country",
+    "source",
+    "button",
+    "url"
+  ],
+  "properties": {
+    "kind": {
+      "const": "message.clicked"
+    },
+    "eventId": {
+      "$ref": "../common/id.json"
+    },
+    "wsclid": {
+      "$ref": "../common/id.json",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "occurredAt": {
+      "$ref": "../common/timestamp.json"
+    },
+    "userAgent": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "country": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "go",
+        "storefront"
+      ]
+    },
+    "button": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the template button index is unavailable."
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "Destination host and path as emitted by the click producer."
+    }
+  }
+}

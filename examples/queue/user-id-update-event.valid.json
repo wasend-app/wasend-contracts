@@ -1,0 +1,13 @@
+{
+  "normal": {
+    "kind": "user.idUpdate",
+    "wabaId": "123456",
+    "updates": [
+      {
+        "waId": null,
+        "previousBsuid": "previous-user-id",
+        "currentBsuid": "current-user-id"
+      }
+    ]
+  }
+}

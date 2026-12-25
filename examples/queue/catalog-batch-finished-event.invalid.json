@@ -1,0 +1,10 @@
+{
+  "missing_required_field": {
+    "kind": "catalog.batch_finished"
+  },
+  "unexpected_event_field": {
+    "kind": "catalog.batch_finished",
+    "catalogId": "402345",
+    "unexpected": true
+  }
+}

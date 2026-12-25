@@ -1,0 +1,9 @@
+{
+  "normal": {
+    "kind": "template.quality",
+    "wabaId": "123456",
+    "templateId": "712345",
+    "score": "GREEN",
+    "previousScore": null
+  }
+}

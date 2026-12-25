@@ -1,0 +1,54 @@
+{
+  "missing_required_field": {
+    "kind": "account.update",
+    "event": "ACCOUNT_RESTRICTION",
+    "eventTime": "2026-10-22T01:44:30.000Z",
+    "banInfo": {
+      "state": null,
+      "date": "1792633470"
+    },
+    "violationType": null,
+    "raw": {
+      "event": "ACCOUNT_RESTRICTION",
+      "ban_info": {
+        "waba_ban_date": "1792633470"
+      }
+    }
+  },
+  "unexpected_event_field": {
+    "kind": "account.update",
+    "wabaId": "123456",
+    "event": "ACCOUNT_RESTRICTION",
+    "eventTime": "2026-10-22T01:44:30.000Z",
+    "banInfo": {
+      "state": null,
+      "date": "1792633470"
+    },
+    "violationType": null,
+    "raw": {
+      "event": "ACCOUNT_RESTRICTION",
+      "ban_info": {
+        "waba_ban_date": "1792633470"
+      }
+    },
+    "unexpected": true
+  },
+  "extra_ban_field": {
+    "kind": "account.update",
+    "wabaId": "123456",
+    "event": "ACCOUNT_RESTRICTION",
+    "eventTime": "2026-10-22T01:44:30.000Z",
+    "banInfo": {
+      "state": null,
+      "date": "1792633470",
+      "unexpected": true
+    },
+    "violationType": null,
+    "raw": {
+      "event": "ACCOUNT_RESTRICTION",
+      "ban_info": {
+        "waba_ban_date": "1792633470"
+      }
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "message.status": {
+    "v": 1,
+    "taskId": "[message.status|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.status"
+    }
+  },
+  "message.incoming": {
+    "v": 1,
+    "taskId": "[message.incoming|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.incoming"
+    }
+  },
+  "message.admitted": {
+    "v": 1,
+    "taskId": "[message.admitted|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.admitted"
+    }
+  },
+  "lead.capture": {
+    "v": 1,
+    "taskId": "[lead.capture|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "lead.capture"
+    }
+  },
+  "user.preference": {
+    "v": 1,
+    "taskId": "[user.preference|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "user.preference"
+    }
+  },
+  "template.status": {
+    "v": 1,
+    "taskId": "[template.status|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "template.status"
+    }
+  },
+  "template.components": {
+    "v": 1,
+    "taskId": "[template.components|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "template.components"
+    }
+  },
+  "template.quality": {
+    "v": 1,
+    "taskId": "[template.quality|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "template.quality"
+    }
+  },
+  "template.category": {
+    "v": 1,
+    "taskId": "[template.category|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "template.category"
+    }
+  },
+  "account.update": {
+    "v": 1,
+    "taskId": "[account.update|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "account.update"
+    }
+  },
+  "business.capability": {
+    "v": 1,
+    "taskId": "[business.capability|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "business.capability"
+    }
+  },
+  "business.username": {
+    "v": 1,
+    "taskId": "[business.username|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "business.username"
+    }
+  },
+  "phone.quality": {
+    "v": 1,
+    "taskId": "[phone.quality|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "phone.quality"
+    }
+  },
+  "phone.nameUpdate": {
+    "v": 1,
+    "taskId": "[phone.nameUpdate|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "phone.nameUpdate"
+    }
+  },
+  "user.idUpdate": {
+    "v": 1,
+    "taskId": "[user.idUpdate|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "user.idUpdate"
+    }
+  },
+  "bsp.statusChange": {
+    "v": 1,
+    "taskId": "[bsp.statusChange|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "bsp.statusChange"
+    }
+  },
+  "coexistence.history": {
+    "v": 1,
+    "taskId": "[coexistence.history|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "coexistence.history"
+    }
+  },
+  "coexistence.mediaAsset": {
+    "v": 1,
+    "taskId": "[coexistence.mediaAsset|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "coexistence.mediaAsset"
+    }
+  },
+  "coexistence.mediaRetry": {
+    "v": 1,
+    "taskId": "[coexistence.mediaRetry|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "coexistence.mediaRetry"
+    }
+  },
+  "message.echo": {
+    "v": 1,
+    "taskId": "[message.echo|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.echo"
+    }
+  },
+  "ad.status": {
+    "v": 1,
+    "taskId": "[ad.status|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "ad.status"
+    }
+  },
+  "ad.status_changed": {
+    "v": 1,
+    "taskId": "[ad.status_changed|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "ad.status_changed"
+    }
+  },
+  "catalog.batch_finished": {
+    "v": 1,
+    "taskId": "[catalog.batch_finished|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "catalog.batch_finished"
+    }
+  },
+  "message.clicked": {
+    "v": 1,
+    "taskId": "[message.clicked|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.clicked"
+    }
+  },
+  "order.converted": {
+    "v": 1,
+    "taskId": "[order.converted|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "order.converted"
+    }
+  },
+  "unknown_kind": {
+    "v": 1,
+    "taskId": "[message.unknown|08:44:30]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.unknown"
+    }
+  },
+  "legacy_topic_data": {
+    "taskId": "[messages|08:44:30]",
+    "topic": "messages",
+    "data": {}
+  },
+  "missing_task_id": {
+    "v": 1,
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.clicked",
+      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurredAt": "2026-10-22T01:44:30.000Z",
+      "userAgent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    }
+  },
+  "missing_enqueued_at": {
+    "v": 1,
+    "taskId": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "event": {
+      "kind": "message.clicked",
+      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurredAt": "2026-10-22T01:44:30.000Z",
+      "userAgent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    }
+  },
+  "unsupported_version": {
+    "v": 2,
+    "taskId": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.clicked",
+      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurredAt": "2026-10-22T01:44:30.000Z",
+      "userAgent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    }
+  },
+  "unexpected_envelope_field": {
+    "v": 1,
+    "taskId": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "enqueuedAt": 1792633470000,
+    "event": {
+      "kind": "message.clicked",
+      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurredAt": "2026-10-22T01:44:30.000Z",
+      "userAgent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    },
+    "unexpected": true
+  }
+}

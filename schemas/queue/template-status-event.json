@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/template-status-event.json",
+  "title": "TemplateStatusEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "wabaId",
+    "templateId",
+    "templateName",
+    "templateLanguage",
+    "templateCategory",
+    "event",
+    "reason",
+    "rejectionInfo"
+  ],
+  "properties": {
+    "kind": {
+      "const": "template.status"
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "templateId": {
+      "$ref": "../common/id.json"
+    },
+    "templateName": {
+      "type": "string"
+    },
+    "templateLanguage": {
+      "type": "string"
+    },
+    "templateCategory": {
+      "type": "string"
+    },
+    "event": {
+      "type": "string"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no status reason."
+    },
+    "eventAt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Webhook entry time in Unix seconds. Omitted when entry.time is absent."
+    },
+    "disableInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disable_date"
+      ],
+      "properties": {
+        "disable_date": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          ]
+        }
+      },
+      "description": "Present only when Meta supplies a non-null disable_info object."
+    },
+    "rejectionInfo": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Null when Meta supplies no rejection_info object.",
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when Meta explicitly supplies a null rejection reason. Omitted when the reason is absent."
+        },
+        "recommendation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when Meta explicitly supplies a null recommendation. Omitted when the recommendation is absent."
+        }
+      }
+    }
+  }
+}

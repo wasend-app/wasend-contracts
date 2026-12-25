@@ -1,0 +1,10 @@
+{
+  "missing_required_field": {
+    "kind": "ad.status_changed"
+  },
+  "unexpected_event_field": {
+    "kind": "ad.status_changed",
+    "objectId": "602345",
+    "unexpected": true
+  }
+}

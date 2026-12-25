@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/coexistence-media-retry-event.json",
+  "title": "CoexistenceMediaRetryEvent",
+  "x-producer": "wasend-chatapp",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "wabaId",
+    "phoneNumberId",
+    "wamid",
+    "type",
+    "assetId",
+    "contactId",
+    "media"
+  ],
+  "properties": {
+    "kind": {
+      "const": "coexistence.mediaRetry"
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "phoneNumberId": {
+      "type": "string",
+      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    },
+    "wamid": {
+      "$ref": "../common/id.json"
+    },
+    "type": {
+      "enum": [
+        "image",
+        "video",
+        "audio",
+        "document",
+        "sticker"
+      ]
+    },
+    "assetId": {
+      "$ref": "../common/id.json"
+    },
+    "contactId": {
+      "$ref": "../common/id.json"
+    },
+    "media": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "The remaining Meta echo media fields after chatapp removes id, url, sha256 and mime_type. The retained fields are copied as received.",
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "id",
+            "url",
+            "sha256",
+            "mime_type"
+          ]
+        }
+      }
+    }
+  }
+}

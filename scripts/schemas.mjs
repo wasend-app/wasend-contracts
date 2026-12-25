@@ -8,7 +8,7 @@ import addFormats from 'ajv-formats'
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const SCHEMAS = join(ROOT, 'schemas')
 export const BASE_ID = 'https://contracts.wasend.io/'
-export const PRODUCERS = ['wasend-api', 'wasend-webhook', 'wasend-fe']
+export const PRODUCERS = ['wasend-api', 'wasend-webhook', 'wasend-fe', 'wasend-gateway', 'wasend-chatapp', 'wasend-telemetry', 'wasend-go']
 
 export const loadSchemas = () =>
   readdirSync(SCHEMAS, { recursive: true })
@@ -25,7 +25,7 @@ export const loadSchemas = () =>
 export const createAjv = (options = {}) => {
   const ajv = new Ajv2020({ strict: true, allowUnionTypes: true, discriminator: true, allErrors: false, ...options })
   addFormats(ajv, ['date-time', 'uri'])
-  ajv.addKeyword({ keyword: 'x-producer', schemaType: 'string' })
+  ajv.addKeyword({ keyword: 'x-producer', schemaType: ['string', 'array'] })
   ajv.addKeyword({ keyword: 'x-passthrough', schemaType: 'string' })
   ajv.addKeyword({ keyword: 'x-drift', schemaType: 'string' })
 

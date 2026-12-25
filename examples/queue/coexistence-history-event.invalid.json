@@ -1,0 +1,52 @@
+{
+  "missing_required_field": {
+    "kind": "coexistence.history",
+    "phoneNumberId": "987654",
+    "phase": 1,
+    "chunkOrder": 0,
+    "progress": 25,
+    "declined": false,
+    "threads": [
+      {
+        "id": "15551234567",
+        "messages": [
+          {
+            "id": "wamid.history1",
+            "timestamp": "1792633470",
+            "type": "text",
+            "from": "15551234567",
+            "text": {
+              "body": "Hello"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "unexpected_event_field": {
+    "kind": "coexistence.history",
+    "wabaId": "123456",
+    "phoneNumberId": "987654",
+    "phase": 1,
+    "chunkOrder": 0,
+    "progress": 25,
+    "declined": false,
+    "threads": [
+      {
+        "id": "15551234567",
+        "messages": [
+          {
+            "id": "wamid.history1",
+            "timestamp": "1792633470",
+            "type": "text",
+            "from": "15551234567",
+            "text": {
+              "body": "Hello"
+            }
+          }
+        ]
+      }
+    ],
+    "unexpected": true
+  }
+}

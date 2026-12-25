@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/template-category-event.json",
+  "title": "TemplateCategoryEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "wabaId",
+    "templateId",
+    "newCategory",
+    "previousCategory",
+    "correctCategory"
+  ],
+  "properties": {
+    "kind": {
+      "const": "template.category"
+    },
+    "wabaId": {
+      "type": "string",
+      "description": "WABA id as supplied by the upstream producer."
+    },
+    "templateId": {
+      "$ref": "../common/id.json"
+    },
+    "newCategory": {
+      "type": "string"
+    },
+    "previousCategory": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no previous category."
+    },
+    "correctCategory": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no corrected category."
+    }
+  }
+}

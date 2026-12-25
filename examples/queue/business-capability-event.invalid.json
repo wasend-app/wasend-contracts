@@ -1,0 +1,14 @@
+{
+  "missing_required_field": {
+    "kind": "business.capability",
+    "maxDailyConversationsPerBusiness": 1000,
+    "maxPhoneNumbersPerWaba": null
+  },
+  "unexpected_event_field": {
+    "kind": "business.capability",
+    "wabaId": "123456",
+    "maxDailyConversationsPerBusiness": 1000,
+    "maxPhoneNumbersPerWaba": null,
+    "unexpected": true
+  }
+}

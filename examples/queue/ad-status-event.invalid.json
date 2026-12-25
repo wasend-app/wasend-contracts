@@ -1,0 +1,12 @@
+{
+  "missing_required_field": {
+    "kind": "ad.status",
+    "effectiveStatus": "WITH_ISSUES"
+  },
+  "unexpected_event_field": {
+    "kind": "ad.status",
+    "adObjectId": "602345",
+    "effectiveStatus": "WITH_ISSUES",
+    "unexpected": true
+  }
+}
