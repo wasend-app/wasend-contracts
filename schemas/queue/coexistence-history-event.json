@@ -6,31 +6,29 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "phoneNumberId",
+    "type",
+    "waba_id",
+    "phone_number_id",
     "phase",
-    "chunkOrder",
+    "chunk_order",
     "progress",
     "declined",
     "threads"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "coexistence.history"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "phoneNumberId": {
-      "type": "string",
-      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "phase": {
       "type": "number"
     },
-    "chunkOrder": {
+    "chunk_order": {
       "type": "number"
     },
     "progress": {

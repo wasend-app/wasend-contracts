@@ -6,35 +6,34 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "templateId",
-    "newCategory",
-    "previousCategory",
-    "correctCategory"
+    "type",
+    "waba_id",
+    "template_id",
+    "new_category",
+    "previous_category",
+    "correct_category"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "template.category"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "templateId": {
-      "$ref": "../common/id.json"
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "newCategory": {
+    "new_category": {
       "type": "string"
     },
-    "previousCategory": {
+    "previous_category": {
       "type": [
         "string",
         "null"
       ],
       "description": "Null when Meta supplies no previous category."
     },
-    "correctCategory": {
+    "correct_category": {
       "type": [
         "string",
         "null"

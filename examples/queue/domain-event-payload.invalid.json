@@ -1,226 +1,227 @@
 {
   "message.status": {
-    "v": 1,
-    "taskId": "[message.status|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.status|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.status"
+      "type": "message.status"
     }
   },
   "message.incoming": {
-    "v": 1,
-    "taskId": "[message.incoming|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.incoming|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.incoming"
+      "type": "message.incoming"
     }
   },
   "message.admitted": {
-    "v": 1,
-    "taskId": "[message.admitted|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.admitted|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.admitted"
+      "type": "message.admitted"
     }
   },
   "lead.capture": {
-    "v": 1,
-    "taskId": "[lead.capture|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[lead.capture|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "lead.capture"
+      "type": "lead.capture"
     }
   },
   "user.preference": {
-    "v": 1,
-    "taskId": "[user.preference|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[user.preference|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "user.preference"
+      "type": "user.preference"
     }
   },
   "template.status": {
-    "v": 1,
-    "taskId": "[template.status|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[template.status|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "template.status"
+      "type": "template.status",
+      "occurred_at": null
     }
   },
   "template.components": {
-    "v": 1,
-    "taskId": "[template.components|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[template.components|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "template.components"
+      "type": "template.components"
     }
   },
   "template.quality": {
-    "v": 1,
-    "taskId": "[template.quality|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[template.quality|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "template.quality"
+      "type": "template.quality"
     }
   },
   "template.category": {
-    "v": 1,
-    "taskId": "[template.category|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[template.category|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "template.category"
+      "type": "template.category"
     }
   },
   "account.update": {
-    "v": 1,
-    "taskId": "[account.update|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[account.update|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "account.update"
+      "type": "account.update"
     }
   },
   "business.capability": {
-    "v": 1,
-    "taskId": "[business.capability|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[business.capability|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "business.capability"
+      "type": "business.capability"
     }
   },
   "business.username": {
-    "v": 1,
-    "taskId": "[business.username|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[business.username|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "business.username"
+      "type": "business.username"
     }
   },
   "phone.quality": {
-    "v": 1,
-    "taskId": "[phone.quality|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[phone.quality|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "phone.quality"
+      "type": "phone.quality"
     }
   },
-  "phone.nameUpdate": {
-    "v": 1,
-    "taskId": "[phone.nameUpdate|08:44:30]",
-    "enqueuedAt": 1792633470000,
+  "phone.name_update": {
+    "v": 2,
+    "task_id": "[phone.nameUpdate|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "phone.nameUpdate"
+      "type": "phone.name_update"
     }
   },
-  "user.idUpdate": {
-    "v": 1,
-    "taskId": "[user.idUpdate|08:44:30]",
-    "enqueuedAt": 1792633470000,
+  "user.id_update": {
+    "v": 2,
+    "task_id": "[user.idUpdate|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "user.idUpdate"
+      "type": "user.id_update"
     }
   },
-  "bsp.statusChange": {
-    "v": 1,
-    "taskId": "[bsp.statusChange|08:44:30]",
-    "enqueuedAt": 1792633470000,
+  "bsp.status_change": {
+    "v": 2,
+    "task_id": "[bsp.statusChange|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "bsp.statusChange"
+      "type": "bsp.status_change"
     }
   },
   "coexistence.history": {
-    "v": 1,
-    "taskId": "[coexistence.history|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[coexistence.history|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "coexistence.history"
+      "type": "coexistence.history"
     }
   },
-  "coexistence.mediaAsset": {
-    "v": 1,
-    "taskId": "[coexistence.mediaAsset|08:44:30]",
-    "enqueuedAt": 1792633470000,
+  "coexistence.media_asset": {
+    "v": 2,
+    "task_id": "[coexistence.mediaAsset|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "coexistence.mediaAsset"
+      "type": "coexistence.media_asset"
     }
   },
-  "coexistence.mediaRetry": {
-    "v": 1,
-    "taskId": "[coexistence.mediaRetry|08:44:30]",
-    "enqueuedAt": 1792633470000,
+  "coexistence.media_retry": {
+    "v": 2,
+    "task_id": "[coexistence.mediaRetry|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "coexistence.mediaRetry"
+      "type": "coexistence.media_retry"
     }
   },
   "message.echo": {
-    "v": 1,
-    "taskId": "[message.echo|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.echo|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.echo"
+      "type": "message.echo"
     }
   },
   "ad.status": {
-    "v": 1,
-    "taskId": "[ad.status|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[ad.status|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "ad.status"
+      "type": "ad.status"
     }
   },
   "ad.status_changed": {
-    "v": 1,
-    "taskId": "[ad.status_changed|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[ad.status_changed|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "ad.status_changed"
+      "type": "ad.status_changed"
     }
   },
   "catalog.batch_finished": {
-    "v": 1,
-    "taskId": "[catalog.batch_finished|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[catalog.batch_finished|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "catalog.batch_finished"
+      "type": "catalog.batch_finished"
     }
   },
   "message.clicked": {
-    "v": 1,
-    "taskId": "[message.clicked|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.clicked|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.clicked"
+      "type": "message.clicked"
     }
   },
   "order.converted": {
-    "v": 1,
-    "taskId": "[order.converted|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[order.converted|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "order.converted"
+      "type": "order.converted"
     }
   },
   "unknown_kind": {
-    "v": 1,
-    "taskId": "[message.unknown|08:44:30]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.unknown|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.unknown"
+      "type": "message.unknown"
     }
   },
   "legacy_topic_data": {
-    "taskId": "[messages|08:44:30]",
+    "task_id": "[messages|08:44:30]",
     "topic": "messages",
     "data": {}
   },
   "missing_task_id": {
-    "v": 1,
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.clicked",
-      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
       "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-      "occurredAt": "2026-10-22T01:44:30.000Z",
-      "userAgent": "Example Browser",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
       "country": "IN",
       "source": "go",
       "button": null,
@@ -228,14 +229,14 @@
     }
   },
   "missing_enqueued_at": {
-    "v": 1,
-    "taskId": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "v": 2,
+    "task_id": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
     "event": {
-      "kind": "message.clicked",
-      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
       "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-      "occurredAt": "2026-10-22T01:44:30.000Z",
-      "userAgent": "Example Browser",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
       "country": "IN",
       "source": "go",
       "button": null,
@@ -243,15 +244,15 @@
     }
   },
   "unsupported_version": {
-    "v": 2,
-    "taskId": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
-    "enqueuedAt": 1792633470000,
+    "v": 1,
+    "task_id": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.clicked",
-      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
       "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-      "occurredAt": "2026-10-22T01:44:30.000Z",
-      "userAgent": "Example Browser",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
       "country": "IN",
       "source": "go",
       "button": null,
@@ -259,20 +260,44 @@
     }
   },
   "unexpected_envelope_field": {
-    "v": 1,
-    "taskId": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
-    "enqueuedAt": 1792633470000,
+    "v": 2,
+    "task_id": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
     "event": {
-      "kind": "message.clicked",
-      "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
       "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-      "occurredAt": "2026-10-22T01:44:30.000Z",
-      "userAgent": "Example Browser",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
       "country": "IN",
       "source": "go",
       "button": null,
       "url": "example.myshopify.com/products/widget"
     },
     "unexpected": true
+  },
+  "push.deliver": {
+    "v": 2,
+    "task_id": "[push.deliver|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "push.deliver"
+    }
+  },
+  "push.retry": {
+    "v": 2,
+    "task_id": "[push.retry|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "push.retry"
+    }
+  },
+  "phone.revoked": {
+    "v": 2,
+    "task_id": "[phone.revoked|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "phone.revoked"
+    }
   }
 }

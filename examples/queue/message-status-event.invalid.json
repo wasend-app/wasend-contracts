@@ -1,12 +1,12 @@
 {
   "missing_required_field": {
-    "kind": "message.status",
+    "type": "message.status",
     "status": "delivered",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -29,14 +29,14 @@
     }
   },
   "unexpected_event_field": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "wamid.status1",
     "status": "delivered",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -60,14 +60,14 @@
     "unexpected": true
   },
   "missing_pricing": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "wamid.status1",
     "status": "delivered",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -84,14 +84,14 @@
     }
   },
   "null_delivery_layer": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "wamid.status1",
     "status": "delivered",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",

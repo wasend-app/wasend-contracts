@@ -6,35 +6,51 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "templateId",
-    "templateName",
-    "templateLanguage",
-    "templateCategory",
+    "type",
+    "waba_id",
+    "template_id",
+    "template_name",
+    "template_language",
+    "template_category",
     "event",
     "reason",
-    "rejectionInfo"
+    "rejection_info",
+    "occurred_at",
+    "disable_info"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "template.status"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "templateId": {
-      "$ref": "../common/id.json"
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "templateName": {
-      "type": "string"
+    "template_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits message_template_name."
     },
-    "templateLanguage": {
-      "type": "string"
+    "template_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits message_template_language."
     },
-    "templateCategory": {
-      "type": "string"
+    "template_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits message_template_category."
     },
     "event": {
       "type": "string"
@@ -46,13 +62,22 @@
       ],
       "description": "Null when Meta supplies no status reason."
     },
-    "eventAt": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Webhook entry time in Unix seconds. Omitted when entry.time is absent."
+    "occurred_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta sends no webhook entry time."
     },
-    "disableInfo": {
-      "type": "object",
+    "disable_info": {
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
       "required": [
         "disable_date"
@@ -71,9 +96,9 @@
           ]
         }
       },
-      "description": "Present only when Meta supplies a non-null disable_info object."
+      "description": "Null when Meta supplies no disable_info object."
     },
-    "rejectionInfo": {
+    "rejection_info": {
       "type": [
         "object",
         "null"
@@ -86,16 +111,20 @@
             "string",
             "null"
           ],
-          "description": "Null when Meta explicitly supplies a null rejection reason. Omitted when the reason is absent."
+          "description": "Null when Meta supplies no rejection reason."
         },
         "recommendation": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Null when Meta explicitly supplies a null recommendation. Omitted when the recommendation is absent."
+          "description": "Null when Meta supplies no recommendation."
         }
-      }
+      },
+      "required": [
+        "reason",
+        "recommendation"
+      ]
     }
   }
 }

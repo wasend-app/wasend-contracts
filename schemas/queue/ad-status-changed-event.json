@@ -6,15 +6,15 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "objectId"
+    "type",
+    "object_id"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "ad.status_changed"
     },
-    "objectId": {
-      "$ref": "../common/id.json"
+    "object_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     }
   }
 }

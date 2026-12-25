@@ -1,18 +1,18 @@
 {
   "missing_required_field": {
-    "kind": "order.converted",
-    "shopDomain": "example.myshopify.com",
-    "orderId": "5123456789",
+    "type": "order.converted",
+    "shop_domain": "example.myshopify.com",
+    "order_id": "5123456789",
     "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-    "occurredAt": "2026-10-22T01:44:30.000Z"
+    "occurred_at": "2026-10-22T01:44:30.000Z"
   },
   "unexpected_event_field": {
-    "kind": "order.converted",
-    "eventId": "order_converted:example.myshopify.com:5123456789",
-    "shopDomain": "example.myshopify.com",
-    "orderId": "5123456789",
+    "type": "order.converted",
+    "event_id": "order_converted:example.myshopify.com:5123456789",
+    "shop_domain": "example.myshopify.com",
+    "order_id": "5123456789",
     "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-    "occurredAt": "2026-10-22T01:44:30.000Z",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
     "unexpected": true
   }
 }

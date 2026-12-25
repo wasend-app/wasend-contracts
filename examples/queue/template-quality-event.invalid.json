@@ -1,16 +1,16 @@
 {
   "missing_required_field": {
-    "kind": "template.quality",
-    "templateId": "712345",
+    "type": "template.quality",
+    "template_id": "712345",
     "score": "GREEN",
-    "previousScore": null
+    "previous_score": null
   },
   "unexpected_event_field": {
-    "kind": "template.quality",
-    "wabaId": "123456",
-    "templateId": "712345",
+    "type": "template.quality",
+    "waba_id": "123456",
+    "template_id": "712345",
     "score": "GREEN",
-    "previousScore": null,
+    "previous_score": null,
     "unexpected": true
   }
 }

@@ -1,6 +1,6 @@
 {
   "normal": {
-    "kind": "ad.status_changed",
-    "objectId": "602345"
+    "type": "ad.status_changed",
+    "object_id": "602345"
   }
 }

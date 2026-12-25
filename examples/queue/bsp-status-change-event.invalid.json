@@ -1,18 +1,18 @@
 {
   "missing_required_field": {
-    "kind": "bsp.statusChange",
-    "appId": "gupshup-app-1",
+    "type": "bsp.status_change",
+    "app_id": "gupshup-app-1",
     "status": "suspended",
     "reason": "app-suspended: Account suspended",
-    "resetOnboarding": false
+    "reset_onboarding": false
   },
   "unexpected_event_field": {
-    "kind": "bsp.statusChange",
+    "type": "bsp.status_change",
     "provider": "gupshup",
-    "appId": "gupshup-app-1",
+    "app_id": "gupshup-app-1",
     "status": "suspended",
     "reason": "app-suspended: Account suspended",
-    "resetOnboarding": false,
+    "reset_onboarding": false,
     "unexpected": true
   }
 }

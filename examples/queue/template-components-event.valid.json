@@ -1,7 +1,7 @@
 {
   "normal": {
-    "kind": "template.components",
-    "wabaId": "123456",
-    "templateId": "712345"
+    "type": "template.components",
+    "waba_id": "123456",
+    "template_id": "712345"
   }
 }

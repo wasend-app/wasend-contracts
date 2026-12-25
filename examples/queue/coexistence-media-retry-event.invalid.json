@@ -1,36 +1,36 @@
 {
   "missing_required_field": {
-    "kind": "coexistence.mediaRetry",
-    "phoneNumberId": "987654",
+    "type": "coexistence.media_retry",
+    "media_type": "image",
+    "phone_number_id": "987654",
     "wamid": "wamid.echo1",
-    "type": "image",
-    "assetId": "802345",
-    "contactId": "15551234567",
+    "asset_id": "802345",
+    "contact_id": "15551234567",
     "media": {
       "caption": "Example"
     }
   },
   "unexpected_event_field": {
-    "kind": "coexistence.mediaRetry",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
+    "type": "coexistence.media_retry",
+    "media_type": "image",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
     "wamid": "wamid.echo1",
-    "type": "image",
-    "assetId": "802345",
-    "contactId": "15551234567",
+    "asset_id": "802345",
+    "contact_id": "15551234567",
     "media": {
       "caption": "Example"
     },
     "unexpected": true
   },
   "unstripped_media": {
-    "kind": "coexistence.mediaRetry",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
+    "type": "coexistence.media_retry",
+    "media_type": "image",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
     "wamid": "wamid.echo1",
-    "type": "image",
-    "assetId": "802345",
-    "contactId": "15551234567",
+    "asset_id": "802345",
+    "contact_id": "15551234567",
     "media": {
       "id": "802345"
     }

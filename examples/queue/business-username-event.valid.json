@@ -1,8 +1,8 @@
 {
   "normal": {
-    "kind": "business.username",
-    "wabaId": "123456",
-    "displayPhoneNumber": "",
+    "type": "business.username",
+    "waba_id": "123456",
+    "phone_number": null,
     "username": null,
     "status": "deleted"
   }

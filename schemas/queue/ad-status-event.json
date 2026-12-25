@@ -6,18 +6,18 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "adObjectId",
-    "effectiveStatus"
+    "type",
+    "ad_object_id",
+    "effective_status"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "ad.status"
     },
-    "adObjectId": {
-      "$ref": "../common/id.json"
+    "ad_object_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "effectiveStatus": {
+    "effective_status": {
       "type": "string"
     }
   }

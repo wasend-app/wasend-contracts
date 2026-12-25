@@ -1,13 +1,13 @@
 {
   "normal": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "wamid.status1",
     "status": "delivered",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -33,17 +33,18 @@
         "category": "utility",
         "subtype": "example"
       }
-    }
+    },
+    "delivery_layer": "meta"
   },
   "gupshup_v2": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "gs-message-1",
     "status": "failed",
-    "timestamp": "1792633470",
-    "wabaId": "",
-    "phoneNumberId": "",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": null,
+    "phone_number_id": null,
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [],
     "pricing": null,
     "raw": {
@@ -62,14 +63,14 @@
     "delivery_layer": "meta"
   },
   "gupshup_v3": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "gs-message-2",
     "status": "delivered",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -100,31 +101,32 @@
     "delivery_layer": "gupshup"
   },
   "sandbox": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "wamid.sandbox1",
     "status": "read",
-    "timestamp": "1792633470",
-    "wabaId": "",
-    "phoneNumberId": "",
-    "recipientPhone": null,
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": null,
+    "phone_number_id": null,
+    "recipient_phone": null,
+    "recipient_bsuid": null,
     "contacts": [],
     "pricing": {
       "billable": true,
       "category": "marketing",
       "pricing_model": "CBP"
     },
-    "raw": {}
+    "raw": {},
+    "delivery_layer": "meta"
   },
   "future_provider_status": {
-    "kind": "message.status",
+    "type": "message.status",
     "wamid": "wamid.status1",
     "status": "played",
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "recipientPhone": "15551234567",
-    "recipientBsuid": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -150,6 +152,7 @@
         "category": "utility",
         "subtype": "example"
       }
-    }
+    },
+    "delivery_layer": "meta"
   }
 }

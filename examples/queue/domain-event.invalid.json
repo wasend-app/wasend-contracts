@@ -1,80 +1,90 @@
 {
   "message.status": {
-    "kind": "message.status"
+    "type": "message.status"
   },
   "message.incoming": {
-    "kind": "message.incoming"
+    "type": "message.incoming"
   },
   "message.admitted": {
-    "kind": "message.admitted"
+    "type": "message.admitted"
   },
   "lead.capture": {
-    "kind": "lead.capture"
+    "type": "lead.capture"
   },
   "user.preference": {
-    "kind": "user.preference"
+    "type": "user.preference"
   },
   "template.status": {
-    "kind": "template.status"
+    "type": "template.status",
+    "occurred_at": null
   },
   "template.components": {
-    "kind": "template.components"
+    "type": "template.components"
   },
   "template.quality": {
-    "kind": "template.quality"
+    "type": "template.quality"
   },
   "template.category": {
-    "kind": "template.category"
+    "type": "template.category"
   },
   "account.update": {
-    "kind": "account.update"
+    "type": "account.update"
   },
   "business.capability": {
-    "kind": "business.capability"
+    "type": "business.capability"
   },
   "business.username": {
-    "kind": "business.username"
+    "type": "business.username"
   },
   "phone.quality": {
-    "kind": "phone.quality"
+    "type": "phone.quality"
   },
-  "phone.nameUpdate": {
-    "kind": "phone.nameUpdate"
+  "phone.name_update": {
+    "type": "phone.name_update"
   },
-  "user.idUpdate": {
-    "kind": "user.idUpdate"
+  "user.id_update": {
+    "type": "user.id_update"
   },
-  "bsp.statusChange": {
-    "kind": "bsp.statusChange"
+  "bsp.status_change": {
+    "type": "bsp.status_change"
   },
   "coexistence.history": {
-    "kind": "coexistence.history"
+    "type": "coexistence.history"
   },
-  "coexistence.mediaAsset": {
-    "kind": "coexistence.mediaAsset"
+  "coexistence.media_asset": {
+    "type": "coexistence.media_asset"
   },
-  "coexistence.mediaRetry": {
-    "kind": "coexistence.mediaRetry"
+  "coexistence.media_retry": {
+    "type": "coexistence.media_retry"
   },
   "message.echo": {
-    "kind": "message.echo"
+    "type": "message.echo"
   },
   "ad.status": {
-    "kind": "ad.status"
+    "type": "ad.status"
   },
   "ad.status_changed": {
-    "kind": "ad.status_changed"
+    "type": "ad.status_changed"
   },
   "catalog.batch_finished": {
-    "kind": "catalog.batch_finished"
+    "type": "catalog.batch_finished"
   },
   "message.clicked": {
-    "kind": "message.clicked"
+    "type": "message.clicked"
   },
   "order.converted": {
-    "kind": "order.converted"
+    "type": "order.converted"
   },
   "unknown_kind": {
-    "kind": "message.unknown"
+    "type": "message.unknown"
+  },
+  "push.deliver": {
+    "type": "push.deliver"
+  },
+  "push.retry": {
+    "type": "push.retry"
+  },
+  "phone.revoked": {
+    "type": "phone.revoked"
   }
 }

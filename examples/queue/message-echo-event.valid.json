@@ -1,8 +1,8 @@
 {
   "normal": {
-    "kind": "message.echo",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
+    "type": "message.echo",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
     "echoes": [
       {
         "id": "wamid.echo1",

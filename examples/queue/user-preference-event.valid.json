@@ -1,22 +1,22 @@
 {
   "normal": {
-    "kind": "user.preference",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "waId": "15551234567",
+    "type": "user.preference",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wa_id": "15551234567",
     "bsuid": null,
     "category": "marketing_messages",
     "value": "stop",
-    "timestamp": null
+    "occurred_at": null
   },
   "future_provider_value": {
-    "kind": "user.preference",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "waId": "15551234567",
+    "type": "user.preference",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wa_id": "15551234567",
     "bsuid": null,
     "category": "marketing_messages",
     "value": "new_value",
-    "timestamp": "1792633470"
+    "occurred_at": "2026-10-22T01:44:30Z"
   }
 }

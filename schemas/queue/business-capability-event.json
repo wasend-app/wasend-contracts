@@ -6,27 +6,26 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "maxDailyConversationsPerBusiness",
-    "maxPhoneNumbersPerWaba"
+    "type",
+    "waba_id",
+    "max_daily_conversations_per_business",
+    "max_phone_numbers_per_waba"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "business.capability"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "maxDailyConversationsPerBusiness": {
+    "max_daily_conversations_per_business": {
       "type": [
         "number",
         "null"
       ],
       "description": "Null when Meta supplies no daily conversation limit."
     },
-    "maxPhoneNumbersPerWaba": {
+    "max_phone_numbers_per_waba": {
       "type": [
         "number",
         "null"

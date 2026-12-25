@@ -6,27 +6,26 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "templateId",
+    "type",
+    "waba_id",
+    "template_id",
     "score",
-    "previousScore"
+    "previous_score"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "template.quality"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "templateId": {
-      "$ref": "../common/id.json"
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "score": {
       "type": "string"
     },
-    "previousScore": {
+    "previous_score": {
       "type": [
         "string",
         "null"

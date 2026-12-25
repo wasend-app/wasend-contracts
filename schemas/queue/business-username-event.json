@@ -6,22 +6,30 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "displayPhoneNumber",
+    "type",
+    "waba_id",
+    "phone_number",
     "username",
     "status"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "business.username"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "displayPhoneNumber": {
-      "type": "string"
+    "phone_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Business phone number as Meta sends it in display_phone_number, used to find the phone row. Null when Meta sends no phone metadata."
     },
     "username": {
       "type": [

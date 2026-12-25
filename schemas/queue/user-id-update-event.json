@@ -6,17 +6,16 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
+    "type",
+    "waba_id",
     "updates"
   ],
   "properties": {
-    "kind": {
-      "const": "user.idUpdate"
+    "type": {
+      "const": "user.id_update"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "updates": {
       "type": "array",
@@ -24,22 +23,26 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "waId",
-          "previousBsuid",
-          "currentBsuid"
+          "wa_id",
+          "previous_bsuid",
+          "current_bsuid"
         ],
         "properties": {
-          "waId": {
-            "type": [
-              "string",
-              "null"
+          "wa_id": {
+            "anyOf": [
+              {
+                "$ref": "../common/id.json#/$defs/numeric"
+              },
+              {
+                "type": "null"
+              }
             ],
             "description": "Null when Meta supplies no WhatsApp id."
           },
-          "previousBsuid": {
+          "previous_bsuid": {
             "$ref": "../common/id.json"
           },
-          "currentBsuid": {
+          "current_bsuid": {
             "$ref": "../common/id.json"
           }
         }

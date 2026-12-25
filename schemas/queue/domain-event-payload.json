@@ -9,27 +9,25 @@
     "wasend-telemetry",
     "wasend-go"
   ],
-  "description": "The version 1 queue body used by DomainEvent producers.",
+  "description": "The version 2 queue body every DomainEvent producer sends.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "v",
-    "taskId",
-    "enqueuedAt",
+    "task_id",
+    "enqueued_at",
     "event"
   ],
   "properties": {
     "v": {
-      "const": 1
+      "const": 2
     },
-    "taskId": {
+    "task_id": {
       "$ref": "../common/id.json",
       "description": "Producer task label for logging. It is not a deduplication key."
     },
-    "enqueuedAt": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Unix epoch milliseconds from Date.now()."
+    "enqueued_at": {
+      "$ref": "../common/timestamp.json"
     },
     "event": {
       "$ref": "domain-event.json"

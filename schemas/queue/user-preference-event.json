@@ -6,39 +6,44 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "phoneNumberId",
-    "waId",
+    "type",
+    "waba_id",
+    "phone_number_id",
+    "wa_id",
     "bsuid",
     "category",
     "value",
-    "timestamp"
+    "occurred_at"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "user.preference"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "phoneNumberId": {
-      "type": "string",
-      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "waId": {
-      "type": [
-        "string",
-        "null"
+    "wa_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
       ],
       "description": "Null when Meta supplies no WhatsApp id."
     },
     "bsuid": {
       "anyOf": [
-        { "$ref": "../common/id.json" },
-        { "const": "" },
-        { "type": "null" }
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
       ],
       "description": "Null when Meta supplies no business-scoped user id."
     },
@@ -49,17 +54,16 @@
       "type": "string",
       "description": "Preference value forwarded from Meta. Stop and resume are the declared application values."
     },
-    "timestamp": {
+    "occurred_at": {
       "anyOf": [
         {
-          "type": "string",
-          "description": "Unix seconds on the current wire, carried as a string."
+          "$ref": "../common/timestamp.json"
         },
         {
           "type": "null"
         }
       ],
-      "description": "Null when Meta omits the preference time. Otherwise the gateway stringifies the upstream value."
+      "description": "Null when Meta omits the preference time."
     }
   }
 }

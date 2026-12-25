@@ -9,21 +9,21 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "eventId",
+    "type",
+    "event_id",
     "wsclid",
-    "occurredAt",
-    "userAgent",
+    "occurred_at",
+    "user_agent",
     "country",
     "source",
     "button",
     "url"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "message.clicked"
     },
-    "eventId": {
+    "event_id": {
       "$ref": "../common/id.json"
     },
     "wsclid": {
@@ -31,10 +31,10 @@
       "type": "string",
       "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
     },
-    "occurredAt": {
+    "occurred_at": {
       "$ref": "../common/timestamp.json"
     },
-    "userAgent": {
+    "user_agent": {
       "type": "string",
       "maxLength": 512
     },

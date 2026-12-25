@@ -6,20 +6,21 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
+    "type",
     "wamid",
     "status",
-    "timestamp",
-    "wabaId",
-    "phoneNumberId",
-    "recipientPhone",
-    "recipientBsuid",
+    "occurred_at",
+    "waba_id",
+    "phone_number_id",
+    "recipient_phone",
+    "recipient_bsuid",
     "contacts",
     "pricing",
-    "raw"
+    "raw",
+    "delivery_layer"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "message.status"
     },
     "wamid": {
@@ -29,26 +30,39 @@
       "type": "string",
       "description": "Provider status. The gateway forwards upstream strings without an enum check."
     },
-    "timestamp": {
-      "type": "string",
-      "description": "Unix seconds on the current wire, carried as a string."
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the provider sends no WABA id (Gupshup v2 and the sandbox)."
     },
-    "phoneNumberId": {
-      "type": "string",
-      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    "phone_number_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the provider sends no phone metadata (Gupshup v2 and the sandbox)."
     },
-    "recipientPhone": {
+    "recipient_phone": {
       "type": [
         "string",
         "null"
       ],
       "description": "Null when the provider supplies no recipient phone."
     },
-    "recipientBsuid": {
+    "recipient_bsuid": {
       "type": [
         "string",
         "null"
@@ -89,7 +103,7 @@
         "gupshup",
         "meta"
       ],
-      "description": "Gupshup sets the layer. The Meta and sandbox producers omit it."
+      "description": "Layer that reported the status: meta for Meta and the sandbox, gupshup when Gupshup relays it."
     }
   }
 }

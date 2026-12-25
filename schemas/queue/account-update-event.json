@@ -6,29 +6,28 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
+    "type",
+    "waba_id",
     "event",
-    "eventTime",
-    "banInfo",
-    "violationType",
+    "occurred_at",
+    "ban_info",
+    "violation_type",
     "raw"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "account.update"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "event": {
       "type": "string"
     },
-    "eventTime": {
+    "occurred_at": {
       "$ref": "../common/timestamp.json"
     },
-    "banInfo": {
+    "ban_info": {
       "anyOf": [
         {
           "type": "object",
@@ -60,7 +59,7 @@
       ],
       "description": "Null when Meta supplies no ban_info object."
     },
-    "violationType": {
+    "violation_type": {
       "type": [
         "string",
         "null"

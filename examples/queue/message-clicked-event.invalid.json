@@ -1,20 +1,20 @@
 {
   "missing_required_field": {
-    "kind": "message.clicked",
+    "type": "message.clicked",
     "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-    "occurredAt": "2026-10-22T01:44:30.000Z",
-    "userAgent": "Example Browser",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "user_agent": "Example Browser",
     "country": "IN",
     "source": "go",
     "button": null,
     "url": "example.myshopify.com/products/widget"
   },
   "unexpected_event_field": {
-    "kind": "message.clicked",
-    "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+    "type": "message.clicked",
+    "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
     "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-    "occurredAt": "2026-10-22T01:44:30.000Z",
-    "userAgent": "Example Browser",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "user_agent": "Example Browser",
     "country": "IN",
     "source": "go",
     "button": null,
@@ -22,21 +22,21 @@
     "unexpected": true
   },
   "missing_button": {
-    "kind": "message.clicked",
-    "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+    "type": "message.clicked",
+    "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
     "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-    "occurredAt": "2026-10-22T01:44:30.000Z",
-    "userAgent": "Example Browser",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "user_agent": "Example Browser",
     "country": "IN",
     "source": "go",
     "url": "example.myshopify.com/products/widget"
   },
   "missing_url": {
-    "kind": "message.clicked",
-    "eventId": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+    "type": "message.clicked",
+    "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
     "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
-    "occurredAt": "2026-10-22T01:44:30.000Z",
-    "userAgent": "Example Browser",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "user_agent": "Example Browser",
     "country": "IN",
     "source": "go",
     "button": null

@@ -1,13 +1,13 @@
 {
   "missing_required_field": {
-    "kind": "account.update",
+    "type": "account.update",
     "event": "ACCOUNT_RESTRICTION",
-    "eventTime": "2026-10-22T01:44:30.000Z",
-    "banInfo": {
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "ban_info": {
       "state": null,
       "date": "1792633470"
     },
-    "violationType": null,
+    "violation_type": null,
     "raw": {
       "event": "ACCOUNT_RESTRICTION",
       "ban_info": {
@@ -16,15 +16,15 @@
     }
   },
   "unexpected_event_field": {
-    "kind": "account.update",
-    "wabaId": "123456",
+    "type": "account.update",
+    "waba_id": "123456",
     "event": "ACCOUNT_RESTRICTION",
-    "eventTime": "2026-10-22T01:44:30.000Z",
-    "banInfo": {
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "ban_info": {
       "state": null,
       "date": "1792633470"
     },
-    "violationType": null,
+    "violation_type": null,
     "raw": {
       "event": "ACCOUNT_RESTRICTION",
       "ban_info": {
@@ -34,16 +34,16 @@
     "unexpected": true
   },
   "extra_ban_field": {
-    "kind": "account.update",
-    "wabaId": "123456",
+    "type": "account.update",
+    "waba_id": "123456",
     "event": "ACCOUNT_RESTRICTION",
-    "eventTime": "2026-10-22T01:44:30.000Z",
-    "banInfo": {
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "ban_info": {
       "state": null,
       "date": "1792633470",
       "unexpected": true
     },
-    "violationType": null,
+    "violation_type": null,
     "raw": {
       "event": "ACCOUNT_RESTRICTION",
       "ban_info": {

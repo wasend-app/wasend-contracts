@@ -6,21 +6,21 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
+    "type",
     "provider",
-    "appId",
+    "app_id",
     "status",
     "reason",
-    "resetOnboarding"
+    "reset_onboarding"
   ],
   "properties": {
-    "kind": {
-      "const": "bsp.statusChange"
+    "type": {
+      "const": "bsp.status_change"
     },
     "provider": {
       "const": "gupshup"
     },
-    "appId": {
+    "app_id": {
       "$ref": "../common/id.json"
     },
     "status": {
@@ -32,7 +32,7 @@
     "reason": {
       "type": "string"
     },
-    "resetOnboarding": {
+    "reset_onboarding": {
       "const": false
     }
   }

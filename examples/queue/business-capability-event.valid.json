@@ -1,8 +1,8 @@
 {
   "normal": {
-    "kind": "business.capability",
-    "wabaId": "123456",
-    "maxDailyConversationsPerBusiness": 1000,
-    "maxPhoneNumbersPerWaba": null
+    "type": "business.capability",
+    "waba_id": "123456",
+    "max_daily_conversations_per_business": 1000,
+    "max_phone_numbers_per_waba": null
   }
 }

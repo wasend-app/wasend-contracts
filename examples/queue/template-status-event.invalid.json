@@ -1,64 +1,68 @@
 {
   "missing_required_field": {
-    "kind": "template.status",
-    "templateId": "712345",
-    "templateName": "",
-    "templateLanguage": "",
-    "templateCategory": "",
+    "type": "template.status",
+    "template_id": "712345",
+    "template_name": "",
+    "template_language": "",
+    "template_category": "",
     "event": "APPROVED",
     "reason": null,
-    "rejectionInfo": null
+    "rejection_info": null,
+    "occurred_at": null
   },
   "unexpected_event_field": {
-    "kind": "template.status",
-    "wabaId": "123456",
-    "templateId": "712345",
-    "templateName": "",
-    "templateLanguage": "",
-    "templateCategory": "",
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": "",
+    "template_language": "",
+    "template_category": "",
     "event": "APPROVED",
     "reason": null,
-    "rejectionInfo": null,
-    "unexpected": true
+    "rejection_info": null,
+    "unexpected": true,
+    "occurred_at": null
   },
   "extra_disable_field": {
-    "kind": "template.status",
-    "wabaId": "123456",
-    "templateId": "712345",
-    "templateName": "",
-    "templateLanguage": "",
-    "templateCategory": "",
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": "",
+    "template_language": "",
+    "template_category": "",
     "event": "APPROVED",
     "reason": null,
-    "rejectionInfo": null,
-    "disableInfo": {
+    "rejection_info": null,
+    "disable_info": {
       "disable_date": 1792637070,
       "unexpected": true
-    }
+    },
+    "occurred_at": null
   },
   "extra_rejection_field": {
-    "kind": "template.status",
-    "wabaId": "123456",
-    "templateId": "712345",
-    "templateName": "",
-    "templateLanguage": "",
-    "templateCategory": "",
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": "",
+    "template_language": "",
+    "template_category": "",
     "event": "APPROVED",
     "reason": null,
-    "rejectionInfo": {
+    "rejection_info": {
       "unexpected": true
-    }
+    },
+    "occurred_at": null
   },
-  "null_disable_info": {
-    "kind": "template.status",
-    "wabaId": "123456",
-    "templateId": "712345",
-    "templateName": "",
-    "templateLanguage": "",
-    "templateCategory": "",
+  "missing_disable_info": {
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": "",
+    "template_language": "",
+    "template_category": "",
     "event": "APPROVED",
     "reason": null,
-    "rejectionInfo": null,
-    "disableInfo": null
+    "rejection_info": null,
+    "occurred_at": null
   }
 }

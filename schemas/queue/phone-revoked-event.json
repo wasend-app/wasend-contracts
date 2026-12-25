@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/phone-revoked-event.json",
+  "title": "PhoneRevokedEvent",
+  "x-producer": "wasend-webhook",
+  "description": "Webhook tells chatapp a phone number was removed, so its open inboxes close.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "phone_number_id"
+  ],
+  "properties": {
+    "type": {
+      "const": "phone.revoked"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    }
+  }
+}

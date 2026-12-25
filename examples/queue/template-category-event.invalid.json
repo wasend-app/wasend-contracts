@@ -1,18 +1,18 @@
 {
   "missing_required_field": {
-    "kind": "template.category",
-    "templateId": "712345",
-    "newCategory": "marketing",
-    "previousCategory": "UTILITY",
-    "correctCategory": null
+    "type": "template.category",
+    "template_id": "712345",
+    "new_category": "marketing",
+    "previous_category": "UTILITY",
+    "correct_category": null
   },
   "unexpected_event_field": {
-    "kind": "template.category",
-    "wabaId": "123456",
-    "templateId": "712345",
-    "newCategory": "marketing",
-    "previousCategory": "UTILITY",
-    "correctCategory": null,
+    "type": "template.category",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "new_category": "marketing",
+    "previous_category": "UTILITY",
+    "correct_category": null,
     "unexpected": true
   }
 }

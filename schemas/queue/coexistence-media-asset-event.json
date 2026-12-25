@@ -6,22 +6,20 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "phoneNumberId",
+    "type",
+    "waba_id",
+    "phone_number_id",
     "messages"
   ],
   "properties": {
-    "kind": {
-      "const": "coexistence.mediaAsset"
+    "type": {
+      "const": "coexistence.media_asset"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "phoneNumberId": {
-      "type": "string",
-      "description": "Phone number id as supplied by the provider. An empty string means the producer had no phone metadata."
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "messages": {
       "type": "array",

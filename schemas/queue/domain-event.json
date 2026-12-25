@@ -9,10 +9,10 @@
     "wasend-telemetry",
     "wasend-go"
   ],
-  "description": "The queue v1 event union discriminated by the kind emitted by its producer.",
+  "description": "Every event a queue carries, discriminated by type.",
   "type": "object",
   "discriminator": {
-    "propertyName": "kind"
+    "propertyName": "type"
   },
   "oneOf": [
     {
@@ -89,6 +89,15 @@
     },
     {
       "$ref": "order-converted-event.json"
+    },
+    {
+      "$ref": "push-deliver-event.json"
+    },
+    {
+      "$ref": "push-retry-event.json"
+    },
+    {
+      "$ref": "phone-revoked-event.json"
     }
   ]
 }

@@ -1,17 +1,17 @@
 {
   "missing_required_field": {
-    "kind": "message.admitted",
-    "type": "text",
+    "type": "message.admitted",
+    "message_type": "text",
     "from": "15551234567",
-    "fromBsuid": null,
-    "fromParentBsuid": null,
-    "senderUsername": null,
-    "senderName": "Taylor",
-    "groupId": null,
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "displayPhoneNumber": "+1 555 123 0000",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -29,7 +29,7 @@
         "body": "Hello"
       }
     },
-    "rawValue": {
+    "raw_value": {
       "messaging_product": "whatsapp",
       "metadata": {
         "phone_number_id": "987654",
@@ -56,22 +56,22 @@
       ]
     },
     "standby": false,
-    "shopId": "123456789"
+    "shop_id": "123456789"
   },
   "unexpected_event_field": {
-    "kind": "message.admitted",
-    "messageId": "wamid.message1",
-    "type": "text",
+    "type": "message.admitted",
+    "message_type": "text",
+    "message_id": "wamid.message1",
     "from": "15551234567",
-    "fromBsuid": null,
-    "fromParentBsuid": null,
-    "senderUsername": null,
-    "senderName": "Taylor",
-    "groupId": null,
-    "timestamp": "1792633470",
-    "wabaId": "123456",
-    "phoneNumberId": "987654",
-    "displayPhoneNumber": "+1 555 123 0000",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
     "contacts": [
       {
         "wa_id": "15551234567",
@@ -89,7 +89,7 @@
         "body": "Hello"
       }
     },
-    "rawValue": {
+    "raw_value": {
       "messaging_product": "whatsapp",
       "metadata": {
         "phone_number_id": "987654",
@@ -116,7 +116,7 @@
       ]
     },
     "standby": false,
-    "shopId": "123456789",
+    "shop_id": "123456789",
     "unexpected": true
   }
 }

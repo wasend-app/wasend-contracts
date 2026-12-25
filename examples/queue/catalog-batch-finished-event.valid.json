@@ -1,6 +1,6 @@
 {
   "normal": {
-    "kind": "catalog.batch_finished",
-    "catalogId": "402345"
+    "type": "catalog.batch_finished",
+    "catalog_id": "402345"
   }
 }

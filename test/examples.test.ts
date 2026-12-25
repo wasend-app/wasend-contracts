@@ -69,15 +69,15 @@ describe('examples', () => {
       oneOf: { $ref: string }[]
     }
     const variants = queueSchemas.filter(({ base }) => base.endsWith('-event') && base !== 'domain-event')
-    const kinds = variants.map(({ schema }) => schema.properties.kind.const as string)
-    const eventKinds = (values: Cases) => Object.values(values).map((value) => (value as { kind: string }).kind)
-    const envelopeKinds = (values: Cases) => Object.values(values).map((value) => (value as { event?: { kind: string } }).event?.kind)
+    const kinds = variants.map(({ schema }) => schema.properties.type.const as string)
+    const eventKinds = (values: Cases) => Object.values(values).map((value) => (value as { type: string }).type)
+    const envelopeKinds = (values: Cases) => Object.values(values).map((value) => (value as { event?: { type: string } }).event?.type)
 
-    expect(union.discriminator).toEqual({ propertyName: 'kind' })
+    expect(union.discriminator).toEqual({ propertyName: 'type' })
     expect(union.oneOf.map(({ $ref }) => $ref).sort()).toEqual(variants.map(({ base }) => `${base}.json`).sort())
-    expect(new Set(kinds).size).toBe(25)
+    expect(new Set(kinds).size).toBe(28)
     for (const { base, schema } of variants) {
-      expect(new Set(eventKinds(casesOf('queue', base, 'valid')))).toEqual(new Set([schema.properties.kind.const]))
+      expect(new Set(eventKinds(casesOf('queue', base, 'valid')))).toEqual(new Set([schema.properties.type.const]))
     }
     for (const kind of ['valid', 'invalid'] as const) {
       expect(eventKinds(casesOf('queue', 'domain-event', kind))).toEqual(expect.arrayContaining(kinds))

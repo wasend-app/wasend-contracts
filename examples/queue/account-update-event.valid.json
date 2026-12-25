@@ -1,14 +1,14 @@
 {
   "normal": {
-    "kind": "account.update",
-    "wabaId": "123456",
+    "type": "account.update",
+    "waba_id": "123456",
     "event": "ACCOUNT_RESTRICTION",
-    "eventTime": "2026-10-22T01:44:30.000Z",
-    "banInfo": {
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "ban_info": {
       "state": null,
       "date": "1792633470"
     },
-    "violationType": null,
+    "violation_type": null,
     "raw": {
       "event": "ACCOUNT_RESTRICTION",
       "ban_info": {

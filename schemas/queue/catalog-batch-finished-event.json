@@ -6,15 +6,15 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "catalogId"
+    "type",
+    "catalog_id"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "catalog.batch_finished"
     },
-    "catalogId": {
-      "$ref": "../common/id.json"
+    "catalog_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     }
   }
 }

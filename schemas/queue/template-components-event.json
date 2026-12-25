@@ -6,20 +6,19 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "templateId"
+    "type",
+    "waba_id",
+    "template_id"
   ],
   "properties": {
-    "kind": {
+    "type": {
       "const": "template.components"
     },
-    "wabaId": {
-      "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     },
-    "templateId": {
-      "$ref": "../common/id.json"
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
     }
   }
 }

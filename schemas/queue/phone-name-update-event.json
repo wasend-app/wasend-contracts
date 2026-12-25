@@ -6,23 +6,24 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "kind",
-    "wabaId",
-    "displayPhoneNumber",
+    "type",
+    "waba_id",
+    "phone_number",
     "decision",
-    "requestedVerifiedName",
-    "rejectionReason"
+    "requested_verified_name",
+    "rejection_reason"
   ],
   "properties": {
-    "kind": {
-      "const": "phone.nameUpdate"
+    "type": {
+      "const": "phone.name_update"
     },
-    "wabaId": {
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
       "type": "string",
-      "description": "WABA id as supplied by the upstream producer."
-    },
-    "displayPhoneNumber": {
-      "type": "string"
+      "minLength": 1,
+      "description": "Business phone number as Meta sends it in display_phone_number, used to find the phone row."
     },
     "decision": {
       "enum": [
@@ -31,14 +32,14 @@
       ],
       "x-drift": "D3"
     },
-    "requestedVerifiedName": {
+    "requested_verified_name": {
       "type": [
         "string",
         "null"
       ],
       "description": "Null when Meta supplies no requested verified name."
     },
-    "rejectionReason": {
+    "rejection_reason": {
       "type": [
         "string",
         "null"

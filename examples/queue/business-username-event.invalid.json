@@ -1,14 +1,14 @@
 {
   "missing_required_field": {
-    "kind": "business.username",
-    "displayPhoneNumber": "",
+    "type": "business.username",
+    "phone_number": null,
     "username": null,
     "status": "deleted"
   },
   "unexpected_event_field": {
-    "kind": "business.username",
-    "wabaId": "123456",
-    "displayPhoneNumber": "",
+    "type": "business.username",
+    "waba_id": "123456",
+    "phone_number": null,
     "username": null,
     "status": "deleted",
     "unexpected": true

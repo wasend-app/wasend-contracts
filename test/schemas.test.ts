@@ -224,7 +224,7 @@ describe('schemas', () => {
     for (const { domain, base, schema } of contracts)
       walk(schema, (node, path) => {
         for (const key of Object.keys((node.properties ?? {}) as Node)) {
-        if (key === 'kind' && (unionsByKind.includes(base) || domain === 'queue')) continue
+          if (key === 'kind' && unionsByKind.includes(base)) continue
           if (key === 'link' && domain === 'interactive') continue
           if (((node.properties as Record<string, Node>)[key] as Node)['x-drift']) continue
           expect(banned, `${base}${path}/${key}`).not.toContain(key)

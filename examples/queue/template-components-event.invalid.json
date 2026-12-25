@@ -1,12 +1,12 @@
 {
   "missing_required_field": {
-    "kind": "template.components",
-    "templateId": "712345"
+    "type": "template.components",
+    "template_id": "712345"
   },
   "unexpected_event_field": {
-    "kind": "template.components",
-    "wabaId": "123456",
-    "templateId": "712345",
+    "type": "template.components",
+    "waba_id": "123456",
+    "template_id": "712345",
     "unexpected": true
   }
 }
