@@ -1,0 +1,6 @@
+{
+  "normal": {
+    "type": "phone.revoked",
+    "phone_number_id": "109876543210987"
+  }
+}

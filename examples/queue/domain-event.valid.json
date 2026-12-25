@@ -1,0 +1,457 @@
+{
+  "message.status": {
+    "type": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567",
+      "pricing": {
+        "billable": true,
+        "pricing_model": "PMP",
+        "category": "utility",
+        "subtype": "example"
+      }
+    },
+    "delivery_layer": "meta"
+  },
+  "message.incoming": {
+    "type": "message.incoming",
+    "message_type": "text",
+    "message_id": "wamid.message1",
+    "from": "15551234567",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "raw_value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false
+  },
+  "message.admitted": {
+    "type": "message.admitted",
+    "message_type": "text",
+    "message_id": "wamid.message1",
+    "from": "15551234567",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "raw_value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false,
+    "shop_id": "123456789"
+  },
+  "lead.capture": {
+    "type": "lead.capture",
+    "message_type": "text",
+    "message_id": "wamid.message1",
+    "from": "15551234567",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "raw_value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false,
+    "shop_id": "123456789",
+    "contact_id": "contact_1",
+    "acquisition": {
+      "source": "whatsapp",
+      "ad_id": null
+    }
+  },
+  "user.preference": {
+    "type": "user.preference",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wa_id": "15551234567",
+    "bsuid": null,
+    "category": "marketing_messages",
+    "value": "stop",
+    "occurred_at": null
+  },
+  "template.status": {
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": null,
+    "template_language": null,
+    "template_category": null,
+    "event": "APPROVED",
+    "reason": null,
+    "rejection_info": null,
+    "occurred_at": null,
+    "disable_info": null
+  },
+  "template.components": {
+    "type": "template.components",
+    "waba_id": "123456",
+    "template_id": "712345"
+  },
+  "template.quality": {
+    "type": "template.quality",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "score": "GREEN",
+    "previous_score": null
+  },
+  "template.category": {
+    "type": "template.category",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "new_category": "marketing",
+    "previous_category": "UTILITY",
+    "correct_category": null
+  },
+  "account.update": {
+    "type": "account.update",
+    "waba_id": "123456",
+    "event": "ACCOUNT_RESTRICTION",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "ban_info": {
+      "state": null,
+      "date": "1792633470"
+    },
+    "violation_type": null,
+    "raw": {
+      "event": "ACCOUNT_RESTRICTION",
+      "ban_info": {
+        "waba_ban_date": "1792633470"
+      }
+    }
+  },
+  "business.capability": {
+    "type": "business.capability",
+    "waba_id": "123456",
+    "max_daily_conversations_per_business": 1000,
+    "max_phone_numbers_per_waba": null
+  },
+  "business.username": {
+    "type": "business.username",
+    "waba_id": "123456",
+    "phone_number": null,
+    "username": null,
+    "status": "deleted"
+  },
+  "phone.quality": {
+    "type": "phone.quality",
+    "waba_id": "123456",
+    "phone_number": "+1 555 123 0000",
+    "event": null,
+    "tier": "TIER_1K"
+  },
+  "phone.name_update": {
+    "type": "phone.name_update",
+    "waba_id": "123456",
+    "phone_number": "+1 555 123 0000",
+    "decision": "APPROVED",
+    "requested_verified_name": "Example Store",
+    "rejection_reason": null
+  },
+  "user.id_update": {
+    "type": "user.id_update",
+    "waba_id": "123456",
+    "updates": [
+      {
+        "wa_id": null,
+        "previous_bsuid": "previous-user-id",
+        "current_bsuid": "current-user-id"
+      }
+    ]
+  },
+  "bsp.status_change": {
+    "type": "bsp.status_change",
+    "provider": "gupshup",
+    "app_id": "gupshup-app-1",
+    "status": "suspended",
+    "reason": "ACCOUNT_RESTRICTION: Account suspended",
+    "reset_onboarding": false
+  },
+  "coexistence.history": {
+    "type": "coexistence.history",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phase": 1,
+    "chunk_order": 0,
+    "progress": 25,
+    "declined": false,
+    "threads": [
+      {
+        "id": "15551234567",
+        "messages": [
+          {
+            "id": "wamid.history1",
+            "timestamp": "1792633470",
+            "type": "text",
+            "from": "15551234567",
+            "text": {
+              "body": "Hello"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "coexistence.media_asset": {
+    "type": "coexistence.media_asset",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "messages": [
+      {
+        "id": "wamid.history1",
+        "type": "image",
+        "image": {
+          "id": "802345"
+        }
+      }
+    ]
+  },
+  "coexistence.media_retry": {
+    "type": "coexistence.media_retry",
+    "media_type": "image",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wamid": "wamid.echo1",
+    "asset_id": "802345",
+    "contact_id": "15551234567",
+    "media": {
+      "caption": "Example"
+    }
+  },
+  "message.echo": {
+    "type": "message.echo",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "echoes": [
+      {
+        "id": "wamid.echo1",
+        "timestamp": "1792633470",
+        "type": "image",
+        "from": "15551230000",
+        "to": "15551234567",
+        "image": {
+          "id": "802345",
+          "caption": "Example"
+        }
+      }
+    ]
+  },
+  "ad.status": {
+    "type": "ad.status",
+    "ad_object_id": "602345",
+    "effective_status": "WITH_ISSUES"
+  },
+  "ad.status_changed": {
+    "type": "ad.status_changed",
+    "object_id": "602345"
+  },
+  "catalog.batch_finished": {
+    "type": "catalog.batch_finished",
+    "catalog_id": "402345"
+  },
+  "message.clicked": {
+    "type": "message.clicked",
+    "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+    "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+    "occurred_at": "2026-10-22T01:44:30.000Z",
+    "user_agent": "Example Browser",
+    "country": "IN",
+    "source": "go",
+    "button": null,
+    "url": "example.myshopify.com/products/widget"
+  },
+  "order.converted": {
+    "type": "order.converted",
+    "event_id": "order_converted:example.myshopify.com:5123456789",
+    "shop_domain": "example.myshopify.com",
+    "order_id": "5123456789",
+    "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+    "occurred_at": "2026-10-22T01:44:30.000Z"
+  },
+  "push.deliver": {
+    "type": "push.deliver",
+    "message_id": "019f7c2a-1b3c-7d4e-8f90-a1b2c3d4e5f6",
+    "conversation_id": "019f7c2a-0000-7d4e-8f90-a1b2c3d4e5f6",
+    "phone_number_id": "109876543210987",
+    "from_bsuid": null,
+    "contact_phone": "919876543210",
+    "fallback_title": "+91 98765 43210",
+    "body": "Is this available in blue?"
+  },
+  "push.retry": {
+    "type": "push.retry",
+    "message_id": "019f7c2a-1b3c-7d4e-8f90-a1b2c3d4e5f6",
+    "conversation_id": "019f7c2a-0000-7d4e-8f90-a1b2c3d4e5f6",
+    "shop_id": "97030",
+    "title": "Aisha Khan",
+    "body": "Is this available in blue?",
+    "endpoints": [
+      "https://fcm.googleapis.com/fcm/send/abc123"
+    ],
+    "attempt": 2
+  },
+  "phone.revoked": {
+    "type": "phone.revoked",
+    "phone_number_id": "109876543210987"
+  }
+}

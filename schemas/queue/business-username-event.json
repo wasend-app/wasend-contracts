@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/business-username-event.json",
+  "title": "BusinessUsernameEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number",
+    "username",
+    "status"
+  ],
+  "properties": {
+    "type": {
+      "const": "business.username"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Business phone number as Meta sends it in display_phone_number, used to find the phone row. Null when Meta sends no phone metadata."
+    },
+    "username": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the username was deleted or Meta did not supply one."
+    },
+    "status": {
+      "type": "string"
+    }
+  }
+}

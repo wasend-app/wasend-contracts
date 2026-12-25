@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/message-status-event.json",
+  "title": "MessageStatusEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "wamid",
+    "status",
+    "occurred_at",
+    "waba_id",
+    "phone_number_id",
+    "recipient_phone",
+    "recipient_bsuid",
+    "contacts",
+    "pricing",
+    "raw",
+    "delivery_layer"
+  ],
+  "properties": {
+    "type": {
+      "const": "message.status"
+    },
+    "wamid": {
+      "$ref": "../common/id.json"
+    },
+    "status": {
+      "type": "string",
+      "description": "Provider status. The gateway forwards upstream strings without an enum check."
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "waba_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the provider sends no WABA id (Gupshup v2 and the sandbox)."
+    },
+    "phone_number_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the provider sends no phone metadata (Gupshup v2 and the sandbox)."
+    },
+    "recipient_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the provider supplies no recipient phone."
+    },
+    "recipient_bsuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the provider supplies no recipient business-scoped user id."
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "x-passthrough": "meta",
+        "additionalProperties": true,
+        "description": "A provider contact carried through with its original keys."
+      }
+    },
+    "pricing": {
+      "anyOf": [
+        {
+          "type": "object",
+          "x-passthrough": "meta",
+          "additionalProperties": true,
+          "description": "Provider pricing. Gupshup v2 maps its pricing to the Meta-style keys."
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the source does not report pricing."
+    },
+    "raw": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "Provider status payload. Gupshup v2 and sandbox messages synthesize this object."
+    },
+    "delivery_layer": {
+      "enum": [
+        "gupshup",
+        "meta"
+      ],
+      "description": "Layer that reported the status: meta for Meta and the sandbox, gupshup when Gupshup relays it."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "normal": {
+    "type": "user.preference",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wa_id": "15551234567",
+    "bsuid": null,
+    "category": "marketing_messages",
+    "value": "stop",
+    "occurred_at": null
+  },
+  "future_provider_value": {
+    "type": "user.preference",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wa_id": "15551234567",
+    "bsuid": null,
+    "category": "marketing_messages",
+    "value": "new_value",
+    "occurred_at": "2026-10-22T01:44:30Z"
+  }
+}

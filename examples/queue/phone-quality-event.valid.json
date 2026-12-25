@@ -1,0 +1,9 @@
+{
+  "normal": {
+    "type": "phone.quality",
+    "waba_id": "123456",
+    "phone_number": "+1 555 123 0000",
+    "event": null,
+    "tier": "TIER_1K"
+  }
+}

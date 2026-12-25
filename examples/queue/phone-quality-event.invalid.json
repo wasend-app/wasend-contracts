@@ -1,0 +1,16 @@
+{
+  "missing_required_field": {
+    "type": "phone.quality",
+    "phone_number": "+1 555 123 0000",
+    "event": "",
+    "tier": "TIER_1K"
+  },
+  "unexpected_event_field": {
+    "type": "phone.quality",
+    "waba_id": "123456",
+    "phone_number": "+1 555 123 0000",
+    "event": "",
+    "tier": "TIER_1K",
+    "unexpected": true
+  }
+}

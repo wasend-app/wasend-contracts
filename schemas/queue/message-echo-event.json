@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/message-echo-event.json",
+  "title": "MessageEchoEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number_id",
+    "echoes"
+  ],
+  "properties": {
+    "type": {
+      "const": "message.echo"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "echoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "x-passthrough": "meta",
+        "additionalProperties": true,
+        "description": "A Meta SMB message echo carried through with its original fields."
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/lead-capture-event.json",
+  "title": "LeadCaptureEvent",
+  "x-producer": "wasend-webhook",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "message_id",
+    "message_type",
+    "from",
+    "from_bsuid",
+    "from_parent_bsuid",
+    "sender_username",
+    "sender_name",
+    "group_id",
+    "occurred_at",
+    "waba_id",
+    "phone_number_id",
+    "phone_number",
+    "contacts",
+    "message",
+    "raw_value",
+    "standby",
+    "shop_id",
+    "contact_id",
+    "acquisition"
+  ],
+  "properties": {
+    "type": {
+      "const": "lead.capture"
+    },
+    "message_id": {
+      "$ref": "../common/id.json"
+    },
+    "message_type": {
+      "type": "string",
+      "description": "Inbound Meta message type as received, including newly introduced types."
+    },
+    "from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no sender phone."
+    },
+    "from_bsuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no sender business-scoped user id."
+    },
+    "from_parent_bsuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no parent business-scoped user id in the message or contact."
+    },
+    "sender_username": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the first contact profile has no username."
+    },
+    "sender_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the first contact profile has no name."
+    },
+    "group_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta supplies no group id."
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Business phone number as Meta sends it in metadata.display_phone_number."
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "x-passthrough": "meta",
+        "additionalProperties": true,
+        "description": "A provider contact carried through with its original keys."
+      }
+    },
+    "message": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "The inbound Meta message with its original message-type-specific fields."
+    },
+    "raw_value": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "Webhook message change value. Standby is flattened before normalization."
+    },
+    "standby": {
+      "type": "boolean",
+      "description": "True when another app owns the thread."
+    },
+    "shop_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "contact_id": {
+      "$ref": "../common/id.json"
+    },
+    "acquisition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "ad_id"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "ad_id": {
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null when the admission has no attributable ad id."
+        }
+      }
+    }
+  }
+}

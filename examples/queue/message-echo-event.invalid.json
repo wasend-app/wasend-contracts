@@ -1,0 +1,38 @@
+{
+  "missing_required_field": {
+    "type": "message.echo",
+    "phone_number_id": "987654",
+    "echoes": [
+      {
+        "id": "wamid.echo1",
+        "timestamp": "1792633470",
+        "type": "image",
+        "from": "15551230000",
+        "to": "15551234567",
+        "image": {
+          "id": "802345",
+          "caption": "Example"
+        }
+      }
+    ]
+  },
+  "unexpected_event_field": {
+    "type": "message.echo",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "echoes": [
+      {
+        "id": "wamid.echo1",
+        "timestamp": "1792633470",
+        "type": "image",
+        "from": "15551230000",
+        "to": "15551234567",
+        "image": {
+          "id": "802345",
+          "caption": "Example"
+        }
+      }
+    ],
+    "unexpected": true
+  }
+}

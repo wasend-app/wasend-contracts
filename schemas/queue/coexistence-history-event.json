@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/coexistence-history-event.json",
+  "title": "CoexistenceHistoryEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number_id",
+    "phase",
+    "chunk_order",
+    "progress",
+    "declined",
+    "threads"
+  ],
+  "properties": {
+    "type": {
+      "const": "coexistence.history"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phase": {
+      "type": "number"
+    },
+    "chunk_order": {
+      "type": "number"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "declined": {
+      "type": "boolean"
+    },
+    "threads": {
+      "type": "array",
+      "items": {
+        "title": "CoexistenceHistoryThread",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "messages"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common/id.json"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "x-passthrough": "meta",
+              "additionalProperties": true,
+              "description": "A Meta history message carried through with its original fields."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/order-converted-event.json",
+  "title": "OrderConvertedEvent",
+  "x-producer": "wasend-telemetry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "event_id",
+    "shop_domain",
+    "order_id",
+    "wsclid",
+    "occurred_at"
+  ],
+  "properties": {
+    "type": {
+      "const": "order.converted"
+    },
+    "event_id": {
+      "$ref": "../common/id.json"
+    },
+    "shop_domain": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^[a-z0-9][a-z0-9-]*\\.myshopify\\.com$"
+    },
+    "order_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "wsclid": {
+      "$ref": "../common/id.json",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
+    }
+  }
+}

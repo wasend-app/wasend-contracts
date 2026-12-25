@@ -79,7 +79,7 @@ describe('schemas', () => {
         if (typeof drift !== 'string') return
         const doc = join(import.meta.dirname, '..', 'docs', `${domain}-drift.md`)
         const rows = existsSync(doc) ? readFileSync(doc, 'utf8') : ''
-        if (!rows.includes(`| ${drift} |`)) orphans.push(`${domain}/${base}${path}: ${drift}`)
+        if (!new RegExp(`^\\|\\s*${drift}\\s*\\|`, 'm').test(rows)) orphans.push(`${domain}/${base}${path}: ${drift}`)
       })
     expect(orphans).toEqual([])
   })
@@ -96,7 +96,12 @@ describe('schemas', () => {
   })
 
   it('name a producer outside common', () => {
-    for (const { domain, schema } of contracts) expect(PRODUCERS, `${domain}/${schema.$id}`).toContain(schema['x-producer'])
+    for (const { schema } of contracts) {
+      const producers = [schema['x-producer']].flat()
+      expect(producers.length, schema.$id).toBeGreaterThan(0)
+      expect(new Set(producers).size, schema.$id).toBe(producers.length)
+      for (const producer of producers) expect(PRODUCERS, schema.$id).toContain(producer)
+    }
   })
 
   it('give a reason for every nullable value', () => {
@@ -163,7 +168,7 @@ describe('schemas', () => {
   })
 
   it('build every event and frame from the shared envelope, journal frames from the one that says how they were delivered', () => {
-    const parts = contracts.filter(({ base }) => /-(event|frame)$/.test(base) && !['inbox-event', 'socket-frame'].includes(base))
+    const parts = contracts.filter(({ domain, base }) => domain === 'inbox' && /-(event|frame)$/.test(base) && !['inbox-event', 'socket-frame'].includes(base))
     expect(parts.length).toBe(14)
 
     for (const { base, schema } of parts) {

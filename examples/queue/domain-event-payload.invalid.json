@@ -1,0 +1,303 @@
+{
+  "message.status": {
+    "v": 2,
+    "task_id": "[message.status|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.status"
+    }
+  },
+  "message.incoming": {
+    "v": 2,
+    "task_id": "[message.incoming|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.incoming"
+    }
+  },
+  "message.admitted": {
+    "v": 2,
+    "task_id": "[message.admitted|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.admitted"
+    }
+  },
+  "lead.capture": {
+    "v": 2,
+    "task_id": "[lead.capture|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "lead.capture"
+    }
+  },
+  "user.preference": {
+    "v": 2,
+    "task_id": "[user.preference|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "user.preference"
+    }
+  },
+  "template.status": {
+    "v": 2,
+    "task_id": "[template.status|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "template.status",
+      "occurred_at": null
+    }
+  },
+  "template.components": {
+    "v": 2,
+    "task_id": "[template.components|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "template.components"
+    }
+  },
+  "template.quality": {
+    "v": 2,
+    "task_id": "[template.quality|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "template.quality"
+    }
+  },
+  "template.category": {
+    "v": 2,
+    "task_id": "[template.category|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "template.category"
+    }
+  },
+  "account.update": {
+    "v": 2,
+    "task_id": "[account.update|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "account.update"
+    }
+  },
+  "business.capability": {
+    "v": 2,
+    "task_id": "[business.capability|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "business.capability"
+    }
+  },
+  "business.username": {
+    "v": 2,
+    "task_id": "[business.username|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "business.username"
+    }
+  },
+  "phone.quality": {
+    "v": 2,
+    "task_id": "[phone.quality|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "phone.quality"
+    }
+  },
+  "phone.name_update": {
+    "v": 2,
+    "task_id": "[phone.nameUpdate|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "phone.name_update"
+    }
+  },
+  "user.id_update": {
+    "v": 2,
+    "task_id": "[user.idUpdate|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "user.id_update"
+    }
+  },
+  "bsp.status_change": {
+    "v": 2,
+    "task_id": "[bsp.statusChange|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "bsp.status_change"
+    }
+  },
+  "coexistence.history": {
+    "v": 2,
+    "task_id": "[coexistence.history|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "coexistence.history"
+    }
+  },
+  "coexistence.media_asset": {
+    "v": 2,
+    "task_id": "[coexistence.mediaAsset|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "coexistence.media_asset"
+    }
+  },
+  "coexistence.media_retry": {
+    "v": 2,
+    "task_id": "[coexistence.mediaRetry|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "coexistence.media_retry"
+    }
+  },
+  "message.echo": {
+    "v": 2,
+    "task_id": "[message.echo|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.echo"
+    }
+  },
+  "ad.status": {
+    "v": 2,
+    "task_id": "[ad.status|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "ad.status"
+    }
+  },
+  "ad.status_changed": {
+    "v": 2,
+    "task_id": "[ad.status_changed|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "ad.status_changed"
+    }
+  },
+  "catalog.batch_finished": {
+    "v": 2,
+    "task_id": "[catalog.batch_finished|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "catalog.batch_finished"
+    }
+  },
+  "message.clicked": {
+    "v": 2,
+    "task_id": "[message.clicked|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.clicked"
+    }
+  },
+  "order.converted": {
+    "v": 2,
+    "task_id": "[order.converted|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "order.converted"
+    }
+  },
+  "unknown_kind": {
+    "v": 2,
+    "task_id": "[message.unknown|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.unknown"
+    }
+  },
+  "legacy_topic_data": {
+    "task_id": "[messages|08:44:30]",
+    "topic": "messages",
+    "data": {}
+  },
+  "missing_task_id": {
+    "v": 2,
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    }
+  },
+  "missing_enqueued_at": {
+    "v": 2,
+    "task_id": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "event": {
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    }
+  },
+  "unsupported_version": {
+    "v": 1,
+    "task_id": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    }
+  },
+  "unexpected_envelope_field": {
+    "v": 2,
+    "task_id": "[message.clicked|fa2be4e5-a906-4457-8ed0-af1c72324e4f]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "message.clicked",
+      "event_id": "fa2be4e5-a906-4457-8ed0-af1c72324e4f",
+      "wsclid": "c6b7a652-5e27-44c3-88c0-5049302d87f3",
+      "occurred_at": "2026-10-22T01:44:30.000Z",
+      "user_agent": "Example Browser",
+      "country": "IN",
+      "source": "go",
+      "button": null,
+      "url": "example.myshopify.com/products/widget"
+    },
+    "unexpected": true
+  },
+  "push.deliver": {
+    "v": 2,
+    "task_id": "[push.deliver|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "push.deliver"
+    }
+  },
+  "push.retry": {
+    "v": 2,
+    "task_id": "[push.retry|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "push.retry"
+    }
+  },
+  "phone.revoked": {
+    "v": 2,
+    "task_id": "[phone.revoked|08:44:30]",
+    "enqueued_at": "2026-10-22T01:44:30.000Z",
+    "event": {
+      "type": "phone.revoked"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "missing_required_field": {
+    "type": "message.status",
+    "status": "delivered",
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    }
+  },
+  "unexpected_event_field": {
+    "type": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    },
+    "unexpected": true
+  },
+  "missing_pricing": {
+    "type": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    }
+  },
+  "null_delivery_layer": {
+    "type": "message.status",
+    "wamid": "wamid.status1",
+    "status": "delivered",
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "pricing": {
+      "billable": true,
+      "pricing_model": "PMP",
+      "category": "utility",
+      "subtype": "example"
+    },
+    "raw": {
+      "id": "wamid.status1",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    },
+    "delivery_layer": null
+  }
+}

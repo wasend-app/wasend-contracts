@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/phone-name-update-event.json",
+  "title": "PhoneNumberNameUpdateEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number",
+    "decision",
+    "requested_verified_name",
+    "rejection_reason"
+  ],
+  "properties": {
+    "type": {
+      "const": "phone.name_update"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Business phone number as Meta sends it in display_phone_number, used to find the phone row."
+    },
+    "decision": {
+      "enum": [
+        "APPROVED",
+        "REJECTED"
+      ],
+      "x-drift": "D3"
+    },
+    "requested_verified_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no requested verified name."
+    },
+    "rejection_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta provides no rejection reason or reports NONE."
+    }
+  }
+}

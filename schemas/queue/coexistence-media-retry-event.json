@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/coexistence-media-retry-event.json",
+  "title": "CoexistenceMediaRetryEvent",
+  "x-producer": "wasend-chatapp",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number_id",
+    "wamid",
+    "media_type",
+    "asset_id",
+    "contact_id",
+    "media"
+  ],
+  "properties": {
+    "type": {
+      "const": "coexistence.media_retry"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "wamid": {
+      "$ref": "../common/id.json"
+    },
+    "media_type": {
+      "enum": [
+        "image",
+        "video",
+        "audio",
+        "document",
+        "sticker"
+      ]
+    },
+    "asset_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "contact_id": {
+      "$ref": "../common/id.json"
+    },
+    "media": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "The remaining Meta echo media fields after chatapp removes id, url, sha256 and mime_type. The retained fields are copied as received.",
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "id",
+            "url",
+            "sha256",
+            "mime_type"
+          ]
+        }
+      }
+    }
+  }
+}

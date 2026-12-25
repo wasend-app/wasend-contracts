@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/user-id-update-event.json",
+  "title": "UserIdUpdateEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "updates"
+  ],
+  "properties": {
+    "type": {
+      "const": "user.id_update"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "wa_id",
+          "previous_bsuid",
+          "current_bsuid"
+        ],
+        "properties": {
+          "wa_id": {
+            "anyOf": [
+              {
+                "$ref": "../common/id.json#/$defs/numeric"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when Meta supplies no WhatsApp id."
+          },
+          "previous_bsuid": {
+            "$ref": "../common/id.json"
+          },
+          "current_bsuid": {
+            "$ref": "../common/id.json"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

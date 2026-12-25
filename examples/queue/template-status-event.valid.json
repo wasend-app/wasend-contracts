@@ -1,0 +1,46 @@
+{
+  "normal": {
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": null,
+    "template_language": null,
+    "template_category": null,
+    "event": "APPROVED",
+    "reason": null,
+    "rejection_info": null,
+    "occurred_at": null,
+    "disable_info": null
+  },
+  "timed_disable": {
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": null,
+    "template_language": null,
+    "template_category": null,
+    "event": "PENDING_DELETION",
+    "reason": null,
+    "rejection_info": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "disable_info": {
+      "disable_date": "1792637070"
+    }
+  },
+  "partial_rejection": {
+    "type": "template.status",
+    "waba_id": "123456",
+    "template_id": "712345",
+    "template_name": null,
+    "template_language": null,
+    "template_category": null,
+    "event": "REJECTED",
+    "reason": null,
+    "rejection_info": {
+      "reason": null,
+      "recommendation": null
+    },
+    "occurred_at": null,
+    "disable_info": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "missing_required_field": {
+    "type": "business.username",
+    "phone_number": null,
+    "username": null,
+    "status": "deleted"
+  },
+  "unexpected_event_field": {
+    "type": "business.username",
+    "waba_id": "123456",
+    "phone_number": null,
+    "username": null,
+    "status": "deleted",
+    "unexpected": true
+  }
+}

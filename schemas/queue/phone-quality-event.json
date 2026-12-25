@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/phone-quality-event.json",
+  "title": "PhoneNumberQualityEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number",
+    "event",
+    "tier"
+  ],
+  "properties": {
+    "type": {
+      "const": "phone.quality"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Business phone number as Meta sends it in display_phone_number, used to find the phone row."
+    },
+    "event": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits the quality event."
+    },
+    "tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies neither the daily conversation limit nor the current limit."
+    }
+  }
+}

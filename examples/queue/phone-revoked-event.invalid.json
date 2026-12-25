@@ -1,0 +1,10 @@
+{
+  "missing_required_field": {
+    "type": "phone.revoked"
+  },
+  "unexpected_event_field": {
+    "type": "phone.revoked",
+    "phone_number_id": "109876543210987",
+    "unexpected": true
+  }
+}

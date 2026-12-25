@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/domain-event-payload.json",
+  "title": "DomainEventPayload",
+  "x-producer": [
+    "wasend-gateway",
+    "wasend-webhook",
+    "wasend-chatapp",
+    "wasend-telemetry",
+    "wasend-go"
+  ],
+  "description": "The version 2 queue body every DomainEvent producer sends.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "task_id",
+    "enqueued_at",
+    "event"
+  ],
+  "properties": {
+    "v": {
+      "const": 2
+    },
+    "task_id": {
+      "$ref": "../common/id.json",
+      "description": "Producer task label for logging. It is not a deduplication key."
+    },
+    "enqueued_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "event": {
+      "$ref": "domain-event.json"
+    }
+  }
+}

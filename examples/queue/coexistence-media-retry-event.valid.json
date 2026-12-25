@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "type": "coexistence.media_retry",
+    "media_type": "image",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "wamid": "wamid.echo1",
+    "asset_id": "802345",
+    "contact_id": "15551234567",
+    "media": {
+      "caption": "Example"
+    }
+  }
+}
