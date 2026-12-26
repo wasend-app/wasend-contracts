@@ -33,6 +33,7 @@ The response schemas validate `data` unless the table says full body. The api wr
 | --- | --- | --- |
 | GET `/v1/broadcasts` | `BroadcastPage` of `BroadcastListItem` | |
 | POST `/v1/broadcasts` | `BroadcastSaved` (201) | `BroadcastCreate` |
+| POST `/v1/broadcasts/audience` | `BroadcastAudience` | `BroadcastAudienceQuery` |
 | DELETE `/v1/broadcasts/bulk-delete` | `BroadcastsDeleted` | `BroadcastBulkDelete` |
 | GET `/v1/broadcasts/{id}` | `BroadcastDetail` | |
 | PATCH `/v1/broadcasts/{id}` | `BroadcastSaved` | `BroadcastUpdate` |
