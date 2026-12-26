@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-audience.json",
+  "title": "BroadcastAudience",
+  "x-producer": "wasend-api",
+  "description": "Data of POST /v1/broadcasts/audience: who a broadcast with these filters would reach now, one per WhatsApp number.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eligible_count",
+    "will_send_count"
+  ],
+  "properties": {
+    "eligible_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "WhatsApp numbers the filters match. Customers sharing a number count once."
+    },
+    "will_send_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Numbers the plan's contact limit lets through now; never above eligible_count."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "within the limit": {
+    "eligible_count": 120,
+    "will_send_count": 120
+  },
+  "past the limit": {
+    "eligible_count": 120,
+    "will_send_count": 80
+  },
+  "nobody matches": {
+    "eligible_count": 0,
+    "will_send_count": 0
+  }
+}
