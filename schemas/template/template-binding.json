@@ -196,7 +196,7 @@
             "null"
           ],
           "minLength": 1,
-          "description": "Null where Meta shows no section title: product header, catalog thumbnail and carousel. A multi-product button needs one of at most 24 characters."
+          "description": "Null where Meta shows no section title: product header, catalog thumbnail and carousel. A multi-product button needs one of at most 24 characters on every section when there are several; a single section may leave it null."
         },
         "variant_ids": {
           "description": "Shopify variant ids.",
