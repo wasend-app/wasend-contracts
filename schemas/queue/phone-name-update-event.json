@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.wasend.io/queue/phone-name-update-event.json",
-  "title": "PhoneNumberNameUpdateEvent",
+  "title": "PhoneNameUpdateEvent",
   "x-producer": "wasend-gateway",
   "type": "object",
   "additionalProperties": false,

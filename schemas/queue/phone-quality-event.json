@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.wasend.io/queue/phone-quality-event.json",
-  "title": "PhoneNumberQualityEvent",
+  "title": "PhoneQualityEvent",
   "x-producer": "wasend-gateway",
   "type": "object",
   "additionalProperties": false,

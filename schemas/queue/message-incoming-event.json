@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.wasend.io/queue/message-incoming-event.json",
-  "title": "IncomingMessageEvent",
+  "title": "MessageIncomingEvent",
   "x-producer": "wasend-gateway",
   "type": "object",
   "additionalProperties": false,
