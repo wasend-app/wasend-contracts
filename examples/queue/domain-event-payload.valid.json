@@ -6,6 +6,7 @@
     "event": {
       "type": "message.status",
       "wamid": "wamid.status1",
+      "meta_wamid": null,
       "status": "delivered",
       "occurred_at": "2026-10-22T01:44:30Z",
       "waba_id": "123456",

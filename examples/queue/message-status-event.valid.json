@@ -2,6 +2,7 @@
   "normal": {
     "type": "message.status",
     "wamid": "wamid.status1",
+    "meta_wamid": null,
     "status": "delivered",
     "occurred_at": "2026-10-22T01:44:30Z",
     "waba_id": "123456",
@@ -39,6 +40,7 @@
   "gupshup_v2": {
     "type": "message.status",
     "wamid": "gs-message-1",
+    "meta_wamid": null,
     "status": "failed",
     "occurred_at": "2026-10-22T01:44:30Z",
     "waba_id": null,
@@ -65,6 +67,7 @@
   "gupshup_v3": {
     "type": "message.status",
     "wamid": "gs-message-2",
+    "meta_wamid": null,
     "status": "delivered",
     "occurred_at": "2026-10-22T01:44:30Z",
     "waba_id": "123456",
@@ -103,6 +106,7 @@
   "sandbox": {
     "type": "message.status",
     "wamid": "wamid.sandbox1",
+    "meta_wamid": null,
     "status": "read",
     "occurred_at": "2026-10-22T01:44:30Z",
     "waba_id": null,
@@ -121,6 +125,7 @@
   "future_provider_status": {
     "type": "message.status",
     "wamid": "wamid.status1",
+    "meta_wamid": null,
     "status": "played",
     "occurred_at": "2026-10-22T01:44:30Z",
     "waba_id": "123456",
@@ -154,5 +159,25 @@
       }
     },
     "delivery_layer": "meta"
+  },
+  "gupshup_v2_delivered": {
+    "type": "message.status",
+    "wamid": "gs-message-2",
+    "meta_wamid": "wamid.HBgMOTE5MTYzODA1ODcz",
+    "status": "delivered",
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": null,
+    "phone_number_id": null,
+    "recipient_phone": "15551234567",
+    "recipient_bsuid": null,
+    "contacts": [],
+    "pricing": null,
+    "raw": {
+      "id": "gs-message-2",
+      "status": "delivered",
+      "timestamp": "1792633470",
+      "recipient_id": "15551234567"
+    },
+    "delivery_layer": "gupshup"
   }
 }
