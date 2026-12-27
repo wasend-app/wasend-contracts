@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-validate.json",
+  "title": "WorkflowValidate",
+  "x-producer": "wasend-fe",
+  "description": "POST /v2/workflows/{id}/validate request. A structurally readable graph may contain semantic violations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "graph"
+  ],
+  "properties": {
+    "graph": {
+      "$ref": "workflow-create.json#/$defs/draft_graph"
+    }
+  }
+}

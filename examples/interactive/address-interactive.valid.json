@@ -1,0 +1,72 @@
+{
+  "country only": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN"
+      }
+    }
+  },
+  "prefilled values": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN",
+        "values": {
+          "name": "Asha",
+          "phone_number": "+919800000000"
+        }
+      }
+    }
+  },
+  "saved addresses": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN",
+        "saved_addresses": [
+          {
+            "id": "address1",
+            "value": {
+              "name": "Asha",
+              "in_pin_code": "400063",
+              "city": "Mumbai",
+              "building_name": ""
+            }
+          }
+        ]
+      }
+    }
+  },
+  "validation error": {
+    "type": "address_message",
+    "body": {
+      "text": "Where should we deliver?"
+    },
+    "action": {
+      "name": "address_message",
+      "parameters": {
+        "country": "IN",
+        "values": {
+          "in_pin_code": "666666",
+          "city": "Delhi"
+        },
+        "validation_errors": {
+          "in_pin_code": "We could not locate this pin code."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/business-capability-event.json",
+  "title": "BusinessCapabilityEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "max_daily_conversations_per_business",
+    "max_phone_numbers_per_waba"
+  ],
+  "properties": {
+    "type": {
+      "const": "business.capability"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "max_daily_conversations_per_business": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Null when Meta supplies no daily conversation limit."
+    },
+    "max_phone_numbers_per_waba": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Null when Meta supplies no WABA phone number limit."
+    }
+  }
+}

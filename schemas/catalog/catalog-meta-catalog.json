@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-meta-catalog.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogMetaCatalog",
+  "description": "The Meta catalog linked to the shop.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "commerce_manager_url"],
+  "properties": {
+    "id": {
+      "description": "Meta catalog id.",
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "name": { "type": "string" },
+    "commerce_manager_url": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

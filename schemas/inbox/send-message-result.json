@@ -3,6 +3,8 @@
   "$id": "https://contracts.wasend.io/inbox/send-message-result.json",
   "x-producer": "wasend-api",
   "title": "SendMessageResult",
+  "description": "Former POST /v1/conversations/{id}/messages response. wasend-api answers the stored Message instead (ADR 0006); deleted the release after every consumer reads Message.",
+  "deprecated": true,
   "type": "object",
   "additionalProperties": false,
   "required": [

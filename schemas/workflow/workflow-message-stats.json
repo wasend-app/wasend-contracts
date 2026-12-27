@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-message-stats.json",
+  "title": "WorkflowMessageStats",
+  "x-producer": "wasend-api",
+  "description": "All-time message performance in workflow detail.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sent",
+    "failed",
+    "delivered",
+    "read",
+    "delivery_rate"
+  ],
+  "properties": {
+    "sent": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "delivered": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "read": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "delivery_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Delivered divided by sent as a percentage, rounded to two decimals. Zero when no messages were sent.",
+      "x-drift": "W5"
+    }
+  }
+}

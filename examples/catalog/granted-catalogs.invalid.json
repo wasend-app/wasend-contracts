@@ -1,0 +1,5 @@
+{
+  "bare array": [],
+  "one broken catalog": { "catalogs": [{ "id": 1 }] },
+  "extra key": { "catalogs": [], "next": null }
+}

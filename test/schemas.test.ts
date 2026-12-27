@@ -61,6 +61,15 @@ const TIMESTAMP = 'common/timestamp.json'
 const isIdKey = (key: string) => /(^id$|_id$|wamid$|^bsuid$)/.test(key)
 const isTimeKey = (key: string) => /_at$/.test(key)
 
+const RESUME_FRAMES = ['resume-synced-frame', 'resume-reset-frame']
+
+const envelopeDefinition = (base: string): 'event' | 'frame' | 'journalFrame' => {
+  if (base.endsWith('-event')) return 'event'
+  if (RESUME_FRAMES.includes(base)) return 'frame'
+
+  return 'journalFrame'
+}
+
 describe('schemas', () => {
   it('points every x-drift at a row of its domain drift doc', () => {
     const orphans: string[] = []
@@ -70,7 +79,7 @@ describe('schemas', () => {
         if (typeof drift !== 'string') return
         const doc = join(import.meta.dirname, '..', 'docs', `${domain}-drift.md`)
         const rows = existsSync(doc) ? readFileSync(doc, 'utf8') : ''
-        if (!rows.includes(`| ${drift} |`)) orphans.push(`${domain}/${base}${path}: ${drift}`)
+        if (!new RegExp(`^\\|\\s*${drift}\\s*\\|`, 'm').test(rows)) orphans.push(`${domain}/${base}${path}: ${drift}`)
       })
     expect(orphans).toEqual([])
   })
@@ -87,7 +96,12 @@ describe('schemas', () => {
   })
 
   it('name a producer outside common', () => {
-    for (const { domain, schema } of contracts) expect(PRODUCERS, `${domain}/${schema.$id}`).toContain(schema['x-producer'])
+    for (const { schema } of contracts) {
+      const producers = [schema['x-producer']].flat()
+      expect(producers.length, schema.$id).toBeGreaterThan(0)
+      expect(new Set(producers).size, schema.$id).toBe(producers.length)
+      for (const producer of producers) expect(PRODUCERS, schema.$id).toContain(producer)
+    }
   })
 
   it('give a reason for every nullable value', () => {
@@ -100,8 +114,15 @@ describe('schemas', () => {
   it('close every object that lists properties', () => {
     const composable = [
       'https://contracts.wasend.io/inbox/message.json#/$defs/envelope',
+      'https://contracts.wasend.io/catalog/catalog.json#/$defs/fields',
       'https://contracts.wasend.io/common/envelope.json#/$defs/event',
-      'https://contracts.wasend.io/common/envelope.json#/$defs/frame'
+      'https://contracts.wasend.io/common/envelope.json#/$defs/frame',
+      'https://contracts.wasend.io/common/envelope.json#/$defs/journalFrame/allOf/1',
+      'https://contracts.wasend.io/template/template.json#/$defs/fields',
+      'https://contracts.wasend.io/template/library-template.json#/$defs/fields',
+      'https://contracts.wasend.io/condition/condition-group.json#/$defs/ruleFields',
+      'https://contracts.wasend.io/broadcast/broadcast-list-item.json#/$defs/record',
+      'https://contracts.wasend.io/broadcast/broadcast-list-item.json#/$defs/stats'
     ]
 
     for (const { schema } of schemas)
@@ -146,15 +167,15 @@ describe('schemas', () => {
     }
   })
 
-  it('build every event and frame from the shared envelope', () => {
-    const parts = contracts.filter(({ base }) => /-(event|frame)$/.test(base) && !['inbox-event', 'socket-frame'].includes(base))
+  it('build every event and frame from the shared envelope, journal frames from the one that says how they were delivered', () => {
+    const parts = contracts.filter(({ domain, base }) => domain === 'inbox' && /-(event|frame)$/.test(base) && !['inbox-event', 'socket-frame'].includes(base))
     expect(parts.length).toBe(14)
 
     for (const { base, schema } of parts) {
-      const kind = base.endsWith('-event') ? 'event' : 'frame'
+      const definition = envelopeDefinition(base)
       const properties = schema.properties as Record<string, Node>
 
-      expect(schema.allOf, base).toEqual([{ $ref: `../common/envelope.json#/$defs/${kind}` }])
+      expect(schema.allOf, base).toEqual([{ $ref: `../common/envelope.json#/$defs/${definition}` }])
       expect(schema.unevaluatedProperties, base).toBe(false)
       expect(typeof properties.type.const, base).toBe('string')
       expect(schema.required, base).toContain('type')
@@ -198,15 +219,38 @@ describe('schemas', () => {
 
   it('keep derived presentation fields off the wire', () => {
     const banned = ['display_name', 'display_phone_number', 'content', 'last_error_message', 'reference', 'performance_url', 'link', 'kind']
-    const unionsByKind = ['message', 'activity']
+    const unionsByKind = ['message', 'activity', 'catalog-collection', 'inbox-catalog-content']
 
-    for (const { base, schema } of contracts)
+    for (const { domain, base, schema } of contracts)
       walk(schema, (node, path) => {
         for (const key of Object.keys((node.properties ?? {}) as Node)) {
           if (key === 'kind' && unionsByKind.includes(base)) continue
+          if (key === 'link' && domain === 'interactive') continue
           if (((node.properties as Record<string, Node>)[key] as Node)['x-drift']) continue
           expect(banned, `${base}${path}/${key}`).not.toContain(key)
         }
       })
+  })
+
+  it('name every queue event after its type', () => {
+    const misnamed = contracts
+      .filter(({ domain, schema }) => domain === 'queue' && typeof (schema.properties as Record<string, Node> | undefined)?.type?.const === 'string')
+      .flatMap(({ base, name, schema }) => {
+        const type = ((schema.properties as Record<string, Node>).type as Node).const as string
+        const words = type.split(/[._]/)
+        const title = words.map(word => word[0].toUpperCase() + word.slice(1)).join('') + 'Event'
+        const file = words.join('-') + '-event'
+
+        return name === title && base === file ? [] : [`${base}: ${name} should be ${file} / ${title}`]
+      })
+
+    expect(misnamed).toEqual([])
+  })
+
+  it('start every workflow condition field with a trigger entity', () => {
+    const definitions = (schemas.find(({ base }) => base === 'workflow-definition')?.schema as { $defs: Record<string, Node> }).$defs
+    const prefixes = /^\^\(([^)]+)\)/.exec(definitions.condition_field.pattern as string)?.[1].split('|')
+
+    expect(prefixes).toEqual(definitions.entity.enum)
   })
 })

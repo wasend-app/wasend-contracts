@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/domain-event.json",
+  "title": "DomainEvent",
+  "x-producer": [
+    "wasend-gateway",
+    "wasend-webhook",
+    "wasend-chatapp",
+    "wasend-telemetry",
+    "wasend-go"
+  ],
+  "description": "Every event a queue carries, discriminated by type.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "message-status-event.json"
+    },
+    {
+      "$ref": "message-incoming-event.json"
+    },
+    {
+      "$ref": "message-admitted-event.json"
+    },
+    {
+      "$ref": "lead-capture-event.json"
+    },
+    {
+      "$ref": "user-preference-event.json"
+    },
+    {
+      "$ref": "template-status-event.json"
+    },
+    {
+      "$ref": "template-components-event.json"
+    },
+    {
+      "$ref": "template-quality-event.json"
+    },
+    {
+      "$ref": "template-category-event.json"
+    },
+    {
+      "$ref": "account-update-event.json"
+    },
+    {
+      "$ref": "business-capability-event.json"
+    },
+    {
+      "$ref": "business-username-event.json"
+    },
+    {
+      "$ref": "phone-quality-event.json"
+    },
+    {
+      "$ref": "phone-name-update-event.json"
+    },
+    {
+      "$ref": "user-id-update-event.json"
+    },
+    {
+      "$ref": "bsp-status-change-event.json"
+    },
+    {
+      "$ref": "coexistence-history-event.json"
+    },
+    {
+      "$ref": "coexistence-media-asset-event.json"
+    },
+    {
+      "$ref": "coexistence-media-retry-event.json"
+    },
+    {
+      "$ref": "message-echo-event.json"
+    },
+    {
+      "$ref": "ad-status-event.json"
+    },
+    {
+      "$ref": "ad-status-changed-event.json"
+    },
+    {
+      "$ref": "catalog-batch-finished-event.json"
+    },
+    {
+      "$ref": "message-clicked-event.json"
+    },
+    {
+      "$ref": "order-converted-event.json"
+    },
+    {
+      "$ref": "push-deliver-event.json"
+    },
+    {
+      "$ref": "push-retry-event.json"
+    },
+    {
+      "$ref": "phone-revoked-event.json"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "reconnect_required": "reconnect_required",
+  "catalog_access_lost": "catalog_access_lost",
+  "not_supported": "not_supported",
+  "choose_catalog": "choose_catalog",
+  "ready": "ready",
+  "syncing": "syncing",
+  "needs_review": "needs_review",
+  "live": "live",
+  "paused": "paused",
+  "failed": "failed",
+  "conflict": "conflict"
+}

@@ -1,0 +1,126 @@
+{
+  "id and name": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!",
+        "flow_id": "1",
+        "flow_name": "a"
+      }
+    }
+  },
+  "neither id nor name": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!"
+      }
+    }
+  },
+  "version 2": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "2",
+        "flow_id": "1",
+        "flow_cta": "Book!"
+      }
+    }
+  },
+  "no cta": {
+    "type": "flow",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_id": "1"
+      }
+    }
+  },
+  "unknown mode": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!",
+        "flow_id": "1",
+        "mode": "beta"
+      }
+    }
+  },
+  "payload data as object": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!",
+        "flow_id": "1",
+        "flow_action_payload": {
+          "data": {
+            "a": 1
+          }
+        }
+      }
+    }
+  }
+}

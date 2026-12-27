@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-scope.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogScope",
+  "description": "Which Shopify products the catalog syncs, and the only place that decides it. A product syncs when include selects it (its conditions match, or it is picked) and exclude does not. exclude always wins. Body of PUT /catalog/scope, returned as saved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["include", "exclude"],
+  "properties": {
+    "include": {
+      "title": "CatalogInclusion",
+      "description": "At least one rule or one picked product.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conditions", "products"],
+      "properties": {
+        "conditions": {
+          "$ref": "catalog-conditions.json"
+        },
+        "products": {
+          "description": "Shopify product ids the merchant picked by hand, numeric and without the gid prefix.",
+          "type": "array",
+          "items": {
+            "$ref": "../common/id.json#/$defs/numeric"
+          },
+          "uniqueItems": true,
+          "maxItems": 250
+        }
+      }
+    },
+    "exclude": {
+      "title": "CatalogExclusion",
+      "description": "May be empty. Its rules take only product.product_type, product.vendor and product.tag with operator eq.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conditions", "products"],
+      "properties": {
+        "conditions": {
+          "$ref": "catalog-conditions.json"
+        },
+        "products": {
+          "description": "Shopify product ids the merchant picked by hand, numeric and without the gid prefix.",
+          "type": "array",
+          "items": {
+            "$ref": "../common/id.json#/$defs/numeric"
+          },
+          "uniqueItems": true,
+          "maxItems": 250
+        }
+      }
+    }
+  }
+}

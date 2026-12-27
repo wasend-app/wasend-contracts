@@ -1,0 +1,8 @@
+{
+  "without unmanaged": { "phase": "done", "total": 10, "sent": 10, "processed": 9, "failed": 1, "seen": null, "to_remove": null },
+  "unknown phase": { "phase": "queued", "total": null, "sent": 0, "processed": 0, "failed": 0, "seen": null, "to_remove": null, "unmanaged": null },
+  "count as a string": { "phase": "done", "total": "10", "sent": 10, "processed": 9, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null },
+  "negative count": { "phase": "done", "total": 10, "sent": -1, "processed": 9, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null },
+  "extra key": { "phase": "done", "total": 10, "sent": 10, "processed": 9, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null, "percent": 90 },
+  "null instead of the object": null
+}

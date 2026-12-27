@@ -1,0 +1,853 @@
+{
+  "standard approved with media, url, quick reply, phone and copy code": {
+    "id": "0198f3a0-0000-7000-8000-000000000101",
+    "waba_id": "102030405060708",
+    "name": "standard_template",
+    "language": "en_US",
+    "status": "APPROVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "format": "standard",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": {
+      "media": {
+        "url": "https://cdn.example.com/a.png",
+        "file_name": "a.png",
+        "param": "image"
+      },
+      "buttons": {
+        "0": {
+          "url_type": "DYNAMIC"
+        },
+        "2": {
+          "phone_number_code": "91",
+          "phone_number_input": "9800000000"
+        }
+      }
+    },
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": "2026-01-16T08:30:00.000000Z",
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": {
+      "score": "GREEN",
+      "date": 1768471200
+    },
+    "suggestions": null
+  },
+  "catalog installed from the library with suggestions": {
+    "id": "0198f3a0-0000-7000-8000-000000000102",
+    "waba_id": "102030405060708",
+    "name": "catalog_template",
+    "language": "en_US",
+    "status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Browse our new arrivals, {{1}}.",
+        "example": {
+          "body_text": [
+            [
+              "Asha"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Free shipping over 999"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "CATALOG",
+            "text": "View catalog"
+          }
+        ]
+      }
+    ],
+    "format": "catalog",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": "0198f3a0-0000-7000-8000-00000000a001",
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": {
+      "workflow": {
+        "order": {
+          "body.1": {
+            "type": "text",
+            "value": "{{first_name | there}}"
+          },
+          "body.2": {
+            "type": "text",
+            "value": "#{{order_number}}"
+          }
+        },
+        "customer": {
+          "button.0": {
+            "type": "integration",
+            "integration": "product_review",
+            "provider": "judgeme",
+            "fallback": "https://shop.example.com"
+          },
+          "button.1": {
+            "type": "quick_reply",
+            "action_handle": "unsubscribe"
+          }
+        }
+      },
+      "broadcast": {
+        "customer": {
+          "header.1": {
+            "type": "text",
+            "value": "https://cdn.example.com/a.png",
+            "param": "image"
+          }
+        }
+      }
+    }
+  },
+  "multi product pending review": {
+    "id": "0198f3a0-0000-7000-8000-000000000103",
+    "waba_id": "102030405060708",
+    "name": "multi_product_template",
+    "language": "en_US",
+    "status": "PENDING",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "TEXT",
+        "text": "Picked for you"
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, these are back in stock.",
+        "example": {
+          "body_text": [
+            [
+              "Asha"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "MPM",
+            "text": "View items"
+          }
+        ]
+      }
+    ],
+    "format": "multi_product",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "single product draft never submitted": {
+    "id": "0198f3a0-0000-7000-8000-000000000104",
+    "waba_id": null,
+    "name": "single_product_template",
+    "language": "en_US",
+    "status": "DRAFT",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "PRODUCT"
+      },
+      {
+        "type": "BODY",
+        "text": "Still thinking about it?"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "SPM",
+            "text": "View"
+          }
+        ]
+      }
+    ],
+    "format": "single_product",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": null,
+    "library_template_id": null,
+    "last_response": null,
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": null,
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "product carousel submitting": {
+    "id": "0198f3a0-0000-7000-8000-000000000105",
+    "waba_id": "102030405060708",
+    "name": "product_carousel_template",
+    "language": "en_US",
+    "status": "SUBMITTING",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Our bestsellers this week."
+      },
+      {
+        "type": "CAROUSEL",
+        "cards": [
+          {
+            "components": [
+              {
+                "type": "HEADER",
+                "format": "PRODUCT"
+              },
+              {
+                "type": "BUTTONS",
+                "buttons": [
+                  {
+                    "type": "SPM",
+                    "text": "View"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "type": "HEADER",
+                "format": "PRODUCT"
+              },
+              {
+                "type": "BUTTONS",
+                "buttons": [
+                  {
+                    "type": "SPM",
+                    "text": "View"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "format": "product_carousel",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": null,
+    "library_template_id": null,
+    "last_response": null,
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "rejected with Meta reason and recommendation": {
+    "id": "0198f3a0-0000-7000-8000-000000000106",
+    "waba_id": "102030405060708",
+    "name": "standard_template",
+    "language": "en_US",
+    "status": "REJECTED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "format": "standard",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": "INVALID_FORMAT",
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": {
+      "reason": "INVALID_FORMAT",
+      "recommendation": "Remove the trailing variable."
+    },
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "paused, disabled family with ttl": {
+    "id": "0198f3a0-0000-7000-8000-000000000107",
+    "waba_id": "102030405060708",
+    "name": "standard_template",
+    "language": "en_US",
+    "status": "PAUSED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "format": "standard",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": "LOW_QUALITY",
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": 3600,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "failed with empty rejection info": {
+    "id": "0198f3a0-0000-7000-8000-000000000108",
+    "waba_id": "102030405060708",
+    "name": "standard_template",
+    "language": "en_US",
+    "status": "FAILED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "format": "standard",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": {},
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "archived external utility": {
+    "id": "0198f3a0-0000-7000-8000-000000000109",
+    "waba_id": "102030405060708",
+    "name": "standard_template",
+    "language": "en_US",
+    "status": "ARCHIVED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "IMAGE",
+        "example": {
+          "header_handle": [
+            "https://scontent.whatsapp.net/v/t61/header.png"
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Hi {{1}}, your order {{2}} is confirmed.",
+        "example": {
+          "body_text": [
+            [
+              "Asha",
+              "#1001"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Reply STOP to opt out"
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "Track order",
+            "url": "https://shop.example.com/r/{{1}}",
+            "example": [
+              "https://shop.example.com/r/abc"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Stop promotions"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "text": "Call us",
+            "phone_number": "+919800000000"
+          },
+          {
+            "type": "COPY_CODE",
+            "example": "SAVE10"
+          }
+        ]
+      }
+    ],
+    "format": "standard",
+    "category": "UTILITY",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": true,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "authentication synced from Meta with otp button": {
+    "id": "0198f3a0-0000-7000-8000-000000000110",
+    "waba_id": "102030405060708",
+    "name": "authentication_template",
+    "language": "en_US",
+    "status": "APPROVED",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "{{1}} is your verification code.",
+        "add_security_recommendation": true,
+        "example": {
+          "body_text": [
+            [
+              "123456"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "This code expires in 10 minutes.",
+        "code_expiration_minutes": 10
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "OTP",
+            "otp_type": "COPY_CODE",
+            "text": "Copy code"
+          }
+        ]
+      }
+    ],
+    "format": "standard",
+    "category": "AUTHENTICATION",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  },
+  "named parameters with flow, voice call and limited time offer from Meta": {
+    "id": "0198f3a0-0000-7000-8000-000000000111",
+    "waba_id": "102030405060708",
+    "name": "named_template",
+    "language": "en_US",
+    "status": "FLAGGED",
+    "components": [
+      {
+        "type": "HEADER",
+        "format": "TEXT",
+        "text": "Hello {{first_name}}",
+        "example": {
+          "header_text_named_params": [
+            {
+              "param_name": "first_name",
+              "example": "Asha"
+            }
+          ]
+        }
+      },
+      {
+        "type": "BODY",
+        "text": "Your order {{order_number}} shipped.",
+        "example": {
+          "body_text_named_params": [
+            {
+              "param_name": "order_number",
+              "example": "#1001"
+            }
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "FLOW",
+            "text": "Book now",
+            "flow_id": "123456789",
+            "flow_action": "navigate",
+            "navigate_screen": "WELCOME"
+          },
+          {
+            "type": "VOICE_CALL",
+            "text": "Call on WhatsApp"
+          }
+        ]
+      },
+      {
+        "type": "LIMITED_TIME_OFFER",
+        "limited_time_offer": {
+          "text": "Ends soon",
+          "has_expiration": true
+        }
+      }
+    ],
+    "format": "standard",
+    "category": "MARKETING",
+    "parameter_format": "NAMED",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": null,
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": {}
+  },
+  "empty components and metadata with buttons keyed by index": {
+    "id": "0198f3a0-0000-7000-8000-000000000112",
+    "waba_id": "102030405060708",
+    "name": "standard_template",
+    "language": "en_US",
+    "status": "DRAFT",
+    "components": [],
+    "format": "standard",
+    "category": "MARKETING",
+    "parameter_format": "POSITIONAL",
+    "meta_template_id": "1234567890123456",
+    "library_template_id": null,
+    "last_response": {
+      "id": "1234567890123456",
+      "status": "APPROVED",
+      "category": "MARKETING"
+    },
+    "is_external": false,
+    "reason": null,
+    "created_at": "2026-01-15T10:00:00.000000Z",
+    "updated_at": "2026-01-16T08:30:00.000000Z",
+    "metadata": {
+      "buttons": {
+        "1": {
+          "url_type": "REDIRECT"
+        }
+      }
+    },
+    "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+    "edited_at": null,
+    "rejection_info": null,
+    "message_send_ttl_seconds": null,
+    "quality_score": null,
+    "suggestions": null
+  }
+}

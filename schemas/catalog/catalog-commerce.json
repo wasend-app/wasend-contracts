@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-commerce.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCommerce",
+  "description": "Commerce settings of the WhatsApp number. Also the body of PUT /catalog/commerce.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalog_visible", "cart_enabled"],
+  "properties": {
+    "catalog_visible": { "type": "boolean" },
+    "cart_enabled": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/quota-threshold.json",
+  "title": "QuotaThreshold",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/billing/quota-threshold body: a delivery pushed the shop past 80% or 100% of its monthly quota.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shop_id",
+    "quota_usage_id",
+    "delivered",
+    "crossed_threshold"
+  ],
+  "properties": {
+    "shop_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "quota_usage_id": {
+      "$ref": "../common/id.json#/$defs/numeric",
+      "description": "Row of quota_usages the count belongs to."
+    },
+    "delivered": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "crossed_threshold": {
+      "enum": [
+        "80",
+        "100"
+      ]
+    }
+  }
+}

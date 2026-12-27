@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/interactive.json",
+  "x-producer": "wasend-api",
+  "title": "OutboundInteractive",
+  "description": "Interactive message WaSend sends, in Meta request shape (the object under `interactive` of POST /{phone-number-id}/messages), one schema per type.",
+  "type": "object",
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "button-interactive.json"
+    },
+    {
+      "$ref": "list-interactive.json"
+    },
+    {
+      "$ref": "cta-url-interactive.json"
+    },
+    {
+      "$ref": "catalog-interactive.json"
+    },
+    {
+      "$ref": "product-interactive.json"
+    },
+    {
+      "$ref": "product-list-interactive.json"
+    },
+    {
+      "$ref": "carousel-interactive.json"
+    },
+    {
+      "$ref": "flow-interactive.json"
+    },
+    {
+      "$ref": "location-request-interactive.json"
+    },
+    {
+      "$ref": "address-interactive.json"
+    },
+    {
+      "$ref": "call-permission-request-interactive.json"
+    }
+  ]
+}

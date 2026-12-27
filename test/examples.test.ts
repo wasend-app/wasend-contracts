@@ -13,6 +13,8 @@ const EXAMPLES = join(import.meta.dirname, '..', 'examples')
 
 const inboxSchemas = loadSchemas().filter(({ domain }) => domain === 'inbox')
 const exampledSchemas = loadSchemas().filter(({ domain }) => domain !== 'common')
+const queueSchemas = exampledSchemas.filter(({ domain }) => domain === 'queue')
+const workflowSchemas = exampledSchemas.filter(({ domain }) => domain === 'workflow')
 
 const casesOf = (domain: string, base: string, kind: 'valid' | 'invalid'): Cases => {
   const path = join(EXAMPLES, domain, `${base}.${kind}.json`)
@@ -61,12 +63,115 @@ describe('examples', () => {
     expect([...types].sort()).toEqual([...wanted].sort())
   })
 
+  it('cover every queue kind in its schema, the union and the envelope', () => {
+    const union = queueSchemas.find(({ base }) => base === 'domain-event')?.schema as {
+      discriminator: { propertyName: string }
+      oneOf: { $ref: string }[]
+    }
+    const variants = queueSchemas.filter(({ base }) => base.endsWith('-event') && base !== 'domain-event')
+    const kinds = variants.map(({ schema }) => schema.properties.type.const as string)
+    const eventKinds = (values: Cases) => Object.values(values).map((value) => (value as { type: string }).type)
+    const envelopeKinds = (values: Cases) => Object.values(values).map((value) => (value as { event?: { type: string } }).event?.type)
+
+    expect(union.discriminator).toEqual({ propertyName: 'type' })
+    expect(union.oneOf.map(({ $ref }) => $ref).sort()).toEqual(variants.map(({ base }) => `${base}.json`).sort())
+    expect(new Set(kinds).size).toBe(28)
+    for (const { base, schema } of variants) {
+      expect(new Set(eventKinds(casesOf('queue', base, 'valid')))).toEqual(new Set([schema.properties.type.const]))
+    }
+    for (const kind of ['valid', 'invalid'] as const) {
+      expect(eventKinds(casesOf('queue', 'domain-event', kind))).toEqual(expect.arrayContaining(kinds))
+      expect(envelopeKinds(casesOf('queue', 'domain-event-payload', kind))).toEqual(expect.arrayContaining(kinds))
+    }
+  })
+
   it('cover every activity type', () => {
     const types = new Set(valuesOf('activity').map((activity) => activity.type))
     const wanted = (inboxSchemas.find(({ base }) => base === 'activity')?.schema as { properties: { type: { enum: string[] } } })
       .properties.type.enum
 
     expect([...types].sort()).toEqual([...wanted].sort())
+  })
+
+  it('cover every catalog state, each in exactly one catalog variant', () => {
+    const catalogSchemas = loadSchemas().filter(({ domain }) => domain === 'catalog')
+    const variants = (catalogSchemas.find(({ base }) => base === 'catalog')?.schema as {
+      oneOf: { properties: { state: { const?: string; enum?: string[] } } }[]
+    }).oneOf
+    const declared = variants.flatMap(({ properties }) => properties.state.enum ?? [properties.state.const])
+    const listed = (catalogSchemas.find(({ base }) => base === 'catalog-state')?.schema as { enum: string[] }).enum
+    const shown = (Object.values(casesOf('catalog', 'catalog', 'valid')) as { state: string }[]).map(({ state }) => state)
+
+    expect([...declared].sort()).toEqual([...listed].sort())
+    expect([...new Set(shown)].sort()).toEqual([...listed].sort())
+  })
+
+  it('cover every workflow template readiness state', () => {
+    const readiness = workflowSchemas.find(({ base }) => base === 'workflow-template-readiness')?.schema as { enum: string[] }
+    const shown = Object.values(casesOf('workflow', 'workflow-template-readiness', 'valid'))
+
+    expect([...new Set(shown)].sort()).toEqual([...readiness.enum].sort())
+  })
+
+  it.each(['workflow-violation', 'workflow-refusal'])('cover every code in %s', (base) => {
+    const schema = workflowSchemas.find((contract) => contract.base === base)?.schema as {
+      oneOf: { properties: { code: { const?: string; enum?: string[] } } }[]
+    }
+    const declared = schema.oneOf.flatMap(({ properties }) => properties.code.enum ?? [properties.code.const])
+    const shown = (Object.values(casesOf('workflow', base, 'valid')) as { code: string }[]).map(({ code }) => code)
+
+    expect([...new Set(shown)].sort()).toEqual(declared.sort())
+  })
+
+  it('validates the workflow list shell and reports invalid rows individually', () => {
+    const list = contracts.parseWorkflowList(casesOf('workflow', 'workflow-list', 'valid').unfiltered)
+    const invalid = { ...list.data.items[0], template_readiness: 'unknown' }
+    const page = contracts.parseWorkflowListPageItems({ ...list.data, items: [list.data.items[0], invalid] })
+
+    expect(page.items).toEqual(list.data.items)
+    expect(page.invalid.map(({ index, error }) => [index, error.path])).toEqual([[1, '/template_readiness']])
+  })
+
+  it('cover every condition operator family and node type', () => {
+    interface Node {
+      type: string
+      operator?: string
+      rules?: Node[]
+    }
+    const variants = (exampledSchemas.find(({ base }) => base === 'condition-group')?.schema as {
+      $defs: { rule: { oneOf: { title: string; properties: { operator: { enum: string[] } } }[] } }
+    }).$defs.rule.oneOf
+    const nodesOf = (node: Node): Node[] => [node, ...(node.rules ?? []).flatMap(nodesOf)]
+    const nodes = (Object.values(casesOf('condition', 'condition-group', 'valid')) as Node[]).flatMap(nodesOf)
+    const operators = nodes.filter(({ type }) => type === 'rule').map(({ operator }) => operator)
+    const uncovered = variants.filter(({ properties }) => !properties.operator.enum.some((operator) => operators.includes(operator)))
+
+    expect(uncovered.map(({ title }) => title)).toEqual([])
+    expect(new Set(nodes.map(({ type }) => type))).toEqual(new Set(['group', 'rule', 'segment_condition']))
+  })
+
+  it('cover every slot type a template binding stores', () => {
+    const bindings = Object.values(casesOf('template', 'template-binding', 'valid')) as { slots: Record<string, { type: string }> }[]
+    const types = bindings.flatMap(({ slots }) => Object.values(slots).map(({ type }) => type))
+
+    expect([...new Set(types)].sort()).toEqual(['integration', 'media', 'products', 'quick_reply', 'text'])
+  })
+
+  it('cover every broadcast status and every step of the update', () => {
+    const statuses = (exampledSchemas.find(({ base }) => base === 'broadcast-status')?.schema as { enum: string[] }).enum
+    const steps = (Object.values(casesOf('broadcast', 'broadcast-update', 'valid')) as { step: number }[]).map(({ step }) => step)
+
+    expect(Object.values(casesOf('broadcast', 'broadcast-status', 'valid')).sort()).toEqual([...statuses].sort())
+    expect([...new Set(steps)].sort()).toEqual([1, 2, 3, 4])
+  })
+
+  it('reports a broken broadcast row alone and keeps the rest of the page', () => {
+    const page = contracts.parseBroadcastPage(casesOf('broadcast', 'broadcast-page', 'valid').unfiltered)
+    const [first] = page.items
+    const parsed = contracts.parseBroadcastPageItems({ ...page, items: [first, { ...first, tags: null }] })
+
+    expect(parsed.items).toEqual([first])
+    expect(parsed.invalid.map(({ index, error }) => [index, error.path])).toEqual([[1, '/tags']])
   })
 
   it('cover every socket frame and inbox event type', () => {
@@ -85,7 +190,7 @@ describe('examples', () => {
       origin: { type: string; widget?: string } | null
       sender: { type: string | null }
       failure: unknown
-      clicked_at: string | null
+      clicks: { button: number | null; at: string }[]
     }[]
 
     expect(new Set(messages.map(({ origin }) => origin?.type ?? null))).toEqual(
@@ -93,6 +198,6 @@ describe('examples', () => {
     )
     expect(new Set(messages.map(({ sender }) => sender.type))).toEqual(new Set(['customer', 'merchant', 'system', 'ai', null]))
     expect(messages.some(({ failure }) => failure !== null)).toBe(true)
-    expect(messages.some(({ clicked_at: clickedAt }) => clickedAt !== null)).toBe(true)
+    expect(messages.some(({ clicks }) => clicks.length > 0)).toBe(true)
   })
 })

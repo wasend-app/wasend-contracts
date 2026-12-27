@@ -179,6 +179,10 @@ const titlesIn = (node) =>
     : []
 const commonTypes = new Set(schemas.filter(({ domain }) => domain === 'common').flatMap(({ schema }) => titlesIn(schema)))
 const isCommon = (name) => commonTypes.has(name.replace(/\d+$/, ''))
+const titleDomains = new Map()
+for (const { domain, schema } of schemas)
+  for (const title of titlesIn(schema)) titleDomains.set(title, new Set([...(titleDomains.get(title) ?? []), domain]))
+const isShared = (name) => isCommon(name) || titleDomains.get(name)?.size === 1
 const exported = new Set()
 
 const declarations = [
@@ -186,7 +190,7 @@ const declarations = [
     const names = [...readFileSync(join(TYPES, `${domain}.d.ts`), 'utf8').matchAll(/^export (?:interface|type) (\w+)/gm)].map(
       ([, name]) => name
     )
-    const clashes = names.filter((name) => exported.has(name) && !isCommon(name))
+    const clashes = names.filter((name) => exported.has(name) && !isShared(name))
     if (clashes.length > 0) throw new Error(`${domain} redeclares types of another domain: ${clashes.join(', ')}`)
     const fresh = names.filter((name) => !exported.has(name))
     for (const name of fresh) exported.add(name)

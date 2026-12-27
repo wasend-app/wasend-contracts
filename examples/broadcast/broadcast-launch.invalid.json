@@ -1,0 +1,16 @@
+{
+  "empty audience": {
+    "scheduled_at": null,
+    "eligible_count": 0,
+    "will_send_count": 0
+  },
+  "time without a zone": {
+    "scheduled_at": "2026-02-01 08:30:00",
+    "eligible_count": 1,
+    "will_send_count": 1
+  },
+  "without will_send_count": {
+    "scheduled_at": null,
+    "eligible_count": 1
+  }
+}

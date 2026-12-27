@@ -1,0 +1,8 @@
+{
+  "reached 80%": {
+    "shop_id": "990101",
+    "quota_usage_id": "42",
+    "delivered": 800,
+    "crossed_threshold": "80"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "with header and footer": {
+    "type": "button",
+    "header": {
+      "type": "image",
+      "image": {
+        "id": "2762702990552401"
+      }
+    },
+    "body": {
+      "text": "Your workshop is at 9am tomorrow. Need to reschedule?"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "change-button",
+            "title": "Change"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "cancel-button",
+            "title": "Cancel"
+          }
+        }
+      ]
+    }
+  },
+  "body and three buttons": {
+    "type": "button",
+    "body": {
+      "text": "Confirm?"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "y",
+            "title": "Yes"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "n",
+            "title": "No"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "m",
+            "title": "Maybe"
+          }
+        }
+      ]
+    }
+  }
+}

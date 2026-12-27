@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-issue.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogIssue",
+  "description": "Why a granted catalog cannot be chosen.",
+  "type": "string",
+  "enum": ["catalog_type_unsupported", "catalog_used_by_other_shop"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-sync-phase.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogSyncPhase",
+  "description": "Phase of one catalog sync run. exporting to removing are running phases; needs_review waits for the merchant; done, failed and superseded are final.",
+  "type": "string",
+  "enum": ["exporting", "uploading", "processing", "sweeping", "removing", "needs_review", "done", "failed", "superseded"]
+}

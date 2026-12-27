@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/flow-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "FlowInteractiveBody",
+  "description": "Message that opens a WhatsApp Flow, by flow_id or flow_name (exactly one). flow_action_payload is for flow_action navigate only. https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/sendingaflow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "flow"
+    },
+    "header": {
+      "$ref": "interactive-header.json"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "footer": {
+      "$ref": "interactive-footer.json"
+    },
+    "action": {
+      "title": "FlowAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "parameters"
+      ],
+      "properties": {
+        "name": {
+          "const": "flow"
+        },
+        "parameters": {
+          "title": "FlowParameters",
+          "description": "Meta takes the flow by id or by name, never both.",
+          "oneOf": [
+            {
+              "title": "FlowByIdParameters",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "flow_message_version",
+                "flow_cta",
+                "flow_id"
+              ],
+              "properties": {
+                "flow_message_version": {
+                  "const": "3"
+                },
+                "flow_cta": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "flow_token": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mode": {
+                  "enum": [
+                    "draft",
+                    "published"
+                  ]
+                },
+                "flow_action": {
+                  "enum": [
+                    "navigate",
+                    "data_exchange"
+                  ]
+                },
+                "flow_action_payload": {
+                  "$ref": "#/$defs/payload"
+                },
+                "flow_id": {
+                  "$ref": "../common/id.json#/$defs/numeric"
+                }
+              }
+            },
+            {
+              "title": "FlowByNameParameters",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "flow_message_version",
+                "flow_cta",
+                "flow_name"
+              ],
+              "properties": {
+                "flow_message_version": {
+                  "const": "3"
+                },
+                "flow_cta": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "flow_token": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mode": {
+                  "enum": [
+                    "draft",
+                    "published"
+                  ]
+                },
+                "flow_action": {
+                  "enum": [
+                    "navigate",
+                    "data_exchange"
+                  ]
+                },
+                "flow_action_payload": {
+                  "$ref": "#/$defs/payload"
+                },
+                "flow_name": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "payload": {
+      "title": "FlowActionPayload",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "screen": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Input data of the first screen: a non-empty JSON object serialised as a string, as Meta documents it."
+        }
+      }
+    }
+  }
+}

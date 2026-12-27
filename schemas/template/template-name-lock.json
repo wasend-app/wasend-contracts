@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-name-lock.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateNameLock",
+  "description": "details of the 409 WS134 body: Meta keeps a deleted template name locked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "suggested_name",
+    "estimated_unlock_at"
+  ],
+  "properties": {
+    "suggested_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimated_unlock_at": {
+      "description": "Null when the API cannot estimate when Meta releases the name.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

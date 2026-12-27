@@ -1,0 +1,21 @@
+{
+  "without a trace id": {
+    "error": "These filters are not valid. Check them and try again",
+    "code": "WS131",
+    "details": {
+      "errors": [
+        "Unknown field 'customer.old'"
+      ]
+    }
+  },
+  "with a trace id": {
+    "error": "These filters are not valid. Check them and try again",
+    "code": "WS131",
+    "details": {
+      "errors": [
+        "Unknown field 'customer.old'"
+      ]
+    },
+    "trace_id": "0198f3a0-0000-7000-8000-0000000000aa"
+  }
+}

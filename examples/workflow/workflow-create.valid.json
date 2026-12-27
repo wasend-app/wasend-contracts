@@ -1,0 +1,210 @@
+{
+  "custom": {
+    "name": "Order follow-up new",
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    }
+  },
+  "no_blueprint": {
+    "name": "Order follow-up new",
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    },
+    "library_handle": null
+  },
+  "from_library": {
+    "name": "Order Paid",
+    "library_handle": "order_paid",
+    "graph": {
+      "trigger_type": "order_paid",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "message",
+          "type": "send_whatsapp",
+          "type_version": 1,
+          "data": {
+            "message": {
+              "type": "template",
+              "template": {
+                "id": "installed-template-id"
+              },
+              "binding": {
+                "context": "order",
+                "slots": {
+                  "body.1": {
+                    "type": "text",
+                    "value": "{{first_name | Customer}}"
+                  },
+                  "body.2": {
+                    "type": "text",
+                    "value": "{{order_name}}"
+                  },
+                  "body.3": {
+                    "type": "text",
+                    "value": "{{order_total_price}}"
+                  },
+                  "button.0": {
+                    "type": "text",
+                    "value": "{{order_status_url}}"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 160
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 555
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "message",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "message",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    }
+  }
+}

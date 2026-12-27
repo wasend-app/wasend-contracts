@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-product-counts.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogProductCounts",
+  "description": "Product counts behind the filter tabs of the product list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["all", "issues", "out_of_stock"],
+  "properties": {
+    "all": { "type": "integer", "minimum": 0 },
+    "issues": { "type": "integer", "minimum": 0 },
+    "out_of_stock": { "type": "integer", "minimum": 0 }
+  }
+}

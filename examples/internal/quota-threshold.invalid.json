@@ -1,0 +1,20 @@
+{
+  "threshold as a number": {
+    "shop_id": "990101",
+    "quota_usage_id": "42",
+    "delivered": 800,
+    "crossed_threshold": 80
+  },
+  "unknown threshold": {
+    "shop_id": "990101",
+    "quota_usage_id": "42",
+    "delivered": 500,
+    "crossed_threshold": "50"
+  },
+  "negative count": {
+    "shop_id": "990101",
+    "quota_usage_id": "42",
+    "delivered": -1,
+    "crossed_threshold": "100"
+  }
+}

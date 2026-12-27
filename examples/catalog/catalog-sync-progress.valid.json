@@ -1,0 +1,6 @@
+{
+  "exporting": { "phase": "exporting", "total": null, "sent": 0, "processed": 0, "failed": 0, "seen": null, "to_remove": null, "unmanaged": null },
+  "processing": { "phase": "processing", "total": 10, "sent": 10, "processed": 8, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null },
+  "needs review": { "phase": "needs_review", "total": 10, "sent": 10, "processed": 10, "failed": 0, "seen": 4, "to_remove": 6, "unmanaged": 2 },
+  "done": { "phase": "done", "total": 10, "sent": 10, "processed": 9, "failed": 1, "seen": null, "to_remove": null, "unmanaged": null }
+}

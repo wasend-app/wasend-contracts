@@ -1,0 +1,26 @@
+{
+  "numeric id": {
+    "id": 1,
+    "name": "Red mug",
+    "image_url": null,
+    "display_price": null
+  },
+  "empty id": {
+    "id": "",
+    "name": "Red mug",
+    "image_url": null,
+    "display_price": null
+  },
+  "price as a number": {
+    "id": "SKU-RED",
+    "name": "Red mug",
+    "image_url": null,
+    "display_price": 24
+  },
+  "camelCase key": {
+    "id": "SKU-RED",
+    "name": "Red mug",
+    "imageUrl": null,
+    "display_price": null
+  }
+}

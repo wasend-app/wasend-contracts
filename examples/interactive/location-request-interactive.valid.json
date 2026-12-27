@@ -1,0 +1,11 @@
+{
+  "ask for location": {
+    "type": "location_request_message",
+    "body": {
+      "text": "Share your pickup location"
+    },
+    "action": {
+      "name": "send_location"
+    }
+  }
+}

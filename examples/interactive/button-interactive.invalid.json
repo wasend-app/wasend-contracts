@@ -1,0 +1,114 @@
+{
+  "four buttons": {
+    "type": "button",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "1",
+            "title": "a"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "2",
+            "title": "b"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "3",
+            "title": "c"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "4",
+            "title": "d"
+          }
+        }
+      ]
+    }
+  },
+  "no buttons": {
+    "type": "button",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "buttons": []
+    }
+  },
+  "title over 20": {
+    "type": "button",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "1",
+            "title": "aaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    }
+  },
+  "id over 256": {
+    "type": "button",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+            "title": "a"
+          }
+        }
+      ]
+    }
+  },
+  "no body": {
+    "type": "button",
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "1",
+            "title": "a"
+          }
+        }
+      ]
+    }
+  },
+  "button type other than reply": {
+    "type": "button",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "url",
+          "reply": {
+            "id": "1",
+            "title": "a"
+          }
+        }
+      ]
+    }
+  }
+}

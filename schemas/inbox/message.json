@@ -301,6 +301,34 @@
       ],
       "properties": {
         "type": {
+          "const": "order"
+        },
+        "payload": {
+          "title": "OrderPayload",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order"
+          ],
+          "properties": {
+            "order": {
+              "$ref": "#/$defs/order"
+            }
+          }
+        }
+      },
+      "allOf": [{ "$ref": "#/$defs/envelope" }],
+      "unevaluatedProperties": false,
+      "title": "OrderMessage"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "type": {
           "const": "reaction"
         },
         "payload": {
@@ -381,11 +409,12 @@
         "type",
         "metadata",
         "status",
-        "clicked_at",
+        "clicks",
         "failure",
         "idempotency_key",
         "wamid",
         "reply_to_wamid",
+        "context",
         "batch_id",
         "origin",
         "sender",
@@ -420,16 +449,21 @@
         "status": {
           "$ref": "message-status.json"
         },
-        "clicked_at": {
-          "description": "Null until the customer clicked a link or button of the message.",
-          "anyOf": [
-            {
-              "$ref": "../common/timestamp.json"
-            },
-            {
-              "type": "null"
+        "clicks": {
+          "description": "The buttons of this message the customer clicked, one entry per button with its first click; empty until a click. button is the index of the template button (the wsb parameter wasend-go reads), null for a click recorded without one.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["button", "at"],
+            "properties": {
+              "button": {
+                "description": "Null for a click recorded without the wsb button index (link clicks before button tracking, storefront clicks that carry none).",
+                "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+              },
+              "at": { "$ref": "../common/timestamp.json" }
             }
-          ]
+          }
         },
         "failure": {
           "description": "Null unless the message is terminated with a failure reason.",
@@ -466,6 +500,17 @@
           "anyOf": [
             {
               "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "description": "Null for outbound messages and for inbound messages whose Meta context carries nothing but the reply.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/context"
             },
             {
               "type": "null"
@@ -521,6 +566,36 @@
               "type": "null"
             }
           ]
+        }
+      }
+    },
+    "context": {
+      "title": "MessageContext",
+      "description": "What Meta's context says about an inbound message besides the reply, which is reply_to_wamid. At least one key is not null; when Meta sends neither, context is null.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forwarded", "referred_product"],
+      "properties": {
+        "forwarded": {
+          "description": "forwarded when Meta marks the message forwarded, frequently_forwarded when it was forwarded more than five times. Null when it was not forwarded.",
+          "enum": ["forwarded", "frequently_forwarded", null]
+        },
+        "referred_product": {
+          "description": "The catalog product the customer asked about from the product page (Message business). Null unless the message is a product inquiry.",
+          "anyOf": [{ "$ref": "#/$defs/referred_product" }, { "type": "null" }]
+        }
+      }
+    },
+    "referred_product": {
+      "title": "ReferredProduct",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_id", "product_retailer_id"],
+      "properties": {
+        "catalog_id": { "$ref": "../common/id.json#/$defs/numeric" },
+        "product_retailer_id": {
+          "description": "Retailer id of the catalog item; WaSend catalogs use the Shopify variant id.",
+          "$ref": "../common/id.json"
         }
       }
     },
@@ -643,7 +718,7 @@
             "ai",
             null
           ],
-          "description": "Null for legacy rows stored before the sender was recorded."
+          "description": "Null for messages stored before the sender was recorded."
         },
         "id": {
           "description": "Null unless a staff member or AI agent sent it.",
@@ -1052,139 +1127,13 @@
         }
       }
     },
-    "reply": {
-      "title": "InteractiveReply",
-      "description": "Mirrors Meta's reply object; description is optional because Meta omits it for button replies.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "title"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "../common/id.json"
-        },
-        "title": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        }
-      }
-    },
     "interactive": {
       "title": "InteractiveBody",
+      "description": "Interactive message in either direction: what WaSend sends (Meta request shape, one schema per type) or what the customer answers (Meta webhook shape). Both live in the interactive domain.",
       "oneOf": [
-        {
-          "title": "ButtonReplyBody",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "button_reply"
-          ],
-          "properties": {
-            "type": {
-              "const": "button_reply"
-            },
-            "button_reply": {
-              "$ref": "#/$defs/reply"
-            }
-          }
-        },
-        {
-          "title": "ListReplyBody",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "list_reply"
-          ],
-          "properties": {
-            "type": {
-              "const": "list_reply"
-            },
-            "list_reply": {
-              "$ref": "#/$defs/reply"
-            }
-          }
-        },
-        {
-          "title": "FlowReplyBody",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "type",
-            "nfm_reply"
-          ],
-          "properties": {
-            "type": {
-              "const": "nfm_reply"
-            },
-            "nfm_reply": {
-              "type": "object",
-              "x-passthrough": "meta",
-              "description": "Meta object stored verbatim; WaSend neither builds nor reads it."
-            }
-          }
-        },
-        {
-          "title": "OutboundInteractiveBody",
-          "description": "Interactive message WaSend sends, kept in Meta's request shape. header, body, footer and action are optional because each interactive type uses a different subset. The inbox reads none of them: the timeline shows a sent interactive message by its body text only.",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "type"
-          ],
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "button",
-                "list",
-                "cta_url",
-                "flow",
-                "product",
-                "product_list",
-                "catalog_message",
-                "location_request_message",
-                "address_message",
-                "call_permission_request"
-              ]
-            },
-            "header": {
-              "type": "object",
-              "x-passthrough": "meta",
-              "description": "Meta object WaSend builds for the send and stores verbatim; the inbox does not read it."
-            },
-            "body": {
-              "$ref": "#/$defs/interactive_text"
-            },
-            "footer": {
-              "$ref": "#/$defs/interactive_text"
-            },
-            "action": {
-              "type": "object",
-              "x-passthrough": "meta",
-              "description": "Meta object (buttons, sections, catalog) WaSend builds for the send and stores verbatim; the inbox does not read it, so it has no typed subset."
-            }
-          }
-        }
+        { "$ref": "../interactive/interactive.json" },
+        { "$ref": "../interactive/interactive-reply.json" }
       ]
-    },
-    "interactive_text": {
-      "title": "InteractiveText",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "text"
-      ],
-      "properties": {
-        "text": {
-          "type": "string"
-        }
-      }
     },
     "button": {
       "title": "ButtonBody",
@@ -1200,6 +1149,41 @@
         },
         "payload": {
           "type": "string"
+        }
+      }
+    },
+    "order": {
+      "title": "OrderBody",
+      "description": "Cart a customer sent from the WhatsApp catalog. Product names and images are not on the wire: read them with GET /catalog/carts/{wamid}.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog_id", "text", "items"],
+      "properties": {
+        "catalog_id": { "$ref": "../common/id.json#/$defs/numeric" },
+        "text": {
+          "type": ["string", "null"],
+          "description": "Note the customer wrote with the cart. Null when there is none."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "title": "OrderItem",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["product_retailer_id", "quantity", "price"],
+            "properties": {
+              "product_retailer_id": {
+                "description": "Id of the item in the Meta catalog: the Shopify variant id for a catalog WaSend syncs, any text for another catalog.",
+                "$ref": "../common/id.json"
+              },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "price": {
+                "description": "Unit price when the customer sent the cart.",
+                "$ref": "../common/money.json"
+              }
+            }
+          }
         }
       }
     },
@@ -1357,23 +1341,61 @@
         "buttons": {
           "type": "array",
           "items": {
-            "title": "RenderedButton",
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "type",
-              "text"
-            ],
-            "properties": {
-              "type": {
-                "type": "string",
-                "minLength": 1
-              },
-              "text": {
-                "type": "string"
+            "$ref": "#/$defs/renderedButton"
+          }
+        },
+        "format": {
+          "description": "How the template is laid out, read from the template as it was saved. Optional until every sent template carries it.",
+          "$ref": "../template/template-format.json"
+        },
+        "products": {
+          "title": "RenderedProducts",
+          "description": "Catalog products the template was sent with. Optional because only a catalog, product or product carousel template has them, and a catalog template sent without a thumbnail names none.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "product_retailer_ids",
+            "card_button"
+          ],
+          "properties": {
+            "product_retailer_ids": {
+              "type": "array",
+              "minItems": 1,
+              "description": "In the order sent. The first one is the thumbnail of a catalog or multi-product template.",
+              "items": {
+                "$ref": "../common/id.json"
               }
+            },
+            "card_button": {
+              "description": "The button every carousel card carries. Null when the template is not a carousel.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/renderedButton"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           }
+        }
+      }
+    },
+    "renderedButton": {
+      "title": "RenderedButton",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
         }
       }
     }

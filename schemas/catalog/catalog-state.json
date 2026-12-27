@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-state.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogState",
+  "description": "Where the shop is in the catalog setup and sync, as resolved by the producer.",
+  "type": "string",
+  "enum": [
+    "reconnect_required",
+    "catalog_access_lost",
+    "not_supported",
+    "choose_catalog",
+    "ready",
+    "syncing",
+    "needs_review",
+    "live",
+    "paused",
+    "failed",
+    "conflict"
+  ]
+}

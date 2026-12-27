@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-metadata.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateMetadata",
+  "description": "Authoring state the merchant saved with a template (TemplateMetadata::wire): only media and buttons, never the library suggestions. The API sends null instead of an empty object.",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "media": {
+      "title": "TemplateMediaMetadata",
+      "description": "Sample media of the header. Absent when the header has none.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "file": {
+          "description": "Library sample file name.",
+          "type": "string"
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "param": {
+          "$ref": "template-suggestions.json#/$defs/param"
+        }
+      }
+    },
+    "buttons": {
+      "description": "Per-button state keyed by button index (TemplateMetadata::wire). A button that carries no state has no key.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/button"
+      }
+    }
+  },
+  "$defs": {
+    "button": {
+      "title": "ButtonMetadata",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url_type": {
+          "type": "string",
+          "x-drift": "T1",
+          "enum": [
+            "REDIRECT",
+            "DYNAMIC",
+            "STATIC"
+          ]
+        },
+        "phone_number_code": {
+          "type": "string"
+        },
+        "phone_number_input": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

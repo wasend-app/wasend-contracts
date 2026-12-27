@@ -1,0 +1,18 @@
+{
+  "missing_required_field": {
+    "type": "phone.name_update",
+    "phone_number": "+1 555 123 0000",
+    "decision": "APPROVED",
+    "requested_verified_name": "Example Store",
+    "rejection_reason": null
+  },
+  "unexpected_event_field": {
+    "type": "phone.name_update",
+    "waba_id": "123456",
+    "phone_number": "+1 555 123 0000",
+    "decision": "APPROVED",
+    "requested_verified_name": "Example Store",
+    "rejection_reason": null,
+    "unexpected": true
+  }
+}

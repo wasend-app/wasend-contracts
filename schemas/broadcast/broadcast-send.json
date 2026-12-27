@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-send.json",
+  "title": "BroadcastSend",
+  "x-producer": "wasend-fe",
+  "description": "POST /v1/broadcasts/{id}/send body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scheduled_at",
+    "timezone"
+  ],
+  "properties": {
+    "scheduled_at": {
+      "description": "The picked time as a UTC instant, in the future. Null sends now.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "timezone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "IANA time zone the time was picked in. Null when sending now."
+    }
+  }
+}

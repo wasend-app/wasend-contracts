@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-list.json",
+  "title": "WorkflowList",
+  "x-producer": "wasend-api",
+  "description": "The HTTP success envelope for GET /v2/workflows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "data"
+  ],
+  "properties": {
+    "status": {
+      "const": true
+    },
+    "data": {
+      "$ref": "workflow-list-page.json"
+    }
+  }
+}

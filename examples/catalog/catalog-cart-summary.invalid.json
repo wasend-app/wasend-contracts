@@ -1,0 +1,6 @@
+{
+  "revenue without its currency": { "carts": 3, "links_sent": 2, "orders": 1, "revenue": "600.00" },
+  "revenue amount as a number": { "carts": 3, "links_sent": 2, "orders": 1, "revenue": { "amount": 600, "currency": "USD" } },
+  "lowercase currency": { "carts": 3, "links_sent": 2, "orders": 1, "revenue": { "amount": "600.00", "currency": "usd" } },
+  "without revenue": { "carts": 3, "links_sent": 2, "orders": 1 }
+}

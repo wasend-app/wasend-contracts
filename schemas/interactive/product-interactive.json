@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/product-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "ProductInteractiveBody",
+  "description": "One product of the catalog. Meta allows no header on it. https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/single-product-messages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "product"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "footer": {
+      "$ref": "interactive-footer.json"
+    },
+    "action": {
+      "title": "ProductAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_id",
+        "product_retailer_id"
+      ],
+      "properties": {
+        "catalog_id": {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        "product_retailer_id": {
+          "$ref": "../common/id.json"
+        }
+      }
+    }
+  }
+}

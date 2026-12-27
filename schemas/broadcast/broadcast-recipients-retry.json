@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-recipients-retry.json",
+  "title": "BroadcastRecipientsRetry",
+  "x-producer": "wasend-fe",
+  "description": "POST /v1/broadcasts/{id}/recipients/retry body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recipient_ids"
+  ],
+  "properties": {
+    "recipient_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../common/id.json"
+      }
+    }
+  }
+}

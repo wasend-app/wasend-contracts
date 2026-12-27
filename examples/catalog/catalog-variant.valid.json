@@ -1,0 +1,5 @@
+{
+  "synced": { "id": "10", "title": "Default", "image": "https://cdn.example.com/variant.jpg", "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "synced", "errors": [] },
+  "failed with error": { "id": "11", "title": "Red / L", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "out_of_stock", "status": "failed", "errors": ["Missing image"] },
+  "hidden": { "id": "12", "title": "Default", "image": null, "price": { "amount": "1499", "currency": "USD" }, "availability": "in_stock", "status": "hidden", "errors": [] }
+}

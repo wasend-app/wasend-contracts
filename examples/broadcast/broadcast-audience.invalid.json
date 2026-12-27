@@ -1,0 +1,9 @@
+{
+  "without will_send_count": {
+    "eligible_count": 1
+  },
+  "negative count": {
+    "eligible_count": -1,
+    "will_send_count": 0
+  }
+}

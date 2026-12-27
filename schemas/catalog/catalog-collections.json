@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-collections.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogCollections",
+  "description": "Body of GET /catalog/collections: every collection of the shop, ordered by title. Not paginated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "catalog-collection.json"
+      }
+    }
+  }
+}

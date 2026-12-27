@@ -1,0 +1,90 @@
+{
+  "message.status": {
+    "type": "message.status"
+  },
+  "message.incoming": {
+    "type": "message.incoming"
+  },
+  "message.admitted": {
+    "type": "message.admitted"
+  },
+  "lead.capture": {
+    "type": "lead.capture"
+  },
+  "user.preference": {
+    "type": "user.preference"
+  },
+  "template.status": {
+    "type": "template.status",
+    "occurred_at": null
+  },
+  "template.components": {
+    "type": "template.components"
+  },
+  "template.quality": {
+    "type": "template.quality"
+  },
+  "template.category": {
+    "type": "template.category"
+  },
+  "account.update": {
+    "type": "account.update"
+  },
+  "business.capability": {
+    "type": "business.capability"
+  },
+  "business.username": {
+    "type": "business.username"
+  },
+  "phone.quality": {
+    "type": "phone.quality"
+  },
+  "phone.name_update": {
+    "type": "phone.name_update"
+  },
+  "user.id_update": {
+    "type": "user.id_update"
+  },
+  "bsp.status_change": {
+    "type": "bsp.status_change"
+  },
+  "coexistence.history": {
+    "type": "coexistence.history"
+  },
+  "coexistence.media_asset": {
+    "type": "coexistence.media_asset"
+  },
+  "coexistence.media_retry": {
+    "type": "coexistence.media_retry"
+  },
+  "message.echo": {
+    "type": "message.echo"
+  },
+  "ad.status": {
+    "type": "ad.status"
+  },
+  "ad.status_changed": {
+    "type": "ad.status_changed"
+  },
+  "catalog.batch_finished": {
+    "type": "catalog.batch_finished"
+  },
+  "message.clicked": {
+    "type": "message.clicked"
+  },
+  "order.converted": {
+    "type": "order.converted"
+  },
+  "unknown_kind": {
+    "type": "message.unknown"
+  },
+  "push.deliver": {
+    "type": "push.deliver"
+  },
+  "push.retry": {
+    "type": "push.retry"
+  },
+  "phone.revoked": {
+    "type": "phone.revoked"
+  }
+}

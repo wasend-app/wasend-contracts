@@ -1,0 +1,18 @@
+{
+  "params_array": {
+    "path": "graph",
+    "code": "no_action",
+    "params": []
+  },
+  "incorrect_params": {
+    "path": "graph",
+    "code": "no_action",
+    "params": {
+      "count": 1
+    }
+  },
+  "missing_params": {
+    "path": "graph",
+    "code": "node_limit_exceeded"
+  }
+}

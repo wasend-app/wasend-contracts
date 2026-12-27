@@ -1,4 +1,4 @@
 {
   "type a producer must map to unsupported": "poll",
-  "order is not a message type": "order"
+  "system is not a message type": "system"
 }

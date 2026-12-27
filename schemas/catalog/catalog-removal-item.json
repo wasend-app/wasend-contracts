@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-removal-item.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogRemovalItem",
+  "description": "An item of the Meta catalog the sync would delete.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "image_url",
+    "display_price"
+  ],
+  "properties": {
+    "id": {
+      "description": "Meta retailer id of the item.",
+      "$ref": "../common/id.json"
+    },
+    "name": {
+      "type": "string"
+    },
+    "image_url": {
+      "description": "Null when the item has no image.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "display_price": {
+      "description": "Meta's formatted price, for display only. The item may come from another app and Meta returns no raw amount, so it is not common/money.json. Null when the item has no price.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

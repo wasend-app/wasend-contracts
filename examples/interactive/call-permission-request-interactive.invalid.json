@@ -1,0 +1,23 @@
+{
+  "footer is not allowed": {
+    "type": "call_permission_request",
+    "footer": {
+      "text": "x"
+    },
+    "action": {
+      "name": "call_permission_request"
+    }
+  },
+  "no action": {
+    "type": "call_permission_request",
+    "body": {
+      "text": "x"
+    }
+  },
+  "wrong action name": {
+    "type": "call_permission_request",
+    "action": {
+      "name": "send_location"
+    }
+  }
+}

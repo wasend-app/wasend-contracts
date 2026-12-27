@@ -1,0 +1,11 @@
+{
+  "none": {
+    "recipient_ids": []
+  },
+  "id as a number": {
+    "recipient_ids": [
+      1
+    ]
+  },
+  "missing": {}
+}

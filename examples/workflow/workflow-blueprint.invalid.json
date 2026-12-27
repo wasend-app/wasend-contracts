@@ -1,0 +1,22 @@
+{
+  "unknown_group": {
+    "handle": "checkout_abandoned",
+    "version": 1,
+    "name": "Checkout Abandoned",
+    "trigger": "checkout_abandoned",
+    "description": "Recover lost sales by reminding customers about items left in their cart.",
+    "group": "featured",
+    "languages": [
+      "ar",
+      "en_GB",
+      "en_US",
+      "es_MX",
+      "hi",
+      "id",
+      "pt_BR"
+    ],
+    "template_keys": [
+      "checkout_abandoned"
+    ]
+  }
+}

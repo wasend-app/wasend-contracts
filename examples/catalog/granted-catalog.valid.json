@@ -1,0 +1,5 @@
+{
+  "eligible": { "id": "111", "name": "Facebook & Instagram", "vertical": "commerce", "eligible": true, "issue": null },
+  "unsupported type": { "id": "444", "name": "Shop Catalog", "vertical": "generic", "eligible": false, "issue": "catalog_type_unsupported" },
+  "used by other shop": { "id": "555", "name": "Other", "vertical": "commerce", "eligible": false, "issue": "catalog_used_by_other_shop" }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-collection-update.json",
+  "x-producer": "wasend-fe",
+  "title": "CatalogCollectionUpdate",
+  "description": "PATCH /catalog/collections/{id} body: one change per request, either showing the collection on WhatsApp or its description.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/visibility"
+    },
+    {
+      "$ref": "#/$defs/description"
+    }
+  ],
+  "$defs": {
+    "visibility": {
+      "title": "CatalogCollectionVisibilityUpdate",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "description": "Whether the collection is shown on WhatsApp.",
+          "type": "boolean"
+        }
+      }
+    },
+    "description": {
+      "title": "CatalogCollectionDescriptionUpdate",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description"
+      ],
+      "properties": {
+        "description": {
+          "description": "Description the merchant wrote for the Meta product set. Null goes back to Shopify's description.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "live_with_draft": {
+    "id": "workflow-id",
+    "name": "Order follow-up",
+    "status": "active",
+    "list_status": "live",
+    "trigger_type": "order_created",
+    "published_version": {
+      "id": "published-version-id",
+      "number": 1,
+      "published_at": "2026-01-01T00:00:00.000000Z"
+    },
+    "updated_at": "2026-01-01T00:00:00.000000Z",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "has_unpublished_draft": true,
+    "message_stats": {
+      "sent": 0,
+      "delivered": 0,
+      "read": 0,
+      "failed": 0,
+      "delivery_rate": 0
+    },
+    "last_sent_at": null,
+    "marketing": false,
+    "orders": null,
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": []
+    },
+    "violations": [
+      {
+        "path": "graph",
+        "code": "no_action",
+        "params": {}
+      },
+      {
+        "path": "nodes.exit",
+        "code": "node_unreachable",
+        "params": {}
+      }
+    ],
+    "template_readiness": "no_template"
+  },
+  "create": {
+    "id": "workflow-id",
+    "name": "Order follow-up new",
+    "status": "draft",
+    "list_status": "draft",
+    "trigger_type": "order_created",
+    "published_version": null,
+    "updated_at": "2026-01-01T00:00:00.000000Z",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "has_unpublished_draft": true,
+    "message_stats": {
+      "sent": 0,
+      "delivered": 0,
+      "read": 0,
+      "failed": 0,
+      "delivery_rate": 0
+    },
+    "last_sent_at": null,
+    "marketing": false,
+    "orders": null,
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    },
+    "violations": [],
+    "template_readiness": "no_template"
+  },
+  "publish": {
+    "id": "workflow-id",
+    "name": "Order follow-up",
+    "status": "active",
+    "list_status": "live",
+    "trigger_type": "order_created",
+    "published_version": {
+      "id": "published-version-id",
+      "number": 2,
+      "published_at": "2026-01-01T00:00:00.000000Z"
+    },
+    "updated_at": "2026-01-01T00:00:00.000000Z",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "has_unpublished_draft": false,
+    "message_stats": {
+      "sent": 0,
+      "delivered": 0,
+      "read": 0,
+      "failed": 0,
+      "delivery_rate": 0
+    },
+    "last_sent_at": null,
+    "marketing": false,
+    "orders": null,
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    },
+    "violations": [],
+    "template_readiness": "no_template"
+  },
+  "activate": {
+    "id": "workflow-id",
+    "name": "Order follow-up",
+    "status": "active",
+    "list_status": "live",
+    "trigger_type": "order_created",
+    "published_version": {
+      "id": "published-version-id",
+      "number": 2,
+      "published_at": "2026-01-01T00:00:00.000000Z"
+    },
+    "updated_at": "2026-01-01T00:00:00.000000Z",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "has_unpublished_draft": false,
+    "message_stats": {
+      "sent": 0,
+      "delivered": 0,
+      "read": 0,
+      "failed": 0,
+      "delivery_rate": 0
+    },
+    "last_sent_at": null,
+    "marketing": false,
+    "orders": null,
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "wait",
+          "type": "delay",
+          "type_version": 1,
+          "data": {
+            "delay": {
+              "value": 1,
+              "unit": "hours"
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "wait",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "wait",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    },
+    "violations": [],
+    "template_readiness": "no_template"
+  },
+  "deactivate": {
+    "id": "workflow-id",
+    "name": "Order follow-up",
+    "status": "inactive",
+    "list_status": "off",
+    "trigger_type": "order_created",
+    "published_version": {
+      "id": "published-version-id",
+      "number": 1,
+      "published_at": "2026-01-01T00:00:00.000000Z"
+    },
+    "updated_at": "2026-01-01T00:00:00.000000Z",
+    "entry_rule": {
+      "mode": "allow_reentry",
+      "period": null
+    },
+    "has_unpublished_draft": true,
+    "message_stats": {
+      "sent": 0,
+      "delivered": 0,
+      "read": 0,
+      "failed": 0,
+      "delivery_rate": 0
+    },
+    "last_sent_at": null,
+    "marketing": false,
+    "orders": null,
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": []
+    },
+    "violations": [
+      {
+        "path": "graph",
+        "code": "no_action",
+        "params": {}
+      },
+      {
+        "path": "nodes.exit",
+        "code": "node_unreachable",
+        "params": {}
+      }
+    ],
+    "template_readiness": "no_template"
+  }
+}

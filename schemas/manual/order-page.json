@@ -27,8 +27,34 @@
       "type": "string"
     },
     "filter": {
-      "description": "Echo of the applied filters; keys depend on the list, so the map is open (M4).",
-      "type": "object"
+      "description": "Echo of the applied filters; only the keys the request sent with a non-empty value. Values are the raw query strings.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "search": {
+          "type": "string"
+        },
+        "status": {
+          "description": "Comma separated statuses as sent.",
+          "type": "string"
+        },
+        "created_at_from": {
+          "description": "Y-m-d.",
+          "type": "string"
+        },
+        "created_at_to": {
+          "description": "Y-m-d.",
+          "type": "string"
+        },
+        "has_message": {
+          "description": "true, false, 1 or 0.",
+          "type": "string"
+        },
+        "order_value": {
+          "description": "Numeric string.",
+          "type": "string"
+        }
+      }
     },
     "last_sync_at": {
       "description": "Null when the resource never synced successfully.",

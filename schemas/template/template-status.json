@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-status.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateStatus",
+  "description": "Status of a template, Meta's status uppercased plus the WaSend-only DRAFT and SUBMITTING.",
+  "type": "string",
+  "x-drift": "T1",
+  "enum": [
+    "APPROVED",
+    "PENDING",
+    "REJECTED",
+    "DRAFT",
+    "FAILED",
+    "SUBMITTING",
+    "PENDING_DELETION",
+    "DELETED",
+    "PAUSED",
+    "DISABLED",
+    "FLAGGED",
+    "IN_APPEAL",
+    "ARCHIVED",
+    "UNARCHIVED",
+    "LIMIT_EXCEEDED",
+    "LOCKED"
+  ]
+}

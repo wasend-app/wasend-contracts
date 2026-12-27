@@ -1,0 +1,50 @@
+{
+  "media header from a variable": {
+    "workflow": {
+      "customer": {
+        "header.1": {
+          "type": "media",
+          "param": "image",
+          "source": "variable",
+          "value": "product_image"
+        }
+      }
+    }
+  },
+  "workflow and broadcast": {
+    "workflow": {
+      "order": {
+        "body.1": {
+          "type": "text",
+          "value": "{{first_name | there}}"
+        },
+        "body.2": {
+          "type": "text",
+          "value": "#{{order_number}}"
+        }
+      },
+      "customer": {
+        "button.0": {
+          "type": "integration",
+          "integration": "product_review",
+          "provider": "judgeme",
+          "fallback": "https://shop.example.com"
+        },
+        "button.1": {
+          "type": "quick_reply",
+          "action_handle": "unsubscribe"
+        }
+      }
+    },
+    "broadcast": {
+      "customer": {
+        "header.1": {
+          "type": "text",
+          "value": "https://cdn.example.com/a.png",
+          "param": "image"
+        }
+      }
+    }
+  },
+  "empty": {}
+}

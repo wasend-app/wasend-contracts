@@ -5,7 +5,7 @@
   "title": "ConversationUpdatedFrame",
   "description": "Socket frame the inbox gateway sends.",
   "type": "object",
-  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/journalFrame" }],
   "required": ["type", "seq", "conversation_id"],
   "properties": {
     "type": { "const": "conversation.updated" },

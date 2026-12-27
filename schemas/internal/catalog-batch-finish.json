@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/catalog-batch-finish.json",
+  "title": "CatalogBatchFinish",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/catalog/batch-finished body: Meta finished a catalog items batch; the API checks its result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_id"
+  ],
+  "properties": {
+    "catalog_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    }
+  }
+}

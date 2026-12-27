@@ -1,0 +1,228 @@
+{
+  "media cards with url buttons": {
+    "type": "carousel",
+    "body": {
+      "text": "Our latest arrivals:"
+    },
+    "action": {
+      "cards": [
+        {
+          "card_index": 0,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/0.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "Buy now",
+              "url": "https://shop.luckyshrub.com/latest/0"
+            }
+          }
+        },
+        {
+          "card_index": 1,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/1.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "Buy now",
+              "url": "https://shop.luckyshrub.com/latest/1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "media cards with quick replies": {
+    "type": "carousel",
+    "body": {
+      "text": "Our latest arrivals:"
+    },
+    "action": {
+      "cards": [
+        {
+          "card_index": 0,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/0.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "buttons": [
+              {
+                "type": "quick_reply",
+                "quick_reply": {
+                  "id": "learn-0",
+                  "title": "Learn more"
+                }
+              },
+              {
+                "type": "quick_reply",
+                "quick_reply": {
+                  "id": "fav-0",
+                  "title": "Add to favorites"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "card_index": 1,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/1.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "buttons": [
+              {
+                "type": "quick_reply",
+                "quick_reply": {
+                  "id": "learn-1",
+                  "title": "Learn more"
+                }
+              },
+              {
+                "type": "quick_reply",
+                "quick_reply": {
+                  "id": "fav-1",
+                  "title": "Add to favorites"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "card_index": 2,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/2.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "buttons": [
+              {
+                "type": "quick_reply",
+                "quick_reply": {
+                  "id": "learn-2",
+                  "title": "Learn more"
+                }
+              },
+              {
+                "type": "quick_reply",
+                "quick_reply": {
+                  "id": "fav-2",
+                  "title": "Add to favorites"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "video card without body": {
+    "type": "carousel",
+    "body": {
+      "text": "Watch"
+    },
+    "action": {
+      "cards": [
+        {
+          "card_index": 0,
+          "type": "cta_url",
+          "header": {
+            "type": "video",
+            "video": {
+              "link": "https://cdn.example.com/a.mp4"
+            }
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "Buy now",
+              "url": "https://shop.luckyshrub.com/latest/0"
+            }
+          }
+        },
+        {
+          "card_index": 1,
+          "type": "cta_url",
+          "header": {
+            "type": "image",
+            "image": {
+              "link": "https://www.luckyshrub.com/assets/1.jpeg"
+            }
+          },
+          "body": {
+            "text": "*Blue Echeveria*\n\nA rosette-shaped succulent."
+          },
+          "action": {
+            "name": "cta_url",
+            "parameters": {
+              "display_text": "Buy now",
+              "url": "https://shop.luckyshrub.com/latest/1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "product cards": {
+    "type": "carousel",
+    "body": {
+      "text": "Featured products"
+    },
+    "action": {
+      "cards": [
+        {
+          "card_index": 0,
+          "type": "product",
+          "action": {
+            "product_retailer_id": "sku0",
+            "catalog_id": "123456789"
+          }
+        },
+        {
+          "card_index": 1,
+          "type": "product",
+          "action": {
+            "product_retailer_id": "sku1",
+            "catalog_id": "123456789"
+          }
+        }
+      ]
+    }
+  }
+}
