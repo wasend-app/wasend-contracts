@@ -232,6 +232,21 @@ describe('schemas', () => {
       })
   })
 
+  it('name every queue event after its type', () => {
+    const misnamed = contracts
+      .filter(({ domain, schema }) => domain === 'queue' && typeof (schema.properties as Record<string, Node> | undefined)?.type?.const === 'string')
+      .flatMap(({ base, name, schema }) => {
+        const type = ((schema.properties as Record<string, Node>).type as Node).const as string
+        const words = type.split(/[._]/)
+        const title = words.map(word => word[0].toUpperCase() + word.slice(1)).join('') + 'Event'
+        const file = words.join('-') + '-event'
+
+        return name === title && base === file ? [] : [`${base}: ${name} should be ${file} / ${title}`]
+      })
+
+    expect(misnamed).toEqual([])
+  })
+
   it('start every workflow condition field with a trigger entity', () => {
     const definitions = (schemas.find(({ base }) => base === 'workflow-definition')?.schema as { $defs: Record<string, Node> }).$defs
     const prefixes = /^\^\(([^)]+)\)/.exec(definitions.condition_field.pattern as string)?.[1].split('|')

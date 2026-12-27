@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/qra-click.json",
+  "title": "QraClick",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/qra/clicked body: the customer tapped a quick reply action button (payload qra:<ref>[:<message_id>]). The API answers 200 for every business outcome, so only a transport or contract failure is retried.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shop_id",
+    "ref",
+    "phone_number_id",
+    "phone_number",
+    "bsuid",
+    "message_id",
+    "inbound_message_id",
+    "standby"
+  ],
+  "properties": {
+    "shop_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "description": "A QraFeature value or a QuickReplyAction handle."
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sender digits as Meta sent them; null when Meta sends only a BSUID."
+    },
+    "bsuid": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Business-scoped user id; null when Meta sends only the phone number."
+    },
+    "message_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Our message the button belongs to; null when the payload carries none."
+    },
+    "inbound_message_id": {
+      "$ref": "../common/id.json",
+      "maxLength": 255,
+      "description": "Provider id (Meta wamid or Gupshup id) of the tap; the API records one click per wamid.",
+      "type": "string"
+    },
+    "standby": {
+      "type": "boolean",
+      "description": "Another app owns the thread: state changes apply, replies are withheld."
+    }
+  }
+}

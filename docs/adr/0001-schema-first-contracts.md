@@ -2,7 +2,7 @@
 
 Status: accepted, pilot domain inbox.
 
-Context: each repo hand-writes its own reader of the same wire (`contract.ts` in wasend-fe, `cases.json` copies in wasend-webhook), and the copies drift silently (`docs/inbox-drift.md`).
+Context: each repo hand-writes its own reader of the same wire (`contract.ts` in wasend-fe, `cases.json` copies in wasend-webhook), and the copies drift silently.
 
 Decision:
 - JSON Schema 2020-12 in `schemas/<domain>/` is the single source of truth; one file per entity or frame, `$id` under `https://contracts.wasend.io/`.

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/template-quality-update.json",
+  "title": "TemplateQualityUpdate",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/message-templates/notify-quality-update body: Meta rescored a template.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id",
+    "score"
+  ],
+  "properties": {
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "score": {
+      "enum": [
+        "GREEN",
+        "YELLOW",
+        "RED",
+        "UNKNOWN"
+      ],
+      "x-drift": "I1",
+      "description": "Meta quality score."
+    }
+  }
+}
