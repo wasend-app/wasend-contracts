@@ -1,6 +1,6 @@
 # Manual-send drift
 
-Where the manual-send list wire (`GET` orders and abandoned checkouts, `wasend-api` -> `wasend-fe`) still departs from the conventions in the README. Properties carrying `x-drift: "M<n>"` are exempt from the convention tests. Sources: api = `AbandonedCheckoutPresenter`, `OrderPresenter`; fe = `services/manual/contract.ts`, `types/manual.ts`.
+Where the manual-send list wire (`GET` orders and abandoned checkouts, `wasend-api` -> `wasend-fe`) still departs from the conventions in the README. Sources: api = `AbandonedCheckoutPresenter`, `OrderPresenter`; fe = `services/manual/contract.ts`, `types/manual.ts`.
 
 | # | field | wire today | convention | proposed truth |
 | --- | --- | --- | --- | --- |

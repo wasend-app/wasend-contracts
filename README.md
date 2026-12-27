@@ -1,13 +1,13 @@
 # @wasend/contracts
 
-Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Broadcast drift, its endpoint coverage and the shared binding and condition schemas are in [docs/broadcast-drift.md](docs/broadcast-drift.md). Inbox drift is in [docs/inbox-drift.md](docs/inbox-drift.md). Queue producers, consumers and wire drift are in [docs/queue-drift.md](docs/queue-drift.md).
+Wire contracts of WaSend as JSON Schema 2020-12, with generated TS types and precompiled validators. Why: `docs/adr/0001-schema-first-contracts.md`. Known workflow drift and endpoint coverage are in [docs/workflow-drift.md](docs/workflow-drift.md). Broadcast drift, its endpoint coverage and the shared binding and condition schemas are in [docs/broadcast-drift.md](docs/broadcast-drift.md). Manual-send and template drift are in [docs/manual-drift.md](docs/manual-drift.md) and [docs/template-drift.md](docs/template-drift.md). Queue wire drift is in [docs/queue-drift.md](docs/queue-drift.md); who subscribes to each event is `ROUTES` in wasend-gateway `packages/core/src/queue/routes.ts`. The webhook's calls to the API's `/internal` routes and their drift are in [docs/internal-drift.md](docs/internal-drift.md) (ADR 0008).
 
 ```ts
 import { parseConversationPage, type Conversation } from '@wasend/contracts'
 import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 ```
 
-`parse<Name>(value)` returns the value or throws `ContractError` (`contract`, `path` as a JSON pointer, `errors`). Validators are generated per domain into `validators/<domain>`, so schemas referenced by several contracts (the message union) are emitted once; the whole inbox domain is about 30 KB gzipped.
+`parse<Name>(value)` returns the value or throws `ContractError` (`contract`, `path` as a JSON pointer, `errors`). Validators are generated per domain into `validators/<domain>`, so schemas referenced by several contracts (the message union) are emitted once.
 
 ## Conventions
 
@@ -20,7 +20,7 @@ import { validateSocketFrame } from '@wasend/contracts/validators/inbox'
 
 ## Add or change a schema
 
-1. Add `schemas/<domain>/<name>.json` with `$schema`, `$id` = `https://contracts.wasend.io/<domain>/<name>.json`, `title` (the TS type name) and `x-producer`: who sends the value (`wasend-api` or `wasend-webhook` for responses and events, `wasend-fe` for a request body; see `docs/adr/0003-request-bodies.md`). Use a list for multiple producers of the same shape.
+1. Add `schemas/<domain>/<name>.json` with `$schema`, `$id` = `https://contracts.wasend.io/<domain>/<name>.json`, `title` (the TS type name) and `x-producer`: who sends the value, one of `PRODUCERS` in `scripts/schemas.mjs` (the API and the gateway workers for responses and events, `wasend-fe` for a request body; see `docs/adr/0003-request-bodies.md`). Use a list for multiple producers of the same shape.
 2. List every key in `required` unless it is genuinely absent sometimes; close objects with `additionalProperties: false`.
 3. Nullable: `type: ["string", "null"]` for a primitive, `anyOf: [{ "$ref": ... }, { "type": "null" }]` for a ref, always with a `description` saying why it can be null.
 4. Shared pieces live in `schemas/common/` (id, timestamp, phone, money, envelope, page fields); reference them with a relative `$ref`.

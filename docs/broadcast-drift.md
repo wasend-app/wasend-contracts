@@ -59,7 +59,7 @@ Create accepts more than `BroadcastCreate` (schedule, filters, template and bind
 | integration | `IntegrationBinding`, `param` allowed | `BoundIntegration`, the api refuses `param` |
 | products | none | `BoundProducts` |
 
-The rules that need the template stay in `BindingValidator`: which slots exist, which type each takes, the product counts (one for a header or thumbnail, 2 to 10 for a carousel, 30 in 10 sections for a multi-product button) and the 24 character section title. `docs/messaging/template-binding.md` in wasend-api still shows a `copy_code` slot type, which the api refuses; a copy code button takes a text slot.
+The rules that need the template stay in `BindingValidator`: which slots exist, which type each takes, the product counts (one for a header or thumbnail, 2 to 10 for a carousel, 30 in 10 sections for a multi-product button) and the 24 character section title.
 
 `ConditionGroup` compared with `src/core/condition` and `readConditionGroup` in the app:
 
