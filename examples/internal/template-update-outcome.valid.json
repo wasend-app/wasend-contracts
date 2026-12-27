@@ -1,0 +1,14 @@
+{
+  "template known": {
+    "status": true,
+    "data": {
+      "found": true
+    }
+  },
+  "template unknown": {
+    "status": true,
+    "data": {
+      "found": false
+    }
+  }
+}

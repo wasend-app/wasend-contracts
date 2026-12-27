@@ -1,0 +1,11 @@
+{
+  "flow trigger": {
+    "query": "mutation flowTriggerReceive($handle: String!, $payload: JSON!) { flowTriggerReceive(handle: $handle, payload: $payload) { userErrors { field message } } }",
+    "variables": {
+      "handle": "message-delivered",
+      "payload": {
+        "order_id": 1
+      }
+    }
+  }
+}

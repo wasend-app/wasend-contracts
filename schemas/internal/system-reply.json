@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/system-reply.json",
+  "title": "SystemReply",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/inbox/system-reply body: an inbound text the API answers by itself, either a keyword command or the auto greeting. The API answers 200 once the reply is sent, withheld or already sent.",
+  "oneOf": [
+    {
+      "title": "CommandReply",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_key",
+        "phone_number_id",
+        "phone_number",
+        "bsuid",
+        "message_id",
+        "standby"
+      ],
+      "properties": {
+        "rule_key": {
+          "enum": [
+            "marketing_opt_out",
+            "marketing_opt_in",
+            "discount_lookup"
+          ]
+        },
+        "phone_number_id": {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        "phone_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sender digits as Meta sent them; null when Meta sends only a BSUID."
+        },
+        "bsuid": {
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Business-scoped user id; null when Meta sends only the phone number."
+        },
+        "message_id": {
+          "$ref": "../common/id.json",
+          "description": "Provider id (Meta wamid or Gupshup id) of the message the reply answers; the API sends one reply per id and rule."
+        },
+        "standby": {
+          "type": "boolean",
+          "description": "Another app owns the thread: consent changes apply, the reply is withheld."
+        }
+      }
+    },
+    {
+      "title": "GreetingReply",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_key",
+        "phone_number_id",
+        "phone_number",
+        "bsuid",
+        "message_id",
+        "ad_id",
+        "sender_name"
+      ],
+      "properties": {
+        "rule_key": {
+          "const": "auto_greeting"
+        },
+        "phone_number_id": {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        "phone_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sender digits as Meta sent them; null when Meta sends only a BSUID."
+        },
+        "bsuid": {
+          "anyOf": [
+            {
+              "$ref": "../common/id.json"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Business-scoped user id; null when Meta sends only the phone number."
+        },
+        "message_id": {
+          "$ref": "../common/id.json",
+          "description": "Provider id (Meta wamid or Gupshup id) of the message the reply answers; the API sends one reply per id and rule."
+        },
+        "ad_id": {
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ad of a click-to-WhatsApp referral; null for an organic message. The API picks the CTWA greeting when set."
+        },
+        "sender_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "WhatsApp profile name; null when Meta sends none."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/consent-change.json",
+  "title": "ConsentChange",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/contacts/consent-changed body: the customer changed WhatsApp marketing consent from a Meta button (user_preferences webhook).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contact_id",
+    "state",
+    "occurred_at"
+  ],
+  "properties": {
+    "contact_id": {
+      "$ref": "../common/id.json",
+      "description": "UUID of the contact whose consent changed."
+    },
+    "state": {
+      "enum": [
+        "subscribed",
+        "unsubscribed"
+      ]
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
+    }
+  }
+}

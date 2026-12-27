@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/shopify-admin-graphql.json",
+  "title": "ShopifyAdminGraphql",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/shops/{shop_id}/admin/graphql body: a Shopify Admin GraphQL call the API forwards with the shop's token. The answer is Shopify's own body and status, passed through.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query",
+    "variables"
+  ],
+  "properties": {
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variables": {
+      "type": "object",
+      "x-passthrough": "shopify",
+      "description": "GraphQL variables, passed to Shopify as they are."
+    }
+  }
+}

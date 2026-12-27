@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/template-update-outcome.json",
+  "title": "TemplateUpdateOutcome",
+  "x-producer": "wasend-api",
+  "description": "Full body the API answers to every notify-*-update: whether it has the template. False tells the webhook to ask for a refresh.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "data"
+  ],
+  "properties": {
+    "status": {
+      "const": true
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "found"
+      ],
+      "properties": {
+        "found": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

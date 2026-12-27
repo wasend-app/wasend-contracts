@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/phone-refresh.json",
+  "title": "PhoneRefresh",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/whatsapp/refresh-phone body: the webhook saw a phone number change and asks the API to resync the numbers of the WABA from Meta.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "waba_id"
+  ],
+  "properties": {
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    }
+  }
+}
