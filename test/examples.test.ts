@@ -194,7 +194,7 @@ describe('examples', () => {
     }[]
 
     expect(new Set(messages.map(({ origin }) => origin?.type ?? null))).toEqual(
-      new Set([null, 'broadcast', 'workflow', 'shopify_flow', 'inbox', 'ctwa', 'widget'])
+      new Set([null, 'broadcast', 'product_alert', 'workflow', 'shopify_flow', 'inbox', 'ctwa', 'widget'])
     )
     expect(new Set(messages.map(({ sender }) => sender.type))).toEqual(new Set(['customer', 'merchant', 'system', 'ai', null]))
     expect(messages.some(({ failure }) => failure !== null)).toBe(true)
