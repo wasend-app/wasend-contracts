@@ -645,6 +645,7 @@
               "type": "string",
               "enum": [
                 "broadcast",
+                "product_alert",
                 "workflow",
                 "shopify_flow",
                 "inbox",
