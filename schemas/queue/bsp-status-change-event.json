@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/bsp-status-change-event.json",
+  "title": "BspStatusChangeEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "provider",
+    "app_id",
+    "status",
+    "reason",
+    "reset_onboarding"
+  ],
+  "properties": {
+    "type": {
+      "const": "bsp.status_change"
+    },
+    "provider": {
+      "const": "gupshup"
+    },
+    "app_id": {
+      "$ref": "../common/id.json"
+    },
+    "status": {
+      "enum": [
+        "suspended",
+        "failed"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "reset_onboarding": {
+      "const": false
+    }
+  }
+}

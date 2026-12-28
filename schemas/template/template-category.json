@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-category.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateCategory",
+  "description": "Meta template category.",
+  "type": "string",
+  "x-drift": "T1",
+  "enum": [
+    "MARKETING",
+    "UTILITY",
+    "AUTHENTICATION"
+  ]
+}

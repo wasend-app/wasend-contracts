@@ -3,7 +3,7 @@
   "$id": "https://contracts.wasend.io/manual/abandoned-checkout.json",
   "x-producer": "wasend-api",
   "title": "AbandonedCheckout",
-  "description": "One row of the manual-send abandoned checkout list. Only fields the app reads; known deviations from the conventions in docs/manual-drift.md.",
+  "description": "One row of the manual-send abandoned checkout list. Only fields the app reads.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,8 +14,7 @@
     "customer_name",
     "email",
     "phone",
-    "total_price",
-    "currency",
+    "total",
     "line_items",
     "abandoned_checkout_url",
     "checkout_created_at",
@@ -33,20 +32,22 @@
       "$ref": "../common/id.json"
     },
     "shop_id": {
-      "description": "Shopify shop id as a JSON number (M1).",
-      "type": "integer",
-      "x-drift": "M1"
+      "description": "Shopify shop id.",
+      "$ref": "../common/id.json#/$defs/numeric"
     },
     "shopify_checkout_id": {
       "$ref": "../common/id.json#/$defs/numeric"
     },
     "shopify_customer_id": {
-      "description": "Shopify customer id as a JSON number (M1). Null for a guest checkout.",
-      "type": [
-        "integer",
-        "null"
-      ],
-      "x-drift": "M1"
+      "description": "Shopify customer id. Null for a guest checkout.",
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "customer_name": {
       "description": "First and last name joined by a space; an empty string when the checkout has no customer (guest).",
@@ -61,17 +62,11 @@
     },
     "phone": {
       "description": "Recipient phone; the list only returns checkouts that have one.",
-      "type": "string"
+      "$ref": "../common/phone.json"
     },
-    "total_price": {
-      "description": "Decimal string with two digits, in currency (M2).",
-      "type": "string",
-      "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-    },
-    "currency": {
-      "description": "ISO 4217 code.",
-      "type": "string",
-      "pattern": "^[A-Z]{3}$"
+    "total": {
+      "description": "Checkout total in the presentment currency.",
+      "$ref": "../common/money.json"
     },
     "line_items": {
       "description": "Null when the sync stored no cart lines.",
@@ -106,24 +101,16 @@
       ]
     },
     "abandoned_at": {
-      "description": "Null until the checkout is marked abandoned.",
-      "anyOf": [
-        {
-          "$ref": "../common/timestamp.json"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "description": "When the checkout was marked abandoned; falls back to the checkout creation time while it is not marked yet.",
+      "$ref": "../common/timestamp.json"
     },
     "status": {
-      "description": "Upper case like the stored status (M8). The list excludes PENDING and EXPIRED checkouts.",
+      "description": "The list excludes pending, completed and expired checkouts.",
       "type": "string",
-      "x-drift": "M8",
       "enum": [
-        "ABANDONED",
-        "COMPLETED",
-        "RECOVERED"
+        "abandoned",
+        "completed",
+        "recovered"
       ]
     },
     "recovery_sent_at": {

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/template-category-update.json",
+  "title": "TemplateCategoryUpdate",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/message-templates/notify-category-update body: Meta recategorised a template.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id",
+    "category"
+  ],
+  "properties": {
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "category": {
+      "$ref": "../template/template-category.json"
+    }
+  }
+}

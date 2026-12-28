@@ -1,0 +1,56 @@
+{
+  "button": {
+    "type": "button_reply",
+    "button_reply": {
+      "id": "change-button",
+      "title": "Change"
+    }
+  },
+  "list row": {
+    "type": "list_reply",
+    "list_reply": {
+      "id": "priority_express",
+      "title": "Priority Mail Express",
+      "description": "Next Day to 2 Days"
+    }
+  },
+  "list row without description": {
+    "type": "list_reply",
+    "list_reply": {
+      "id": "media_mail",
+      "title": "Media Mail"
+    }
+  },
+  "flow": {
+    "type": "nfm_reply",
+    "nfm_reply": {
+      "response_json": "{\"flow_token\":\"unused\",\"name\":\"Asha\"}",
+      "body": "Sent",
+      "name": "flow"
+    }
+  },
+  "address": {
+    "type": "nfm_reply",
+    "nfm_reply": {
+      "response_json": "{\"saved_address_id\":\"address1\",\"values\":{\"city\":\"Mumbai\"}}",
+      "body": "Asha\n 400063",
+      "name": "address_message"
+    }
+  },
+  "call permission accepted": {
+    "type": "call_permission_reply",
+    "call_permission_reply": {
+      "response": "accept",
+      "is_permanent": false,
+      "expiration_timestamp": "1767168000",
+      "response_source": "user_action"
+    }
+  },
+  "call permission rejected": {
+    "type": "call_permission_reply",
+    "call_permission_reply": {
+      "response": "reject",
+      "response_source": "user_action"
+    }
+  }
+}

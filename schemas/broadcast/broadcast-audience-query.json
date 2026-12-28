@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-audience-query.json",
+  "title": "BroadcastAudienceQuery",
+  "x-producer": "wasend-fe",
+  "description": "POST /v1/broadcasts/audience body: the audience filters being edited, saved or not.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "filters"
+  ],
+  "properties": {
+    "filters": {
+      "description": "Null counts every customer.",
+      "anyOf": [
+        {
+          "$ref": "../condition/condition-group.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

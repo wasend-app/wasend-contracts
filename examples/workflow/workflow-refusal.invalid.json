@@ -1,0 +1,18 @@
+{
+  "missing_template_node_ids": {
+    "code": "WS139",
+    "error": "Submit the templates of this automation and wait for them to be accepted by WhatsApp first",
+    "details": {
+      "template_ids": [
+        "draft-template-id"
+      ],
+      "library_template_ids": []
+    }
+  },
+  "details_for_no_draft": {
+    "code": "WS62",
+    "error": "This automation has no changes to publish",
+    "trace_id": "trace-id",
+    "details": {}
+  }
+}

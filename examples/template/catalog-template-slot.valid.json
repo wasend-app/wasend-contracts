@@ -1,0 +1,144 @@
+{
+  "own templates": {
+    "format": "catalog",
+    "templates": [
+      {
+        "id": "0198f3a0-0000-7000-8000-000000000102",
+        "waba_id": "102030405060708",
+        "name": "catalog_template",
+        "language": "en_US",
+        "status": "APPROVED",
+        "components": [
+          {
+            "type": "BODY",
+            "text": "Browse our new arrivals, {{1}}.",
+            "example": {
+              "body_text": [
+                [
+                  "Asha"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "FOOTER",
+            "text": "Free shipping over 999"
+          },
+          {
+            "type": "BUTTONS",
+            "buttons": [
+              {
+                "type": "CATALOG",
+                "text": "View catalog"
+              }
+            ]
+          }
+        ],
+        "format": "catalog",
+        "category": "MARKETING",
+        "parameter_format": "POSITIONAL",
+        "meta_template_id": "1234567890123456",
+        "library_template_id": "0198f3a0-0000-7000-8000-00000000a001",
+        "last_response": {
+          "id": "1234567890123456",
+          "status": "APPROVED",
+          "category": "MARKETING"
+        },
+        "is_external": false,
+        "reason": null,
+        "created_at": "2026-01-15T10:00:00.000000Z",
+        "updated_at": "2026-01-16T08:30:00.000000Z",
+        "metadata": null,
+        "content_hash": "9f86d081884c7d659a2feaa0c55ad015",
+        "edited_at": null,
+        "rejection_info": null,
+        "message_send_ttl_seconds": null,
+        "quality_score": null,
+        "suggestions": {
+          "workflow": {
+            "order": {
+              "body.1": {
+                "type": "text",
+                "value": "{{first_name | there}}"
+              },
+              "body.2": {
+                "type": "text",
+                "value": "#{{order_number}}"
+              }
+            },
+            "customer": {
+              "button.0": {
+                "type": "integration",
+                "integration": "product_review",
+                "provider": "judgeme",
+                "fallback": "https://shop.example.com"
+              },
+              "button.1": {
+                "type": "quick_reply",
+                "action_handle": "unsubscribe"
+              }
+            }
+          },
+          "broadcast": {
+            "customer": {
+              "header.1": {
+                "type": "text",
+                "value": "https://cdn.example.com/a.png",
+                "param": "image"
+              }
+            }
+          }
+        },
+        "used_in": 1
+      }
+    ],
+    "starter": null
+  },
+  "library starter": {
+    "format": "multi_product",
+    "templates": [],
+    "starter": {
+      "id": "0198f3a0-0000-7000-8000-00000000a107",
+      "name": "multi_product_starter",
+      "is_feature": false,
+      "parameter_format": "POSITIONAL",
+      "format": "multi_product",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Picked for you"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, these are back in stock.",
+          "example": {
+            "body_text": [
+              [
+                "Asha"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "MPM",
+              "text": "View items"
+            }
+          ]
+        }
+      ],
+      "language": "en_US",
+      "category": "MARKETING",
+      "metadata": null,
+      "suggestions": {}
+    }
+  },
+  "neither": {
+    "format": "product_carousel",
+    "templates": [],
+    "starter": null
+  }
+}

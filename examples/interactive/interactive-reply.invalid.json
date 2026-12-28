@@ -1,0 +1,48 @@
+{
+  "button reply without title": {
+    "type": "button_reply",
+    "button_reply": {
+      "id": "a"
+    }
+  },
+  "flow without response_json": {
+    "type": "nfm_reply",
+    "nfm_reply": {
+      "name": "flow"
+    }
+  },
+  "response_json as object": {
+    "type": "nfm_reply",
+    "nfm_reply": {
+      "response_json": {
+        "a": 1
+      }
+    }
+  },
+  "call permission with unknown response": {
+    "type": "call_permission_reply",
+    "call_permission_reply": {
+      "response": "maybe",
+      "response_source": "user_action"
+    }
+  },
+  "call permission without source": {
+    "type": "call_permission_reply",
+    "call_permission_reply": {
+      "response": "accept"
+    }
+  },
+  "type and key disagree": {
+    "type": "list_reply",
+    "button_reply": {
+      "id": "a",
+      "title": "A"
+    }
+  },
+  "unknown reply type": {
+    "type": "product",
+    "product": {
+      "retailer_id": "a"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "text over 60": {
+    "type": "text",
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "image with id and link": {
+    "type": "image",
+    "image": {
+      "id": "1",
+      "link": "https://cdn.example.com/a.png"
+    }
+  },
+  "image without media": {
+    "type": "image",
+    "image": {}
+  },
+  "type and key disagree": {
+    "type": "video",
+    "image": {
+      "id": "1"
+    }
+  },
+  "unknown type": {
+    "type": "audio",
+    "audio": {
+      "id": "1"
+    }
+  },
+  "media id as number": {
+    "type": "image",
+    "image": {
+      "id": 27627
+    }
+  }
+}

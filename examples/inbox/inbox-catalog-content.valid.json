@@ -1,0 +1,56 @@
+{
+  "catalog without thumbnail": {
+    "kind": "catalog",
+    "body": "Browse our new arrivals",
+    "thumbnail_variant_id": null
+  },
+  "catalog with thumbnail": {
+    "kind": "catalog",
+    "body": "Browse our new arrivals",
+    "thumbnail_variant_id": "44012345678901"
+  },
+  "single product without message": {
+    "kind": "products",
+    "body": null,
+    "sections": [
+      {
+        "title": null,
+        "variant_ids": [
+          "44012345678901"
+        ]
+      }
+    ]
+  },
+  "one untitled section": {
+    "kind": "products",
+    "body": "Picked for you",
+    "sections": [
+      {
+        "title": null,
+        "variant_ids": [
+          "44012345678901",
+          "44012345678902"
+        ]
+      }
+    ]
+  },
+  "sections from collections": {
+    "kind": "products",
+    "body": "Our summer picks",
+    "sections": [
+      {
+        "title": "Summer Sale",
+        "variant_ids": [
+          "44012345678901",
+          "44012345678902"
+        ]
+      },
+      {
+        "title": "Best sellers",
+        "variant_ids": [
+          "44012345678903"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "approved": {
+    "id": "template-id",
+    "name": "draft_tpl",
+    "status": "APPROVED"
+  },
+  "draft": {
+    "id": "draft-template-id",
+    "name": "wf_draft",
+    "status": "DRAFT"
+  }
+}

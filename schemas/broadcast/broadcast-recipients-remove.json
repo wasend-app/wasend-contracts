@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-recipients-remove.json",
+  "title": "BroadcastRecipientsRemove",
+  "x-producer": "wasend-fe",
+  "description": "DELETE /v1/broadcasts/{id}/recipients body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recipient_ids"
+  ],
+  "properties": {
+    "recipient_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../common/id.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-recipients-retried.json",
+  "title": "BroadcastRecipientsRetried",
+  "x-producer": "wasend-api",
+  "description": "Data of POST /v1/broadcasts/{id}/recipients/retry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updated_count"
+  ],
+  "properties": {
+    "updated_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Recipients put back in the queue; one that cannot be retried is skipped."
+    }
+  }
+}

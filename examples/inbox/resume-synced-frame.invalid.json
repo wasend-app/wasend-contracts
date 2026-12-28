@@ -1,4 +1,5 @@
 {
   "negative floor": {"type":"resume.synced","seq":1,"floor":-1,"occurred_at":"2026-01-15T10:05:00Z"},
-  "without occurred_at": {"type":"resume.synced","seq":1,"floor":0}
+  "without occurred_at": {"type":"resume.synced","seq":1,"floor":0},
+  "carries a delivery": {"type":"resume.synced","seq":44,"floor":3,"occurred_at":"2026-01-15T10:05:00Z","delivery":"live"}
 }

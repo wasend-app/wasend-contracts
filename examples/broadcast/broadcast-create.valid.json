@@ -1,0 +1,14 @@
+{
+  "named": {
+    "name": "Spring sale",
+    "tags": [],
+    "description": null
+  },
+  "with tags and a description": {
+    "name": "Spring sale",
+    "tags": [
+      "vip"
+    ],
+    "description": "March campaign"
+  }
+}

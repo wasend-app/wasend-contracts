@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-delivery-failure.json",
+  "title": "BroadcastDeliveryFailure",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/broadcasts/{id}/delivery-failed body: Meta failed a broadcast message after accepting it. Sent at most once a minute for each code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "error_code"
+  ],
+  "properties": {
+    "error_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Meta error code."
+    }
+  }
+}

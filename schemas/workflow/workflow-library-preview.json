@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-library-preview.json",
+  "title": "WorkflowLibraryPreview",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v2/library/workflows/{blueprint}. The name is an available workflow name and message nodes refer to library templates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "blueprint",
+    "name",
+    "graph"
+  ],
+  "properties": {
+    "blueprint": {
+      "$ref": "workflow-blueprint.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "graph": {
+      "$ref": "workflow-graph.json"
+    }
+  }
+}

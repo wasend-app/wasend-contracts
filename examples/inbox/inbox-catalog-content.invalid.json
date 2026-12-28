@@ -1,0 +1,77 @@
+{
+  "catalog without message": {
+    "kind": "catalog",
+    "body": "",
+    "thumbnail_variant_id": null
+  },
+  "catalog with product sections": {
+    "kind": "catalog",
+    "body": "Browse",
+    "thumbnail_variant_id": null,
+    "sections": []
+  },
+  "products without sections": {
+    "kind": "products",
+    "body": "Picked for you",
+    "sections": []
+  },
+  "empty section": {
+    "kind": "products",
+    "body": "Picked for you",
+    "sections": [
+      {
+        "title": "Summer",
+        "variant_ids": []
+      }
+    ]
+  },
+  "untitled section among several": {
+    "kind": "products",
+    "body": "Picked for you",
+    "sections": [
+      {
+        "title": "Summer",
+        "variant_ids": [
+          "44012345678901"
+        ]
+      },
+      {
+        "title": null,
+        "variant_ids": [
+          "44012345678902"
+        ]
+      }
+    ]
+  },
+  "section title over 24 characters": {
+    "kind": "products",
+    "body": "Picked",
+    "sections": [
+      {
+        "title": "Summer Sale Collection 2026",
+        "variant_ids": [
+          "44012345678901"
+        ]
+      }
+    ]
+  },
+  "variant id as number": {
+    "kind": "products",
+    "body": "Picked",
+    "sections": [
+      {
+        "title": null,
+        "variant_ids": [
+          44012345678901
+        ]
+      }
+    ]
+  },
+  "flat variant ids": {
+    "kind": "products",
+    "body": "Picked",
+    "variant_ids": [
+      "44012345678901"
+    ]
+  }
+}

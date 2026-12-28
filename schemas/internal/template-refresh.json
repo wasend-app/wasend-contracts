@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/template-refresh.json",
+  "title": "TemplateRefresh",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/message-templates/refresh body: a template webhook named a template the API does not have, so the API pulls it from Meta. The API answers 404 when Meta does not have it either.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "waba_id",
+    "template_id"
+  ],
+  "properties": {
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    }
+  }
+}

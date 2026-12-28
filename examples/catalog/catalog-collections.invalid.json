@@ -1,0 +1,10 @@
+{
+  "a bare array": [],
+  "one broken collection": {
+    "items": [
+      {
+        "id": 7
+      }
+    ]
+  }
+}

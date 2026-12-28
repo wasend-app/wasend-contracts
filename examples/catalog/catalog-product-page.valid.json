@@ -1,0 +1,19 @@
+{
+  "last page": {
+    "counts": { "all": 1, "issues": 0, "out_of_stock": 0 },
+    "items": [
+      {
+        "id": "1", "title": "Runner", "image": "https://cdn.example.com/featured.jpg",
+        "variants": [{ "id": "10", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "synced", "errors": [] }]
+      }
+    ],
+    "next_cursor": null,
+    "has_more": false
+  },
+  "more pages": {
+    "counts": { "all": 40, "issues": 3, "out_of_stock": 5 },
+    "items": [],
+    "next_cursor": "eyJsYXN0X2lkIjoxfQ",
+    "has_more": true
+  }
+}

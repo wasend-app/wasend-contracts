@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-deleted.json",
+  "title": "WorkflowDeleted",
+  "x-producer": "wasend-api",
+  "description": "The HTTP success response for DELETE /v2/workflows/{id}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "message"
+  ],
+  "properties": {
+    "status": {
+      "const": true
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "x-drift": "W16"
+    }
+  }
+}

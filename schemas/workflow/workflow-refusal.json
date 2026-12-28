@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-refusal.json",
+  "title": "WorkflowRefusal",
+  "x-producer": "wasend-api",
+  "description": "The WSCode response for workflow business refusals while reading, saving, publishing or activating. Template submission name conflicts use the template domain contract.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "error",
+        "details"
+      ],
+      "properties": {
+        "code": {
+          "const": "WS60",
+          "x-drift": "W16"
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "x-drift": "W16"
+        },
+        "trace_id": {
+          "$ref": "../common/id.json",
+          "x-drift": "W19"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "title": "WorkflowMalformedGraphRefusal"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "error",
+        "details"
+      ],
+      "properties": {
+        "code": {
+          "const": "WS61",
+          "x-drift": "W16"
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "x-drift": "W16"
+        },
+        "trace_id": {
+          "$ref": "../common/id.json",
+          "x-drift": "W19"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "violations"
+          ],
+          "properties": {
+            "violations": {
+              "type": "array",
+              "items": {
+                "$ref": "workflow-violation.json"
+              },
+              "minItems": 1
+            }
+          }
+        }
+      },
+      "title": "WorkflowInvalidGraphRefusal"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "error",
+        "details"
+      ],
+      "properties": {
+        "code": {
+          "const": "WS139",
+          "x-drift": "W16"
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "x-drift": "W16"
+        },
+        "trace_id": {
+          "$ref": "../common/id.json",
+          "x-drift": "W19"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "library_template_ids",
+            "template_ids",
+            "node_ids"
+          ],
+          "properties": {
+            "library_template_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.json"
+              }
+            },
+            "template_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.json"
+              }
+            },
+            "node_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id.json"
+              }
+            }
+          }
+        }
+      },
+      "title": "WorkflowTemplatesNotAcceptedRefusal"
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "error"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "WS62",
+            "WS63",
+            "WS05",
+            "WS66",
+            "WS105",
+            "WS129"
+          ],
+          "x-drift": "W16"
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "x-drift": "W16"
+        },
+        "trace_id": {
+          "$ref": "../common/id.json",
+          "x-drift": "W19"
+        }
+      },
+      "title": "WorkflowNoDetailsRefusal"
+    }
+  ]
+}

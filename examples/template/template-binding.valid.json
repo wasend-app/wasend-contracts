@@ -1,0 +1,148 @@
+{
+  "media header, body, dynamic url and copy code": {
+    "context": "customer",
+    "slots": {
+      "header.1": {
+        "type": "media",
+        "param": "image",
+        "source": "static",
+        "value": "https://cdn.wasend.io/x.png"
+      },
+      "body.1": {
+        "type": "text",
+        "value": "{{first_name}}"
+      },
+      "body.2": {
+        "type": "text",
+        "value": "#1001"
+      },
+      "button.0": {
+        "type": "text",
+        "value": "abc"
+      },
+      "button.3": {
+        "type": "text",
+        "value": "SAVE10"
+      }
+    }
+  },
+  "nothing bound yet": {
+    "slots": {}
+  },
+  "saved before the editor recorded the context": {
+    "slots": {
+      "body.1": {
+        "type": "text",
+        "value": "{{first_name}}"
+      }
+    }
+  },
+  "currency and date time": {
+    "context": "order",
+    "slots": {
+      "body.1": {
+        "type": "text",
+        "param": "currency",
+        "value": "{{order_total_price}}"
+      },
+      "body.2": {
+        "type": "text",
+        "param": "date_time",
+        "value": "{{order_created_at}}"
+      }
+    }
+  },
+  "media from a variable with a fallback": {
+    "slots": {
+      "header.1": {
+        "type": "media",
+        "param": "image",
+        "source": "variable",
+        "value": "{{first_line_item_image}}",
+        "fallback": "https://cdn.wasend.io/x.png"
+      }
+    }
+  },
+  "integration and quick reply": {
+    "context": "order",
+    "slots": {
+      "button.0": {
+        "type": "quick_reply",
+        "action_handle": "cod_confirmed"
+      },
+      "button.1": {
+        "type": "integration",
+        "integration": "product_review",
+        "provider": "judgeme"
+      }
+    }
+  },
+  "product header": {
+    "slots": {
+      "header.1": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": [
+              "5"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "catalog thumbnail": {
+    "slots": {
+      "button.0": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": [
+              "10"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "multi product sections": {
+    "slots": {
+      "button.0": {
+        "type": "products",
+        "sections": [
+          {
+            "title": "A",
+            "variant_ids": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "title": "B",
+            "variant_ids": [
+              "3"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "product carousel": {
+    "slots": {
+      "carousel.0": {
+        "type": "products",
+        "sections": [
+          {
+            "title": null,
+            "variant_ids": [
+              "41001",
+              "41002"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

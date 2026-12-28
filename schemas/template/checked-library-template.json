@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/checked-library-template.json",
+  "x-producer": "wasend-api",
+  "title": "CheckedLibraryTemplate",
+  "description": "Body of GET /message-templates/library/{id}: the library template plus the shop template already installed from it.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "library-template.json#/$defs/fields"
+    }
+  ],
+  "required": [
+    "installed"
+  ],
+  "unevaluatedProperties": false,
+  "properties": {
+    "installed": {
+      "description": "Null when the shop has no reusable template with the same content.",
+      "anyOf": [
+        {
+          "title": "InstalledTemplate",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "../common/id.json"
+            },
+            "status": {
+              "$ref": "template-status.json"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

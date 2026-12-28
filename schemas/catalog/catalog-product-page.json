@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-product-page.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogProductPage",
+  "description": "Body of GET /catalog/products: one cursor page of products plus the counts of all filters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["counts", "items", "next_cursor", "has_more"],
+  "properties": {
+    "counts": { "$ref": "catalog-product-counts.json" },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "catalog-product.json" }
+    },
+    "next_cursor": {
+      "$ref": "../common/page.json#/$defs/next_cursor"
+    },
+    "has_more": {
+      "$ref": "../common/page.json#/$defs/has_more"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "incomplete": {
+    "violations": [
+      {
+        "path": "graph",
+        "code": "no_action",
+        "params": {}
+      },
+      {
+        "path": "nodes.exit",
+        "code": "node_unreachable",
+        "params": {}
+      }
+    ]
+  }
+}

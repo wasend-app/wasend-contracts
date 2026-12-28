@@ -1,0 +1,33 @@
+{
+  "missing_readiness": {
+    "id": "workflow-id",
+    "name": "Order follow-up",
+    "status": "active",
+    "list_status": "live",
+    "trigger_type": "order_created",
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "message_stats": {
+      "sent": 0,
+      "failed": 0
+    },
+    "last_sent_at": null
+  },
+  "numeric_id": {
+    "id": 1,
+    "name": "Order follow-up",
+    "status": "active",
+    "list_status": "live",
+    "trigger_type": "order_created",
+    "message_node_count": 0,
+    "message_node_without_template_count": 0,
+    "templates": [],
+    "message_stats": {
+      "sent": 0,
+      "failed": 0
+    },
+    "last_sent_at": null,
+    "template_readiness": "no_template"
+  }
+}

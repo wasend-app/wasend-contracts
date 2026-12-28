@@ -1,0 +1,32 @@
+{
+  "back in stock confirm": {
+    "shop_id": "990101",
+    "ref": "back_in_stock.confirm",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "0b6f1c8e-6a2d-4c1e-9b7a-2f3e4d5c6b7a",
+    "inbound_message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTY",
+    "standby": false
+  },
+  "action button without message": {
+    "shop_id": "990101",
+    "ref": "vip-tag",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": null,
+    "inbound_message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTY",
+    "standby": false
+  },
+  "bsuid only in standby": {
+    "shop_id": "990101",
+    "ref": "back_in_stock.confirm",
+    "phone_number_id": "106540352242922",
+    "phone_number": null,
+    "bsuid": "CL.ABCDEFG",
+    "message_id": "0b6f1c8e-6a2d-4c1e-9b7a-2f3e4d5c6b7a",
+    "inbound_message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTY",
+    "standby": true
+  }
+}

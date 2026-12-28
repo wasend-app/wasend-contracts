@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-validation-result.json",
+  "title": "WorkflowValidationResult",
+  "x-producer": "wasend-api",
+  "description": "Data of POST /v2/workflows/{id}/validate, including an empty list when there are no violations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "violations"
+  ],
+  "properties": {
+    "violations": {
+      "type": "array",
+      "items": {
+        "$ref": "workflow-violation.json"
+      }
+    }
+  }
+}

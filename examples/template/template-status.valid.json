@@ -1,0 +1,18 @@
+{
+  "approved": "APPROVED",
+  "pending": "PENDING",
+  "rejected": "REJECTED",
+  "draft": "DRAFT",
+  "failed": "FAILED",
+  "submitting": "SUBMITTING",
+  "pending_deletion": "PENDING_DELETION",
+  "deleted": "DELETED",
+  "paused": "PAUSED",
+  "disabled": "DISABLED",
+  "flagged": "FLAGGED",
+  "in_appeal": "IN_APPEAL",
+  "archived": "ARCHIVED",
+  "unarchived": "UNARCHIVED",
+  "limit_exceeded": "LIMIT_EXCEEDED",
+  "locked": "LOCKED"
+}

@@ -1,0 +1,10 @@
+{
+  "empty query": {
+    "query": "",
+    "variables": {}
+  },
+  "variables as a string": {
+    "query": "{ shop { name } }",
+    "variables": "shop"
+  }
+}

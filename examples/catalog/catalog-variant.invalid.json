@@ -1,0 +1,8 @@
+{
+  "numeric id": { "id": 10, "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "synced", "errors": [] },
+  "price as a number": { "id": "10", "title": "Default", "image": null, "price": 10, "availability": "in_stock", "status": "synced", "errors": [] },
+  "price as a display string": { "id": "10", "title": "Default", "image": null, "price": "$10.00", "availability": "in_stock", "status": "synced", "errors": [] },
+  "excluded is not an item status": { "id": "10", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "excluded", "errors": [] },
+  "availability as a flag": { "id": "10", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": true, "status": "synced", "errors": [] },
+  "without errors": { "id": "10", "title": "Default", "image": null, "price": { "amount": "10.00", "currency": "USD" }, "availability": "in_stock", "status": "synced" }
+}

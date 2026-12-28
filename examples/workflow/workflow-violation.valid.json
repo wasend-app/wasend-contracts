@@ -1,0 +1,294 @@
+{
+  "no_action": {
+    "path": "graph",
+    "code": "no_action",
+    "params": {}
+  },
+  "trigger_missing": {
+    "path": "graph",
+    "code": "trigger_missing",
+    "params": {}
+  },
+  "trigger_multiple": {
+    "path": "graph",
+    "code": "trigger_multiple",
+    "params": {
+      "count": 2
+    }
+  },
+  "exit_missing": {
+    "path": "graph",
+    "code": "exit_missing",
+    "params": {}
+  },
+  "node_limit_exceeded": {
+    "path": "graph",
+    "code": "node_limit_exceeded",
+    "params": {
+      "limit": 50,
+      "actual": 51
+    }
+  },
+  "graph_cycle": {
+    "path": "graph",
+    "code": "graph_cycle",
+    "params": {
+      "nodes": [
+        "wait_a",
+        "wait_b",
+        "cond"
+      ]
+    }
+  },
+  "node_type_unknown": {
+    "path": "nodes.sms.type",
+    "code": "node_type_unknown",
+    "params": {
+      "actual": "sms_send"
+    }
+  },
+  "node_type_version_unknown": {
+    "path": "nodes.wait.type",
+    "code": "node_type_version_unknown",
+    "params": {
+      "type": "delay",
+      "actual": 99
+    }
+  },
+  "trigger_type_unknown": {
+    "path": "trigger_type",
+    "code": "trigger_type_unknown",
+    "params": {
+      "actual": "order_updated"
+    }
+  },
+  "field_required": {
+    "path": "trigger_type",
+    "code": "field_required",
+    "params": {}
+  },
+  "field_above_max_total": {
+    "path": "nodes.wait.data.delay",
+    "code": "field_above_max_total",
+    "params": {
+      "max": 288000,
+      "unit": "minutes",
+      "actual": 289440
+    }
+  },
+  "field_option_invalid": {
+    "path": "nodes.wait.data.delay.unit",
+    "code": "field_option_invalid",
+    "params": {
+      "actual": "months",
+      "options": [
+        "minutes",
+        "hours",
+        "days",
+        "weeks"
+      ]
+    }
+  },
+  "field_below_min": {
+    "path": "nodes.wait.data.delay.value",
+    "code": "field_below_min",
+    "params": {
+      "min": 1,
+      "actual": 0
+    }
+  },
+  "branch_unknown": {
+    "path": "edges.e2",
+    "code": "branch_unknown",
+    "params": {
+      "branch": "true",
+      "options": [
+        "default"
+      ]
+    }
+  },
+  "list_sum_mismatch": {
+    "path": "nodes.cohort.data.cohorts",
+    "code": "list_sum_mismatch",
+    "params": {
+      "of": "weight",
+      "equals": 100,
+      "actual": 90
+    }
+  },
+  "list_too_short": {
+    "path": "nodes.cohort.data.cohorts",
+    "code": "list_too_short",
+    "params": {
+      "min": 2,
+      "actual": 1
+    }
+  },
+  "field_invalid_precision": {
+    "path": "nodes.cohort.data.cohorts.0.weight",
+    "code": "field_invalid_precision",
+    "params": {
+      "precision": 2,
+      "actual": 0.001
+    }
+  },
+  "field_value_reserved": {
+    "path": "nodes.cohort.data.cohorts.0.id",
+    "code": "field_value_reserved",
+    "params": {
+      "actual": "true",
+      "reserved": [
+        "default",
+        "true",
+        "false"
+      ]
+    }
+  },
+  "branch_missing": {
+    "path": "nodes.cohort",
+    "code": "branch_missing",
+    "params": {
+      "branch": "b"
+    }
+  },
+  "template_ref_invalid": {
+    "path": "nodes.send.data.message.template",
+    "code": "template_ref_invalid",
+    "params": {}
+  },
+  "field_invalid_type": {
+    "path": "nodes.send.data.message.template.id",
+    "code": "field_invalid_type",
+    "params": {
+      "expected": "string",
+      "actual": "integer"
+    }
+  },
+  "node_unreachable": {
+    "path": "nodes.wait",
+    "code": "node_unreachable",
+    "params": {}
+  },
+  "edge_endpoint_unknown": {
+    "path": "edges.e2",
+    "code": "edge_endpoint_unknown",
+    "params": {
+      "endpoint": "target",
+      "id": "ghost"
+    }
+  },
+  "node_id_duplicate": {
+    "path": "nodes.wait",
+    "code": "node_id_duplicate",
+    "params": {}
+  },
+  "edge_id_duplicate": {
+    "path": "edges.e1",
+    "code": "edge_id_duplicate",
+    "params": {}
+  },
+  "edge_into_trigger": {
+    "path": "edges.e3",
+    "code": "edge_into_trigger",
+    "params": {}
+  },
+  "branch_duplicate": {
+    "path": "edges.e3",
+    "code": "branch_duplicate",
+    "params": {
+      "branch": "true"
+    }
+  },
+  "field_unknown": {
+    "path": "nodes.wait.data.note",
+    "code": "field_unknown",
+    "params": {}
+  },
+  "condition_field_unknown": {
+    "path": "nodes.cond.data.rules.rules.0.field",
+    "code": "condition_field_unknown",
+    "params": {
+      "field": "refund.amount",
+      "trigger_type": "order_created"
+    }
+  },
+  "field_above_max": {
+    "path": "nodes.cohort.data.cohorts.0.weight",
+    "code": "field_above_max",
+    "params": {
+      "max": 100,
+      "actual": 100.5
+    }
+  },
+  "variant_type_missing": {
+    "path": "nodes.send.data.message.type",
+    "code": "variant_type_missing",
+    "params": {
+      "options": [
+        "template"
+      ]
+    }
+  },
+  "variant_type_unknown": {
+    "path": "nodes.send.data.message.type",
+    "code": "variant_type_unknown",
+    "params": {
+      "actual": "fax",
+      "options": [
+        "template"
+      ]
+    }
+  },
+  "list_too_long": {
+    "path": "nodes.cohort.data.cohorts",
+    "code": "list_too_long",
+    "params": {
+      "max": 20,
+      "actual": 21
+    }
+  },
+  "field_value_duplicate": {
+    "path": "nodes.cohort.data.cohorts.0.id",
+    "code": "field_value_duplicate",
+    "params": {
+      "value": "a"
+    }
+  },
+  "condition_rule_invalid": {
+    "path": "nodes.cond.data.rules.rules.0",
+    "code": "condition_rule_invalid",
+    "params": {
+      "index": 0
+    }
+  },
+  "exit_multiple": {
+    "path": "graph",
+    "code": "exit_multiple",
+    "params": {
+      "count": 2
+    }
+  },
+  "node_fan_out": {
+    "path": "nodes.wait",
+    "code": "node_fan_out",
+    "params": {
+      "count": 2
+    }
+  },
+  "binding_unfilled": {
+    "path": "nodes.send.data.message.binding",
+    "code": "binding_unfilled",
+    "params": {
+      "slots": [
+        "body.2"
+      ]
+    }
+  },
+  "template_not_found": {
+    "path": "nodes.message-0.data.message.template.id",
+    "code": "template_not_found",
+    "params": {
+      "actual": "00000000-0000-7000-8000-000000000000"
+    }
+  }
+}

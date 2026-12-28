@@ -1,0 +1,11 @@
+{
+  "exporting": "exporting",
+  "uploading": "uploading",
+  "processing": "processing",
+  "sweeping": "sweeping",
+  "removing": "removing",
+  "needs_review": "needs_review",
+  "done": "done",
+  "failed": "failed",
+  "superseded": "superseded"
+}

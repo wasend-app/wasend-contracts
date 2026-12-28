@@ -1,0 +1,16 @@
+{
+  "empty": {
+    "sent": 0,
+    "delivered": 0,
+    "read": 0,
+    "failed": 0,
+    "delivery_rate": 0
+  },
+  "delivery_sample": {
+    "sent": 4,
+    "delivered": 3,
+    "read": 1,
+    "failed": 1,
+    "delivery_rate": 75
+  }
+}

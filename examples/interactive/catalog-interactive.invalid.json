@@ -1,0 +1,38 @@
+{
+  "no action name": {
+    "type": "catalog_message",
+    "body": {
+      "text": "x"
+    },
+    "action": {}
+  },
+  "empty parameters": {
+    "type": "catalog_message",
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "catalog_message",
+      "parameters": {}
+    }
+  },
+  "header is not allowed": {
+    "type": "catalog_message",
+    "header": {
+      "type": "text",
+      "text": "x"
+    },
+    "body": {
+      "text": "x"
+    },
+    "action": {
+      "name": "catalog_message"
+    }
+  },
+  "no body": {
+    "type": "catalog_message",
+    "action": {
+      "name": "catalog_message"
+    }
+  }
+}

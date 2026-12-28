@@ -1,0 +1,11 @@
+{
+  "none": {
+    "broadcast_ids": []
+  },
+  "id as a number": {
+    "broadcast_ids": [
+      1
+    ]
+  },
+  "missing": {}
+}

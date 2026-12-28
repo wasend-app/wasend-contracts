@@ -3,5 +3,6 @@
   "pagination without last_page": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0},"sort":"abandoned_at","filter":{},"last_sync_at":null},
   "page 0": {"items":[],"pagination":{"current_page":0,"per_page":20,"total":0,"last_page":1},"sort":"abandoned_at","filter":{},"last_sync_at":null},
   "filter as a list": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0,"last_page":1},"sort":"abandoned_at","filter":[],"last_sync_at":null},
+  "extra filter key": {"items":[],"pagination":{"current_page":1,"per_page":20,"total":0,"last_page":1},"sort":"abandoned_at","filter":{"created_at_from":"2026-01-01"},"last_sync_at":null},
   "one broken item fails the strict page": {"items":[{"id":"1"}],"pagination":{"current_page":1,"per_page":20,"total":1,"last_page":1},"sort":"abandoned_at","filter":{},"last_sync_at":null}
 }

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/broadcast/broadcast-page.json",
+  "title": "BroadcastPage",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v1/broadcasts: one offset page with the applied sort and filter.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sort",
+    "filter",
+    "items",
+    "pagination"
+  ],
+  "properties": {
+    "sort": {
+      "title": "BroadcastSort",
+      "type": "string",
+      "enum": [
+        "created_at",
+        "updated_at",
+        "scheduled_at",
+        "name",
+        "send_date",
+        "last_update",
+        "-created_at",
+        "-updated_at",
+        "-scheduled_at",
+        "-name",
+        "-send_date",
+        "-last_update"
+      ]
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "description": "Comma separated statuses as sent.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "description": "Comma separated tags as sent.",
+          "type": "string",
+          "minLength": 1
+        },
+        "send_date_start": {
+          "description": "Date as sent.",
+          "type": "string",
+          "minLength": 1
+        },
+        "send_date_end": {
+          "description": "Date as sent.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "title": "BroadcastFilter",
+      "description": "Echo of the filters the request sent with a value."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "broadcast-list-item.json"
+      }
+    },
+    "pagination": {
+      "$ref": "../common/page.json#/$defs/offset_pagination"
+    }
+  }
+}

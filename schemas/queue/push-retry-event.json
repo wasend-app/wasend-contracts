@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/push-retry-event.json",
+  "title": "PushRetryEvent",
+  "x-producer": "wasend-chatapp",
+  "description": "Chatapp retries a Web Push for the endpoints that failed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "message_id",
+    "conversation_id",
+    "shop_id",
+    "title",
+    "body",
+    "endpoints",
+    "attempt"
+  ],
+  "properties": {
+    "type": {
+      "const": "push.retry"
+    },
+    "message_id": {
+      "$ref": "../common/id.json"
+    },
+    "conversation_id": {
+      "$ref": "../common/id.json"
+    },
+    "shop_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string"
+    },
+    "endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

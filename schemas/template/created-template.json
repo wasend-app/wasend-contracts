@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/created-template.json",
+  "x-producer": "wasend-api",
+  "title": "CreatedTemplate",
+  "description": "Body of POST /message-templates and POST /message-templates/library/{id}/draft: the template plus whether an existing one was reused (200) instead of created (201).",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "template.json#/$defs/fields"
+    }
+  ],
+  "required": [
+    "reused"
+  ],
+  "properties": {
+    "reused": {
+      "type": "boolean"
+    }
+  },
+  "unevaluatedProperties": false
+}

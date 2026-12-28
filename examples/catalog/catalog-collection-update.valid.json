@@ -1,0 +1,17 @@
+{
+  "show on WhatsApp": {
+    "enabled": true
+  },
+  "hide from WhatsApp": {
+    "enabled": false
+  },
+  "own description": {
+    "description": "Light layers for warm days."
+  },
+  "description at the 200 character limit": {
+    "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "back to the Shopify description": {
+    "description": null
+  }
+}

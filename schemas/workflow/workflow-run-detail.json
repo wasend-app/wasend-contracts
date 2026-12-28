@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-run-detail.json",
+  "title": "WorkflowRunDetail",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v2/workflows/{id}/runs/{run}. The graph is the version used by the run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "version",
+    "contact",
+    "trigger",
+    "created_at",
+    "started_at",
+    "finished_at",
+    "last_step",
+    "failure",
+    "steps",
+    "graph"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common/id.json"
+    },
+    "status": {
+      "$ref": "workflow-run.json#/$defs/run_status"
+    },
+    "version": {
+      "description": "Null for older runs with no linked version.",
+      "anyOf": [
+        {
+          "$ref": "workflow-run.json#/$defs/version"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "contact": {
+      "description": "Null when no contact is linked or the contact is gone.",
+      "anyOf": [
+        {
+          "$ref": "workflow-run.json#/$defs/contact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trigger": {
+      "$ref": "workflow-run.json#/$defs/trigger"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "started_at": {
+      "description": "Null until the run starts or if start time was never recorded.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "finished_at": {
+      "description": "Null until a completion, failure or cancellation time is recorded.",
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_step": {
+      "description": "Null before the run records any step.",
+      "anyOf": [
+        {
+          "$ref": "workflow-run.json#/$defs/last_step"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failure": {
+      "description": "Null when the producer has no recorded failure, skip, or provider reason for this record.",
+      "anyOf": [
+        {
+          "$ref": "../inbox/delivery-failure.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-drift": "W6"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "workflow-run-step.json"
+      }
+    },
+    "graph": {
+      "description": "Null for older runs with no stored version.",
+      "anyOf": [
+        {
+          "$ref": "workflow-graph.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

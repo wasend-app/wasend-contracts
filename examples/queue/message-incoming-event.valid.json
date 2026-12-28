@@ -1,0 +1,120 @@
+{
+  "normal": {
+    "type": "message.incoming",
+    "message_type": "text",
+    "message_id": "wamid.message1",
+    "from": "15551234567",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "raw_value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": false
+  },
+  "standby": {
+    "type": "message.incoming",
+    "message_type": "text",
+    "message_id": "wamid.message1",
+    "from": "15551234567",
+    "from_bsuid": null,
+    "from_parent_bsuid": null,
+    "sender_username": null,
+    "sender_name": "Taylor",
+    "group_id": null,
+    "occurred_at": "2026-10-22T01:44:30Z",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phone_number": "+1 555 123 0000",
+    "contacts": [
+      {
+        "wa_id": "15551234567",
+        "profile": {
+          "name": "Taylor"
+        }
+      }
+    ],
+    "message": {
+      "id": "wamid.message1",
+      "from": "15551234567",
+      "timestamp": "1792633470",
+      "type": "text",
+      "text": {
+        "body": "Hello"
+      }
+    },
+    "raw_value": {
+      "messaging_product": "whatsapp",
+      "metadata": {
+        "phone_number_id": "987654",
+        "display_phone_number": "+1 555 123 0000"
+      },
+      "contacts": [
+        {
+          "wa_id": "15551234567",
+          "profile": {
+            "name": "Taylor"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "wamid.message1",
+          "from": "15551234567",
+          "timestamp": "1792633470",
+          "type": "text",
+          "text": {
+            "body": "Hello"
+          }
+        }
+      ]
+    },
+    "standby": true
+  }
+}

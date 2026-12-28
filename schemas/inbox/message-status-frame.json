@@ -5,7 +5,7 @@
   "title": "MessageStatusFrame",
   "description": "Socket frame the inbox gateway sends. The gateway resolves the conversation from the wamid and sends nothing when it cannot.",
   "type": "object",
-  "allOf": [{ "$ref": "../common/envelope.json#/$defs/frame" }],
+  "allOf": [{ "$ref": "../common/envelope.json#/$defs/journalFrame" }],
   "required": ["type", "seq", "conversation_id", "wamid", "status"],
   "properties": {
     "type": { "const": "message.status" },

@@ -1,0 +1,106 @@
+{
+  "order_paid": {
+    "blueprint": {
+      "handle": "order_paid",
+      "version": 1,
+      "name": "Order Paid",
+      "trigger": "order_paid",
+      "description": "Confirm successful payment and share order details with customers right away.",
+      "group": "popular",
+      "languages": [
+        "ar",
+        "en_GB",
+        "en_US",
+        "es_MX",
+        "hi",
+        "id",
+        "pt_BR"
+      ],
+      "template_keys": [
+        "order_paid"
+      ]
+    },
+    "name": "Order Paid",
+    "graph": {
+      "trigger_type": "order_paid",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "message",
+          "type": "send_whatsapp",
+          "type_version": 1,
+          "data": {
+            "message": {
+              "type": "template",
+              "template": {
+                "library_template_id": "019e069d-d46c-71ac-9487-a9bb1deace8f"
+              },
+              "binding": {
+                "context": "order",
+                "slots": {
+                  "body.1": {
+                    "type": "text",
+                    "value": "{{first_name | Customer}}"
+                  },
+                  "body.2": {
+                    "type": "text",
+                    "value": "{{order_name}}"
+                  },
+                  "body.3": {
+                    "type": "text",
+                    "value": "{{order_total_price}}"
+                  },
+                  "button.0": {
+                    "type": "text",
+                    "value": "{{order_status_url}}"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 160
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 555
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "trigger",
+          "target": "message",
+          "branch": "default"
+        },
+        {
+          "id": "e2",
+          "source": "message",
+          "target": "exit",
+          "branch": "default"
+        }
+      ]
+    }
+  }
+}

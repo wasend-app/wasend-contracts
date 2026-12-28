@@ -3,7 +3,7 @@
   "$id": "https://contracts.wasend.io/inbox/message-status.json",
   "x-producer": "wasend-api",
   "title": "MessageStatus",
-  "description": "DeliveryStatus in wasend-api, without clicked: a click is a timestamp on the message (clicked_at), not a status.",
+  "description": "DeliveryStatus in wasend-api, without clicked: a click is recorded on the message (clicks), not a status.",
   "type": "string",
   "enum": [
     "queued",

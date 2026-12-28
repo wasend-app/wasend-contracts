@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-list-item.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateListItem",
+  "description": "A template in GET /message-templates and in the templates of a catalog slot: the whole row plus used_in.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "template.json#/$defs/fields"
+    }
+  ],
+  "required": [
+    "used_in"
+  ],
+  "properties": {
+    "used_in": {
+      "description": "Broadcasts and workflows of the shop that send this template.",
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "unevaluatedProperties": false
+}

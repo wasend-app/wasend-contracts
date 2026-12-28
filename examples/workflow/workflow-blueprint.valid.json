@@ -1,0 +1,42 @@
+{
+  "popular": {
+    "handle": "checkout_abandoned",
+    "version": 1,
+    "name": "Checkout Abandoned",
+    "trigger": "checkout_abandoned",
+    "description": "Recover lost sales by reminding customers about items left in their cart.",
+    "group": "popular",
+    "languages": [
+      "ar",
+      "en_GB",
+      "en_US",
+      "es_MX",
+      "hi",
+      "id",
+      "pt_BR"
+    ],
+    "template_keys": [
+      "checkout_abandoned"
+    ]
+  },
+  "other": {
+    "handle": "refund_created",
+    "version": 1,
+    "name": "Order Refund",
+    "trigger": "refund_created",
+    "description": "Keep customers informed when their refund is processed and rebuild trust after a bad experience.",
+    "group": "other",
+    "languages": [
+      "ar",
+      "en_GB",
+      "en_US",
+      "es_MX",
+      "hi",
+      "id",
+      "pt_BR"
+    ],
+    "template_keys": [
+      "refund_created"
+    ]
+  }
+}

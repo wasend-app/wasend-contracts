@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/template-status-update.json",
+  "title": "TemplateStatusUpdate",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/message-templates/notify-status-update body: Meta changed the review status of a template.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id",
+    "status",
+    "reason",
+    "event_at",
+    "disable_info",
+    "rejection_info",
+    "category",
+    "language"
+  ],
+  "properties": {
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "Meta template status (APPROVED, REJECTED, PAUSED, DISABLED, ...)."
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 255,
+      "description": "Meta reason; null when Meta gives none."
+    },
+    "event_at": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Unix seconds of the change; null when the webhook carried no time.",
+      "x-drift": "I2"
+    },
+    "disable_info": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "disable_date"
+          ],
+          "properties": {
+            "disable_date": {
+              "type": "integer",
+              "minimum": 1,
+              "x-drift": "I2"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set only when Meta schedules the template to be disabled."
+    },
+    "rejection_info": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reason",
+            "recommendation"
+          ],
+          "properties": {
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Null when Meta names no reason."
+            },
+            "recommendation": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Null when Meta gives no recommendation."
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set only on a rejection."
+    },
+    "category": {
+      "anyOf": [
+        {
+          "$ref": "../template/template-category.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the webhook did not carry the category."
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 20,
+      "description": "Meta language code; null when the webhook did not carry it."
+    }
+  }
+}

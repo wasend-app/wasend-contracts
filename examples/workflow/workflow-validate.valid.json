@@ -1,0 +1,34 @@
+{
+  "incomplete": {
+    "graph": {
+      "trigger_type": "order_created",
+      "entry_rule": {
+        "mode": "allow_reentry",
+        "period": null
+      },
+      "nodes": [
+        {
+          "id": "trigger",
+          "type": "trigger",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "exit",
+          "type": "exit",
+          "type_version": 1,
+          "data": {},
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "edges": []
+    }
+  }
+}

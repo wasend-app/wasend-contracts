@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/interactive-reply.json",
+  "x-producer": "wasend-webhook",
+  "title": "InboundInteractive",
+  "description": "What a customer answers to an interactive message, in the shape of the Meta messages webhook. The webhook stores it verbatim. https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/interactive",
+  "oneOf": [
+    {
+      "title": "ButtonReplyBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "button_reply"
+      ],
+      "properties": {
+        "type": {
+          "const": "button_reply"
+        },
+        "button_reply": {
+          "title": "ButtonReply",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "../common/id.json"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "ListReplyBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "list_reply"
+      ],
+      "properties": {
+        "type": {
+          "const": "list_reply"
+        },
+        "list_reply": {
+          "title": "ListReply",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "../common/id.json"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string",
+              "description": "Meta omits it when the row had none."
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "FlowReplyBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "nfm_reply"
+      ],
+      "properties": {
+        "type": {
+          "const": "nfm_reply"
+        },
+        "nfm_reply": {
+          "title": "FlowReply",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "response_json"
+          ],
+          "properties": {
+            "response_json": {
+              "type": "string",
+              "description": "JSON object serialised as a string: the Flow answers or the address fields. Opaque to WaSend."
+            },
+            "body": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "CallPermissionReplyBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "call_permission_reply"
+      ],
+      "properties": {
+        "type": {
+          "const": "call_permission_reply"
+        },
+        "call_permission_reply": {
+          "title": "CallPermissionReply",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "response",
+            "response_source"
+          ],
+          "properties": {
+            "response": {
+              "enum": [
+                "accept",
+                "reject"
+              ]
+            },
+            "response_source": {
+              "enum": [
+                "user_action",
+                "automatic"
+              ]
+            },
+            "is_permanent": {
+              "type": "boolean"
+            },
+            "expiration_timestamp": {
+              "type": "string",
+              "pattern": "^[0-9]+$",
+              "description": "Unix seconds, kept as Meta sends it because the webhook stores the reply verbatim. Present only when the customer accepted."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

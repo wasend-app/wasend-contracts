@@ -1,0 +1,17 @@
+{
+  "with body": {
+    "type": "call_permission_request",
+    "body": {
+      "text": "We would like to call you about order ON-12853."
+    },
+    "action": {
+      "name": "call_permission_request"
+    }
+  },
+  "without body": {
+    "type": "call_permission_request",
+    "action": {
+      "name": "call_permission_request"
+    }
+  }
+}

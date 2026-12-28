@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/inbox/inbox-catalog-content.json",
+  "x-producer": "wasend-fe",
+  "title": "InboxCatalogContent",
+  "description": "The catalog member of the inbox send body (POST /inbox/messages with type interactive): the whole catalog with an optional thumbnail, or products in sections. Rules checked by wasend-api, not here: at most 10 sections (a schema bound would type sections as tuples), at most 30 variants across all sections, and a message is required unless exactly one variant is sent.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/catalog"
+    },
+    {
+      "$ref": "#/$defs/products"
+    }
+  ],
+  "$defs": {
+    "catalog": {
+      "title": "InboxCatalogMessageContent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "body",
+        "thumbnail_variant_id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "catalog"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "thumbnail_variant_id": {
+          "description": "Variant shown as the catalog thumbnail. Null lets WhatsApp show the first catalog item.",
+          "anyOf": [
+            {
+              "$ref": "../common/id.json#/$defs/numeric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "products": {
+      "title": "InboxProductsMessageContent",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "body",
+        "sections"
+      ],
+      "properties": {
+        "kind": {
+          "const": "products"
+        },
+        "body": {
+          "description": "Null only when a single variant is sent, which goes out as a single product message.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "title": "InboxProductsSection",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "variant_ids"
+            ],
+            "properties": {
+              "title": {
+                "description": "Section heading in the product list, often a collection title. Null only in a single section, which then shows the shop name.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "variant_ids": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "../common/id.json#/$defs/numeric"
+                }
+              }
+            }
+          },
+          "if": {
+            "type": "array",
+            "minItems": 2
+          },
+          "then": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

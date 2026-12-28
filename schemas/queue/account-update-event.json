@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/account-update-event.json",
+  "title": "AccountUpdateEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "event",
+    "occurred_at",
+    "ban_info",
+    "violation_type",
+    "raw"
+  ],
+  "properties": {
+    "type": {
+      "const": "account.update"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "event": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.json"
+    },
+    "ban_info": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "date"
+          ],
+          "properties": {
+            "state": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Null when Meta supplies no ban state."
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Null when Meta supplies no ban date. The upstream format is preserved."
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta supplies no ban_info object."
+    },
+    "violation_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no violation type."
+    },
+    "raw": {
+      "type": "object",
+      "x-passthrough": "meta",
+      "additionalProperties": true,
+      "description": "The original Meta account update change value."
+    }
+  }
+}

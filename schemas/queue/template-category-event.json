@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/template-category-event.json",
+  "title": "TemplateCategoryEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "template_id",
+    "new_category",
+    "previous_category",
+    "correct_category"
+  ],
+  "properties": {
+    "type": {
+      "const": "template.category"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "new_category": {
+      "type": "string"
+    },
+    "previous_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no previous category."
+    },
+    "correct_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no corrected category."
+    }
+  }
+}

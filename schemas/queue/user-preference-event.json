@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/user-preference-event.json",
+  "title": "UserPreferenceEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "phone_number_id",
+    "wa_id",
+    "bsuid",
+    "category",
+    "value",
+    "occurred_at"
+  ],
+  "properties": {
+    "type": {
+      "const": "user.preference"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "wa_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json#/$defs/numeric"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta supplies no WhatsApp id."
+    },
+    "bsuid": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta supplies no business-scoped user id."
+    },
+    "category": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "description": "Preference value forwarded from Meta. Stop and resume are the declared application values."
+    },
+    "occurred_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta omits the preference time."
+    }
+  }
+}

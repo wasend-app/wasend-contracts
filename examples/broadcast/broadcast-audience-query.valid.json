@@ -1,0 +1,24 @@
+{
+  "everyone": {
+    "filters": null
+  },
+  "filtered": {
+    "filters": {
+      "type": "group",
+      "operator": "and",
+      "rules": [
+        {
+          "type": "rule",
+          "field": "customer.orders_count",
+          "operator": "gte",
+          "value": 5,
+          "labels": {
+            "field": "Orders count",
+            "operator": "greater than or equal",
+            "value": "5"
+          }
+        }
+      ]
+    }
+  }
+}

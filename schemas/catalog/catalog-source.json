@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-source.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogSource",
+  "description": "wasend: the catalog is created and synced by WaSend. external: the merchant connected a catalog WaSend does not write to.",
+  "type": "string",
+  "enum": ["wasend", "external"]
+}

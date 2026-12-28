@@ -1,0 +1,82 @@
+{
+  "publish_invalid": {
+    "code": "WS61",
+    "details": {
+      "violations": [
+        {
+          "path": "graph",
+          "code": "no_action",
+          "params": {}
+        },
+        {
+          "path": "nodes.exit",
+          "code": "node_unreachable",
+          "params": {}
+        }
+      ]
+    },
+    "error": "The draft has 2 violations and cannot be published.",
+    "trace_id": "trace-id"
+  },
+  "activate_unpublished": {
+    "code": "WS63",
+    "error": "Publish this automation before turning it on",
+    "trace_id": "trace-id"
+  },
+  "activate_limit": {
+    "code": "WS05",
+    "error": "You reached the active automation limit for your plan. Turn one off or upgrade your plan",
+    "trace_id": "trace-id"
+  },
+  "publish_no_draft": {
+    "code": "WS62",
+    "error": "This automation has no changes to publish",
+    "trace_id": "trace-id"
+  },
+  "graph_malformed": {
+    "code": "WS60",
+    "details": {
+      "path": "graph.nodes"
+    },
+    "error": "graph.nodes must be a list of objects.",
+    "trace_id": "trace-id"
+  },
+  "no_waba": {
+    "code": "WS66",
+    "error": "Connect a WhatsApp Business account before installing an automation"
+  },
+  "workflow_not_found": {
+    "code": "WS105",
+    "error": "This automation no longer exists"
+  },
+  "run_not_found": {
+    "code": "WS129",
+    "error": "We could not find what you asked for"
+  },
+  "library_template_not_installed": {
+    "code": "WS139",
+    "error": "Submit the templates of this automation and wait for them to be accepted by WhatsApp first",
+    "details": {
+      "library_template_ids": [
+        "library-template-id"
+      ],
+      "template_ids": [],
+      "node_ids": [
+        "m0"
+      ]
+    }
+  },
+  "template_not_accepted": {
+    "code": "WS139",
+    "error": "Submit the templates of this automation and wait for them to be accepted by WhatsApp first",
+    "details": {
+      "library_template_ids": [],
+      "template_ids": [
+        "draft-template-id"
+      ],
+      "node_ids": [
+        "m0"
+      ]
+    }
+  }
+}

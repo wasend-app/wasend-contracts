@@ -1,0 +1,17 @@
+{
+  "default scope": {
+    "type": "group",
+    "operator": "and",
+    "rules": [
+      { "type": "rule", "field": "product.status", "operator": "eq", "value": "active", "labels": { "field": "Status", "operator": "is", "value": "Active" } },
+      {
+        "type": "rule",
+        "field": "product.online_store",
+        "operator": "eq",
+        "value": "published",
+        "labels": { "field": "Online Store", "operator": "is", "value": "Published" }
+      }
+    ]
+  },
+  "no rules": { "type": "group", "operator": "or", "rules": [] }
+}

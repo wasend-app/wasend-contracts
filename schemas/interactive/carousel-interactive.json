@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/carousel-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "CarouselInteractiveBody",
+  "description": "Horizontally scrollable cards under one body, either media cards or product cards (Meta uses type carousel for both). Two to ten cards; the cards of a media carousel all use the same button kind and count, which a schema cannot compare. Meta allows no header or footer. https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-media-carousel-messages , https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/interactive-product-carousel-messages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "carousel"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "action": {
+      "title": "CarouselAction",
+      "oneOf": [
+        {
+          "title": "MediaCarouselAction",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cards"
+          ],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 10,
+              "items": {
+                "title": "MediaCard",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "card_index",
+                  "type",
+                  "header",
+                  "action"
+                ],
+                "properties": {
+                  "card_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9
+                  },
+                  "type": {
+                    "const": "cta_url"
+                  },
+                  "header": {
+                    "title": "MediaCardHeader",
+                    "oneOf": [
+                      {
+                        "title": "MediaCardImageHeader",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "type",
+                          "image"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "image"
+                          },
+                          "image": {
+                            "title": "MediaCardImage",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "link"
+                            ],
+                            "properties": {
+                              "link": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "MediaCardVideoHeader",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "type",
+                          "video"
+                        ],
+                        "properties": {
+                          "type": {
+                            "const": "video"
+                          },
+                          "video": {
+                            "title": "MediaCardVideo",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "link"
+                            ],
+                            "properties": {
+                              "link": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "body": {
+                    "title": "MediaCardBody",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  },
+                  "action": {
+                    "title": "MediaCardAction",
+                    "oneOf": [
+                      {
+                        "title": "MediaCardLinkAction",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "name",
+                          "parameters"
+                        ],
+                        "properties": {
+                          "name": {
+                            "const": "cta_url"
+                          },
+                          "parameters": {
+                            "title": "CardLinkParameters",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "display_text",
+                              "url"
+                            ],
+                            "properties": {
+                              "display_text": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 20
+                              },
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "MediaCardReplyAction",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "buttons"
+                        ],
+                        "properties": {
+                          "buttons": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "title": "CardReplyButton",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "type",
+                                "quick_reply"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "const": "quick_reply"
+                                },
+                                "quick_reply": {
+                                  "title": "CardReplyOption",
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "id",
+                                    "title"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "$ref": "../common/id.json",
+                                      "type": "string",
+                                      "maxLength": 256
+                                    },
+                                    "title": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 20
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "ProductCarouselAction",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cards"
+          ],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 10,
+              "items": {
+                "title": "ProductCard",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "card_index",
+                  "type",
+                  "action"
+                ],
+                "properties": {
+                  "card_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9
+                  },
+                  "type": {
+                    "const": "product"
+                  },
+                  "action": {
+                    "title": "ProductCardAction",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "product_retailer_id",
+                      "catalog_id"
+                    ],
+                    "properties": {
+                      "product_retailer_id": {
+                        "$ref": "../common/id.json"
+                      },
+                      "catalog_id": {
+                        "$ref": "../common/id.json#/$defs/numeric"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

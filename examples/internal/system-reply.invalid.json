@@ -1,0 +1,38 @@
+{
+  "unknown rule": {
+    "rule_key": "refund",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTc",
+    "standby": false
+  },
+  "greeting in standby": {
+    "rule_key": "auto_greeting",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTg",
+    "ad_id": null,
+    "sender_name": "Ryan",
+    "standby": true
+  },
+  "command with an ad": {
+    "rule_key": "marketing_opt_out",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTc",
+    "standby": false,
+    "ad_id": "120214567890123",
+    "sender_name": null
+  },
+  "standby as a string": {
+    "rule_key": "marketing_opt_out",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTc",
+    "standby": "true"
+  }
+}

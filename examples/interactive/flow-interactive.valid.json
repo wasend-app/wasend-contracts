@@ -1,0 +1,65 @@
+{
+  "by id": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!",
+        "flow_id": "1234567890"
+      }
+    }
+  },
+  "by name with all options": {
+    "type": "flow",
+    "header": {
+      "type": "text",
+      "text": "Book a visit"
+    },
+    "body": {
+      "text": "Pick a date"
+    },
+    "footer": {
+      "text": "Lucky Shrub"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_cta": "Book!",
+        "flow_name": "appointment_booking_v1",
+        "flow_token": "AQAAAAACS5FpgQ_cAAAAAD0QI3s.",
+        "mode": "draft",
+        "flow_action": "navigate",
+        "flow_action_payload": {
+          "screen": "WELCOME",
+          "data": "{\"product_name\":\"name\"}"
+        }
+      }
+    }
+  },
+  "minimal": {
+    "type": "flow",
+    "body": {
+      "text": "Fill this in"
+    },
+    "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_id": "1",
+        "flow_cta": "Open"
+      }
+    }
+  }
+}

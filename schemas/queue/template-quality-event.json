@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/template-quality-event.json",
+  "title": "TemplateQualityEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "template_id",
+    "score",
+    "previous_score"
+  ],
+  "properties": {
+    "type": {
+      "const": "template.quality"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "score": {
+      "type": "string"
+    },
+    "previous_score": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no previous quality score."
+    }
+  }
+}

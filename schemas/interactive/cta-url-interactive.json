@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/interactive/cta-url-interactive.json",
+  "x-producer": "wasend-api",
+  "title": "LinkInteractiveBody",
+  "description": "Text with one link button, such as the checkout reply to a cart. https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-cta-url-messages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "body",
+    "action"
+  ],
+  "properties": {
+    "type": {
+      "const": "cta_url"
+    },
+    "header": {
+      "$ref": "interactive-header.json"
+    },
+    "body": {
+      "$ref": "interactive-text.json"
+    },
+    "footer": {
+      "$ref": "interactive-footer.json"
+    },
+    "action": {
+      "title": "LinkAction",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "parameters"
+      ],
+      "properties": {
+        "name": {
+          "const": "cta_url"
+        },
+        "parameters": {
+          "title": "LinkParameters",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "display_text",
+            "url"
+          ],
+          "properties": {
+            "display_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    }
+  }
+}

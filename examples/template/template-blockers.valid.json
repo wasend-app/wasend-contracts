@@ -1,0 +1,23 @@
+{
+  "broadcast, alert and workflow": [
+    {
+      "id": "0198f3a0-0000-7000-8000-0000000000b1",
+      "name": "Diwali sale",
+      "type": "broadcast",
+      "status": "scheduled"
+    },
+    {
+      "id": "restock",
+      "name": "Back in stock",
+      "type": "back_in_stock",
+      "status": "enabled"
+    },
+    {
+      "id": "0198f3a0-0000-7000-8000-0000000000c1",
+      "name": "Order confirmed",
+      "type": "workflow",
+      "status": "active"
+    }
+  ],
+  "none": []
+}

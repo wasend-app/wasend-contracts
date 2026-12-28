@@ -1,0 +1,36 @@
+{
+  "stop keyword": {
+    "rule_key": "marketing_opt_out",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTc",
+    "standby": false
+  },
+  "discount in standby": {
+    "rule_key": "discount_lookup",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTc",
+    "standby": true
+  },
+  "organic greeting": {
+    "rule_key": "auto_greeting",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTg",
+    "ad_id": null,
+    "sender_name": "Ryan"
+  },
+  "click to whatsapp greeting": {
+    "rule_key": "auto_greeting",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTg",
+    "ad_id": "120214567890123",
+    "sender_name": null
+  }
+}

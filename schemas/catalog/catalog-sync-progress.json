@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/catalog/catalog-sync-progress.json",
+  "x-producer": "wasend-api",
+  "title": "CatalogSyncProgress",
+  "description": "Progress of the latest catalog sync run. Sent as catalog.sync, as the body of GET /catalog/sync (null when the shop has no catalog) and as the data of the realtime event catalog_sync.updated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phase", "total", "sent", "processed", "failed", "seen", "to_remove", "unmanaged"],
+  "properties": {
+    "phase": { "$ref": "catalog-sync-phase.json" },
+    "total": {
+      "description": "Null while exporting: the product count is not known yet.",
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "sent": { "type": "integer", "minimum": 0 },
+    "processed": { "type": "integer", "minimum": 0 },
+    "failed": { "type": "integer", "minimum": 0 },
+    "seen": {
+      "description": "Items of the Meta catalog the removal sweep looked at. Null until the sweep ran.",
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "to_remove": {
+      "description": "Items WaSend put in the catalog that are out of scope and waiting for the merchant to confirm removal. Null until the sweep ran.",
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "unmanaged": {
+      "description": "Items in the Meta catalog that WaSend did not create and removal would also delete. Null until the sweep ran.",
+      "type": ["integer", "null"],
+      "minimum": 0
+    }
+  }
+}

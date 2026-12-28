@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/template-components-update.json",
+  "title": "TemplateComponentsUpdate",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/message-templates/notify-components-update body: Meta changed the components of a template; the API pulls them again.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id"
+  ],
+  "properties": {
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    }
+  }
+}

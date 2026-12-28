@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/catalog-cart.json",
+  "title": "CatalogCart",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/catalog/cart body: the customer sent a cart from the WhatsApp catalog.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shop_id",
+    "phone_number_id",
+    "phone_number",
+    "bsuid",
+    "inbound_message_id",
+    "catalog_id",
+    "product_items",
+    "text"
+  ],
+  "properties": {
+    "shop_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "phone_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sender digits as Meta sent them; null when Meta sends only a BSUID."
+    },
+    "bsuid": {
+      "anyOf": [
+        {
+          "$ref": "../common/id.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Business-scoped user id; null when Meta sends only the phone number."
+    },
+    "inbound_message_id": {
+      "$ref": "../common/id.json",
+      "maxLength": 255,
+      "description": "Provider id (Meta wamid or Gupshup id) of the order message; the API keeps one cart per wamid.",
+      "type": "string"
+    },
+    "catalog_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "product_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "CatalogCartItem",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "product_retailer_id",
+          "quantity",
+          "item_price",
+          "currency"
+        ],
+        "properties": {
+          "product_retailer_id": {
+            "$ref": "../common/id.json",
+            "description": "Retailer id of the catalog item, as the catalog feed set it."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "item_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      }
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Note the customer typed with the cart; null when none."
+    }
+  }
+}

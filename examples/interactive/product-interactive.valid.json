@@ -1,0 +1,22 @@
+{
+  "with body and footer": {
+    "type": "product",
+    "body": {
+      "text": "This one suits you"
+    },
+    "footer": {
+      "text": "Free shipping"
+    },
+    "action": {
+      "catalog_id": "1537566713439863",
+      "product_retailer_id": "2lc20305pt"
+    }
+  },
+  "action only": {
+    "type": "product",
+    "action": {
+      "catalog_id": "1537566713439863",
+      "product_retailer_id": "2lc20305pt"
+    }
+  }
+}

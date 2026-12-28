@@ -1,0 +1,36 @@
+{
+  "one item": {
+    "shop_id": "990101",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "inbound_message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTZ",
+    "catalog_id": "1180376440264420",
+    "product_items": [
+      {
+        "product_retailer_id": "gid-10549389787355",
+        "quantity": 2,
+        "item_price": 19.5,
+        "currency": "USD"
+      }
+    ],
+    "text": null
+  },
+  "with a note": {
+    "shop_id": "990101",
+    "phone_number_id": "106540352242922",
+    "phone_number": "56928311497",
+    "bsuid": null,
+    "inbound_message_id": "wamid.HBgLNTY5MjgzMTE0OTcVAgASGBQzQTZ",
+    "catalog_id": "1180376440264420",
+    "product_items": [
+      {
+        "product_retailer_id": "gid-10549389787355",
+        "quantity": 2,
+        "item_price": 19.5,
+        "currency": "USD"
+      }
+    ],
+    "text": "Gift wrap please"
+  }
+}

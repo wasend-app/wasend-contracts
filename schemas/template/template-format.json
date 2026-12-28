@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-format.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateFormat",
+  "description": "How a template is laid out, derived by the API from its components (TemplateFormat::of). standard is every template without a product button, product header or product carousel.",
+  "type": "string",
+  "enum": [
+    "standard",
+    "catalog",
+    "multi_product",
+    "single_product",
+    "product_carousel"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "unknown category": {
+    "template_id": "1215089463781245",
+    "status": "REJECTED",
+    "reason": "INVALID_FORMAT",
+    "event_at": 1766800000,
+    "disable_info": null,
+    "rejection_info": {
+      "reason": "INVALID_FORMAT",
+      "recommendation": "Remove the variable at the start of the body."
+    },
+    "category": "PROMOTIONAL",
+    "language": "en_US"
+  },
+  "event time as a string": {
+    "template_id": "1215089463781245",
+    "status": "REJECTED",
+    "reason": "INVALID_FORMAT",
+    "event_at": "1766800000",
+    "disable_info": null,
+    "rejection_info": {
+      "reason": "INVALID_FORMAT",
+      "recommendation": "Remove the variable at the start of the body."
+    },
+    "category": "MARKETING",
+    "language": "en_US"
+  },
+  "status too long": {
+    "template_id": "1215089463781245",
+    "status": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "reason": "INVALID_FORMAT",
+    "event_at": 1766800000,
+    "disable_info": null,
+    "rejection_info": {
+      "reason": "INVALID_FORMAT",
+      "recommendation": "Remove the variable at the start of the body."
+    },
+    "category": "MARKETING",
+    "language": "en_US"
+  }
+}

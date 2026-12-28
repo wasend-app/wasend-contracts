@@ -1,0 +1,37 @@
+{
+  "normal": {
+    "type": "coexistence.history",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phase": 1,
+    "chunk_order": 0,
+    "progress": 25,
+    "declined": false,
+    "threads": [
+      {
+        "id": "15551234567",
+        "messages": [
+          {
+            "id": "wamid.history1",
+            "timestamp": "1792633470",
+            "type": "text",
+            "from": "15551234567",
+            "text": {
+              "body": "Hello"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "declined": {
+    "type": "coexistence.history",
+    "waba_id": "123456",
+    "phone_number_id": "987654",
+    "phase": 0,
+    "chunk_order": 0,
+    "progress": 0,
+    "declined": true,
+    "threads": []
+  }
+}

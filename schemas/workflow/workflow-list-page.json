@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/workflow/workflow-list-page.json",
+  "title": "WorkflowListPage",
+  "x-producer": "wasend-api",
+  "description": "Data of GET /v2/workflows, with applied filters and sort.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sort",
+    "filter",
+    "items",
+    "pagination"
+  ],
+  "properties": {
+    "sort": {
+      "type": "string",
+      "enum": [
+        "status",
+        "last_sent",
+        "created_at",
+        "updated_at",
+        "name",
+        "-status",
+        "-last_sent",
+        "-created_at",
+        "-updated_at",
+        "-name"
+      ],
+      "title": "WorkflowSort"
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "status": {
+          "$ref": "workflow-list-item.json#/$defs/list_status"
+        },
+        "search": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Only filters supplied with a value are echoed."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "workflow-list-item.json"
+      }
+    },
+    "pagination": {
+      "$ref": "../common/page.json#/$defs/offset_pagination"
+    }
+  }
+}

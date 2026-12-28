@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/push-deliver-event.json",
+  "title": "PushDeliverEvent",
+  "x-producer": "wasend-chatapp",
+  "description": "Chatapp asks itself to send a Web Push for a new inbound message.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "message_id",
+    "conversation_id",
+    "phone_number_id",
+    "from_bsuid",
+    "contact_phone",
+    "fallback_title",
+    "body"
+  ],
+  "properties": {
+    "type": {
+      "const": "push.deliver"
+    },
+    "message_id": {
+      "$ref": "../common/id.json"
+    },
+    "conversation_id": {
+      "$ref": "../common/id.json"
+    },
+    "phone_number_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "from_bsuid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the sender has no business-scoped user id."
+    },
+    "contact_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when the sender is known only by business-scoped user id."
+    },
+    "fallback_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string"
+    }
+  }
+}

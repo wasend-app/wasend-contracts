@@ -1,0 +1,11 @@
+{
+  "time without a zone": {
+    "scheduled_at": "2126-02-01 08:30:00",
+    "timezone": "America/New_York"
+  },
+  "empty body": {},
+  "blank time zone": {
+    "scheduled_at": null,
+    "timezone": ""
+  }
+}

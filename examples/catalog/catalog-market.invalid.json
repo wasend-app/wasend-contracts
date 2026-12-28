@@ -1,0 +1,6 @@
+{
+  "numeric id": { "id": 1, "name": "United States", "country": "US", "currency": "USD" },
+  "country in three letters": { "id": "gid://shopify/Market/1", "name": "United States", "country": "USA", "currency": "USD" },
+  "lowercase currency": { "id": "gid://shopify/Market/1", "name": "United States", "country": "US", "currency": "usd" },
+  "null name": { "id": "gid://shopify/Market/1", "name": null, "country": "US", "currency": "USD" }
+}

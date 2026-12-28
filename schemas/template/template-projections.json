@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/template/template-projections.json",
+  "x-producer": "wasend-api",
+  "title": "TemplateProjections",
+  "description": "Body of GET /message-templates/all with the projection of template-projection.",
+  "type": "array",
+  "items": {
+    "$ref": "template-projection.json"
+  }
+}

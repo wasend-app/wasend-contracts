@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/queue/template-status-event.json",
+  "title": "TemplateStatusEvent",
+  "x-producer": "wasend-gateway",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "waba_id",
+    "template_id",
+    "template_name",
+    "template_language",
+    "template_category",
+    "event",
+    "reason",
+    "rejection_info",
+    "occurred_at",
+    "disable_info"
+  ],
+  "properties": {
+    "type": {
+      "const": "template.status"
+    },
+    "waba_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "template_id": {
+      "$ref": "../common/id.json#/$defs/numeric"
+    },
+    "template_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits message_template_name."
+    },
+    "template_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits message_template_language."
+    },
+    "template_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Null when Meta omits message_template_category."
+    },
+    "event": {
+      "type": "string"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null when Meta supplies no status reason."
+    },
+    "occurred_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when Meta sends no webhook entry time."
+    },
+    "disable_info": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "disable_date"
+      ],
+      "properties": {
+        "disable_date": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          ]
+        }
+      },
+      "description": "Null when Meta supplies no disable_info object."
+    },
+    "rejection_info": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Null when Meta supplies no rejection_info object.",
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when Meta supplies no rejection reason."
+        },
+        "recommendation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null when Meta supplies no recommendation."
+        }
+      },
+      "required": [
+        "reason",
+        "recommendation"
+      ]
+    }
+  }
+}

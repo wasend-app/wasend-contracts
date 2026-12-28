@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.wasend.io/internal/account-change.json",
+  "title": "AccountChange",
+  "x-producer": "wasend-webhook",
+  "description": "POST /internal/whatsapp/{waba_id}/changed body: an account_update webhook the API reacts to (ban, restriction, reconnect).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event"
+  ],
+  "properties": {
+    "event": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Meta account_update event name, as in the account.update queue event."
+    }
+  }
+}
