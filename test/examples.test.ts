@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -55,6 +55,13 @@ describe('examples', () => {
       })
     })
   }
+
+  it('belong to a schema that still exists', () => {
+    const schemas = new Set(exampledSchemas.map(({ domain, base }) => `${domain}/${base}`))
+    const orphans = globSync('*/*.json', { cwd: EXAMPLES }).filter((path) => !schemas.has(path.replace(/\.(in)?valid\.json$/, '')))
+
+    expect(orphans).toEqual([])
+  })
 
   it('cover every message type, including unsupported', () => {
     const types = new Set(valuesOf('message').map((message) => message.type))
